@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-28T03:10:55",
+ "atualizado": "2026-11-28T17:27:00",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -140,6 +140,12 @@
    "n": 4
   },
   {
+   "nome": "Federico Bernardeschi",
+   "time": "107",
+   "escudo": "bologna",
+   "n": 3
+  },
+  {
    "nome": "Bremer",
    "time": "111",
    "escudo": "juventus",
@@ -173,12 +179,6 @@
    "nome": "Charles De Ketelaere",
    "time": "105",
    "escudo": "atalanta",
-   "n": 3
-  },
-  {
-   "nome": "Federico Bernardeschi",
-   "time": "107",
-   "escudo": "bologna",
    "n": 3
   },
   {
@@ -254,13 +254,13 @@
    "n": 3
   },
   {
-   "nome": "Akor Adams",
+   "nome": "Antoine Hainaut",
    "time": "17530",
    "escudo": "venezia",
    "n": 2
   },
   {
-   "nome": "Antoine Hainaut",
+   "nome": "Akor Adams",
    "time": "17530",
    "escudo": "venezia",
    "n": 2
@@ -382,15 +382,15 @@
    "n": 4
   },
   {
-   "nome": "Charles De Ketelaere",
-   "time": "105",
-   "escudo": "atalanta",
-   "n": 3
-  },
-  {
    "nome": "Nicolò Cambiaghi",
    "time": "107",
    "escudo": "bologna",
+   "n": 3
+  },
+  {
+   "nome": "Charles De Ketelaere",
+   "time": "105",
+   "escudo": "atalanta",
    "n": 3
   },
   {
@@ -436,6 +436,12 @@
    "n": 3
   },
   {
+   "nome": "Antoine Hainaut",
+   "time": "17530",
+   "escudo": "venezia",
+   "n": 2
+  },
+  {
    "nome": "Danilo Veiga",
    "time": "113",
    "escudo": "lecce",
@@ -451,12 +457,6 @@
    "nome": "Gonçalo Ramos",
    "time": "103",
    "escudo": "milan",
-   "n": 2
-  },
-  {
-   "nome": "Antoine Hainaut",
-   "time": "17530",
-   "escudo": "venezia",
    "n": 2
   },
   {
@@ -562,6 +562,12 @@
    "n": 2
   },
   {
+   "nome": "Jens Odgaard",
+   "time": "107",
+   "escudo": "bologna",
+   "n": 2
+  },
+  {
    "nome": "Gvidas Gineitis",
    "time": "239",
    "escudo": "torino",
@@ -595,12 +601,6 @@
    "nome": "Carlos Augusto",
    "time": "110",
    "escudo": "inter",
-   "n": 2
-  },
-  {
-   "nome": "Keinan Davis",
-   "time": "118",
-   "escudo": "udinese",
    "n": 2
   }
  ],
@@ -831,6 +831,12 @@
    "nome": "Simone Lontani",
    "time": "115",
    "escudo": "parma",
+   "n": 3
+  },
+  {
+   "nome": "Tomas Bobcek",
+   "time": "4057",
+   "escudo": "frosinone",
    "n": 3
   },
   {
@@ -1694,6 +1700,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Enrico Del Prato",
+    "time": "115",
+    "escudo": "parma",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Jamil Siebert",
     "time": "113",
     "escudo": "lecce",
@@ -1792,13 +1805,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Enrico Del Prato",
-    "time": "115",
-    "escudo": "parma",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Enrique Perez",
     "time": "17530",
     "escudo": "venezia",
@@ -1809,6 +1815,13 @@
     "nome": "Federico Bernardeschi",
     "time": "107",
     "escudo": "bologna",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Ilario Monterisi",
+    "time": "4057",
+    "escudo": "frosinone",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2117,13 +2130,6 @@
     "nome": "Hamed Traoré",
     "time": "3263",
     "escudo": "genoa",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Ilario Monterisi",
-    "time": "4057",
-    "escudo": "frosinone",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2786,6 +2792,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Hans Nicolussi Caviglia",
+    "time": "115",
+    "escudo": "parma",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Harry Winks",
     "time": "2925",
     "escudo": "cagliari",
@@ -3013,6 +3026,13 @@
     "nome": "Nemanja Matic",
     "time": "3997",
     "escudo": "sassuolo",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Nesta Elphege",
+    "time": "115",
+    "escudo": "parma",
     "amarelos": 1,
     "vermelhos": 0
    },
