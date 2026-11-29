@@ -1,10 +1,16 @@
 {
- "atualizado": "2026-11-29T01:56:21",
+ "atualizado": "2026-11-29T17:30:49",
  "artilheiros": [
   {
    "nome": "Lassine Sinayoko",
    "time": "6851",
    "escudo": "paris_fc",
+   "n": 9
+  },
+  {
+   "nome": "Elye Wahi",
+   "time": "2502",
+   "escudo": "nice",
    "n": 9
   },
   {
@@ -20,9 +26,9 @@
    "n": 7
   },
   {
-   "nome": "Elye Wahi",
-   "time": "2502",
-   "escudo": "nice",
+   "nome": "Louis Mafouta",
+   "time": "2697",
+   "escudo": "le_mans",
    "n": 6
   },
   {
@@ -38,6 +44,12 @@
    "n": 6
   },
   {
+   "nome": "Abdallah Sima",
+   "time": "175",
+   "escudo": "lens",
+   "n": 6
+  },
+  {
    "nome": "Ludovic Ajorque",
    "time": "6997",
    "escudo": "brest",
@@ -50,21 +62,15 @@
    "n": 5
   },
   {
-   "nome": "Louis Mafouta",
-   "time": "2697",
-   "escudo": "le_mans",
+   "nome": "Josh Maja",
+   "time": "3236",
+   "escudo": "le_havre",
    "n": 5
   },
   {
    "nome": "Ferran Torres",
    "time": "160",
    "escudo": "paris",
-   "n": 5
-  },
-  {
-   "nome": "Josh Maja",
-   "time": "3236",
-   "escudo": "le_havre",
    "n": 5
   },
   {
@@ -86,6 +92,12 @@
    "n": 4
   },
   {
+   "nome": "Amine El Ouazzani",
+   "time": "7868",
+   "escudo": "angers",
+   "n": 4
+  },
+  {
    "nome": "Paris Brunner",
    "time": "174",
    "escudo": "monaco",
@@ -104,16 +116,10 @@
    "n": 4
   },
   {
-   "nome": "Maxime López",
-   "time": "6851",
-   "escudo": "paris_fc",
-   "n": 3
-  },
-  {
-   "nome": "Thomas Jørgensen",
-   "time": "179",
-   "escudo": "toulouse",
-   "n": 3
+   "nome": "Senny Mayulu",
+   "time": "160",
+   "escudo": "paris",
+   "n": 4
   },
   {
    "nome": "Jonathan Clauss",
@@ -122,9 +128,21 @@
    "n": 3
   },
   {
+   "nome": "Maxime López",
+   "time": "6851",
+   "escudo": "paris_fc",
+   "n": 3
+  },
+  {
    "nome": "Antoine Mille",
    "time": "170",
    "escudo": "troyes",
+   "n": 3
+  },
+  {
+   "nome": "Thomas Jørgensen",
+   "time": "179",
+   "escudo": "toulouse",
    "n": 3
   },
   {
@@ -146,18 +164,6 @@
    "n": 3
   },
   {
-   "nome": "Igor Paixão",
-   "time": "176",
-   "escudo": "marseille",
-   "n": 3
-  },
-  {
-   "nome": "Danny Namaso",
-   "time": "172",
-   "escudo": "auxerre",
-   "n": 3
-  },
-  {
    "nome": "Giovanni Reyna",
    "time": "180",
    "escudo": "strasbourg",
@@ -167,6 +173,18 @@
    "nome": "Olivier Giroud",
    "time": "166",
    "escudo": "lille",
+   "n": 3
+  },
+  {
+   "nome": "Igor Paixão",
+   "time": "176",
+   "escudo": "marseille",
+   "n": 3
+  },
+  {
+   "nome": "Danny Namaso",
+   "time": "172",
+   "escudo": "auxerre",
    "n": 3
   },
   {
@@ -182,15 +200,27 @@
    "n": 3
   },
   {
-   "nome": "Noah Edjouma",
-   "time": "6997",
-   "escudo": "brest",
+   "nome": "Conrad Harder",
+   "time": "180",
+   "escudo": "strasbourg",
    "n": 3
   },
   {
    "nome": "Marquinhos",
    "time": "160",
    "escudo": "paris",
+   "n": 3
+  },
+  {
+   "nome": "Noah Edjouma",
+   "time": "6997",
+   "escudo": "brest",
+   "n": 3
+  },
+  {
+   "nome": "Ayase Ueda",
+   "time": "166",
+   "escudo": "lille",
    "n": 3
   },
   {
@@ -206,10 +236,16 @@
    "n": 3
   },
   {
-   "nome": "Senny Mayulu",
-   "time": "160",
-   "escudo": "paris",
-   "n": 3
+   "nome": "Jean-Victor Makengo",
+   "time": "273",
+   "escudo": "lorient",
+   "n": 2
+  },
+  {
+   "nome": "Mouhamed Diop",
+   "time": "170",
+   "escudo": "troyes",
+   "n": 2
   },
   {
    "nome": "Pablo Pagis",
@@ -224,39 +260,9 @@
    "n": 2
   },
   {
-   "nome": "Zachary Athekame",
-   "time": "167",
-   "escudo": "lyon",
-   "n": 2
-  },
-  {
-   "nome": "Jean-Victor Makengo",
-   "time": "273",
-   "escudo": "lorient",
-   "n": 2
-  },
-  {
-   "nome": "Corentin Tolisso",
-   "time": "167",
-   "escudo": "lyon",
-   "n": 2
-  },
-  {
-   "nome": "Romain Faivre",
-   "time": "172",
-   "escudo": "auxerre",
-   "n": 2
-  },
-  {
    "nome": "Mbwana Samatta",
    "time": "3236",
    "escudo": "le_havre",
-   "n": 2
-  },
-  {
-   "nome": "Adrien Thomasson",
-   "time": "169",
-   "escudo": "rennes",
    "n": 2
   },
   {
@@ -272,9 +278,9 @@
    "n": 2
   },
   {
-   "nome": "Mama Baldé",
-   "time": "6997",
-   "escudo": "brest",
+   "nome": "Zachary Athekame",
+   "time": "167",
+   "escudo": "lyon",
    "n": 2
   },
   {
@@ -284,21 +290,15 @@
    "n": 2
   },
   {
-   "nome": "Luca Koleosho",
-   "time": "6851",
-   "escudo": "paris_fc",
+   "nome": "Corentin Tolisso",
+   "time": "167",
+   "escudo": "lyon",
    "n": 2
   },
   {
-   "nome": "Ethan Mbappé",
-   "time": "166",
-   "escudo": "lille",
-   "n": 2
-  },
-  {
-   "nome": "Désiré Doué",
-   "time": "160",
-   "escudo": "paris",
+   "nome": "Romain Faivre",
+   "time": "172",
+   "escudo": "auxerre",
    "n": 2
   }
  ],
@@ -307,7 +307,7 @@
    "nome": "Florian Thauvin",
    "time": "175",
    "escudo": "lens",
-   "n": 7
+   "n": 8
   },
   {
    "nome": "Cristian Cásseres Jr.",
@@ -322,6 +322,18 @@
    "n": 5
   },
   {
+   "nome": "Jonathan Clauss",
+   "time": "2502",
+   "escudo": "nice",
+   "n": 4
+  },
+  {
+   "nome": "Gessime Yassine",
+   "time": "180",
+   "escudo": "strasbourg",
+   "n": 4
+  },
+  {
    "nome": "Amine Gouiri",
    "time": "176",
    "escudo": "marseille",
@@ -334,21 +346,27 @@
    "n": 3
   },
   {
-   "nome": "Zachary Athekame",
-   "time": "167",
-   "escudo": "lyon",
-   "n": 3
-  },
-  {
-   "nome": "Jonathan Clauss",
+   "nome": "Gauthier Hein",
    "time": "2502",
    "escudo": "nice",
    "n": 3
   },
   {
-   "nome": "Gessime Yassine",
-   "time": "180",
-   "escudo": "strasbourg",
+   "nome": "Kandet Diawara",
+   "time": "170",
+   "escudo": "troyes",
+   "n": 3
+  },
+  {
+   "nome": "Sofiane Diop",
+   "time": "2502",
+   "escudo": "nice",
+   "n": 3
+  },
+  {
+   "nome": "Zachary Athekame",
+   "time": "167",
+   "escudo": "lyon",
    "n": 3
   },
   {
@@ -370,15 +388,9 @@
    "n": 3
   },
   {
-   "nome": "Gauthier Hein",
-   "time": "2502",
-   "escudo": "nice",
-   "n": 3
-  },
-  {
-   "nome": "Sofiane Diop",
-   "time": "2502",
-   "escudo": "nice",
+   "nome": "Mika Godts",
+   "time": "160",
+   "escudo": "paris",
    "n": 3
   },
   {
@@ -388,15 +400,21 @@
    "n": 3
   },
   {
-   "nome": "Emerson",
-   "time": "176",
-   "escudo": "marseille",
+   "nome": "Mohamed Amoura",
+   "time": "2502",
+   "escudo": "nice",
    "n": 3
   },
   {
    "nome": "Achraf Hakimi",
    "time": "160",
    "escudo": "paris",
+   "n": 3
+  },
+  {
+   "nome": "Emerson",
+   "time": "176",
+   "escudo": "marseille",
    "n": 3
   },
   {
@@ -424,9 +442,21 @@
    "n": 3
   },
   {
+   "nome": "Branco van den Boomen",
+   "time": "7868",
+   "escudo": "angers",
+   "n": 2
+  },
+  {
    "nome": "Joris Chotard",
    "time": "6997",
    "escudo": "brest",
+   "n": 2
+  },
+  {
+   "nome": "Arsène Kouassi",
+   "time": "273",
+   "escudo": "lorient",
    "n": 2
   },
   {
@@ -436,9 +466,9 @@
    "n": 2
   },
   {
-   "nome": "Arsène Kouassi",
-   "time": "273",
-   "escudo": "lorient",
+   "nome": "Lucas Calodat",
+   "time": "2697",
+   "escudo": "le_mans",
    "n": 2
   },
   {
@@ -454,9 +484,15 @@
    "n": 2
   },
   {
-   "nome": "Lucas Calodat",
+   "nome": "Lucas Bretelle",
    "time": "2697",
    "escudo": "le_mans",
+   "n": 2
+  },
+  {
+   "nome": "Elye Wahi",
+   "time": "2502",
+   "escudo": "nice",
    "n": 2
   },
   {
@@ -478,9 +514,9 @@
    "n": 2
   },
   {
-   "nome": "Kandet Diawara",
-   "time": "170",
-   "escudo": "troyes",
+   "nome": "Olivier Giroud",
+   "time": "166",
+   "escudo": "lille",
    "n": 2
   },
   {
@@ -490,45 +526,27 @@
    "n": 2
   },
   {
+   "nome": "Niels Nkounkou",
+   "time": "2502",
+   "escudo": "nice",
+   "n": 2
+  },
+  {
    "nome": "Danny Namaso",
    "time": "172",
    "escudo": "auxerre",
    "n": 2
   },
   {
-   "nome": "Elye Wahi",
-   "time": "2502",
-   "escudo": "nice",
-   "n": 2
-  },
-  {
-   "nome": "Lucas Bretelle",
-   "time": "2697",
-   "escudo": "le_mans",
-   "n": 2
-  },
-  {
-   "nome": "Olivier Giroud",
-   "time": "166",
-   "escudo": "lille",
-   "n": 2
-  },
-  {
-   "nome": "Mika Godts",
-   "time": "160",
-   "escudo": "paris",
-   "n": 2
-  },
-  {
-   "nome": "Mohamed Amoura",
-   "time": "2502",
-   "escudo": "nice",
-   "n": 2
-  },
-  {
    "nome": "Rayan Bamba",
    "time": "2697",
    "escudo": "le_mans",
+   "n": 2
+  },
+  {
+   "nome": "Amine El Ouazzani",
+   "time": "7868",
+   "escudo": "angers",
    "n": 2
   },
   {
@@ -544,9 +562,9 @@
    "n": 2
   },
   {
-   "nome": "Amine El Ouazzani",
-   "time": "7868",
-   "escudo": "angers",
+   "nome": "Florian Sotoca",
+   "time": "175",
+   "escudo": "lens",
    "n": 2
   },
   {
@@ -568,21 +586,9 @@
    "n": 2
   },
   {
-   "nome": "Jordan Teze",
-   "time": "174",
-   "escudo": "monaco",
-   "n": 2
-  },
-  {
    "nome": "Maurits Kjaergaard",
    "time": "166",
    "escudo": "lille",
-   "n": 2
-  },
-  {
-   "nome": "Adil Bourabaa",
-   "time": "2697",
-   "escudo": "le_mans",
    "n": 2
   },
   {
@@ -596,15 +602,15 @@
    "time": "160",
    "escudo": "paris",
    "n": 2
-  },
-  {
-   "nome": "Diego Coppola",
-   "time": "6851",
-   "escudo": "paris_fc",
-   "n": 1
   }
  ],
  "gols_por_jogador": [
+  {
+   "nome": "Amine Gouiri",
+   "time": "176",
+   "escudo": "marseille",
+   "n": 9
+  },
   {
    "nome": "Elye Wahi",
    "time": "2502",
@@ -616,12 +622,6 @@
    "time": "6851",
    "escudo": "paris_fc",
    "n": 9
-  },
-  {
-   "nome": "Amine Gouiri",
-   "time": "176",
-   "escudo": "marseille",
-   "n": 8
   },
   {
    "nome": "Esteban Lepaul",
@@ -714,6 +714,12 @@
    "n": 4
   },
   {
+   "nome": "Igor Paixão",
+   "time": "176",
+   "escudo": "marseille",
+   "n": 4
+  },
+  {
    "nome": "Kamory Doumbia",
    "time": "6997",
    "escudo": "brest",
@@ -765,12 +771,6 @@
    "nome": "Giovanni Reyna",
    "time": "180",
    "escudo": "strasbourg",
-   "n": 3
-  },
-  {
-   "nome": "Igor Paixão",
-   "time": "176",
-   "escudo": "marseille",
    "n": 3
   },
   {
@@ -1832,6 +1832,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Axel Tuanzebe",
+    "time": "172",
+    "escudo": "auxerre",
+    "amarelos": 0,
+    "vermelhos": 1
+   },
+   {
     "nome": "Benjamin André",
     "time": "166",
     "escudo": "lille",
@@ -2080,6 +2087,13 @@
     "nome": "Przemyslaw Frankowski",
     "time": "169",
     "escudo": "rennes",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Rayan Mandengue",
+    "time": "172",
+    "escudo": "auxerre",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2756,6 +2770,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Marvin Senaya",
+    "time": "172",
+    "escudo": "auxerre",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Mathys Detourbet",
     "time": "174",
     "escudo": "monaco",
@@ -2966,16 +2987,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Rayan Mandengue",
-    "time": "172",
-    "escudo": "auxerre",
+    "nome": "Raúl Torrente",
+    "time": "2697",
+    "escudo": "le_mans",
     "amarelos": 1,
     "vermelhos": 0
    },
    {
-    "nome": "Raúl Torrente",
-    "time": "2697",
-    "escudo": "le_mans",
+    "nome": "Remy Labeau Lascary",
+    "time": "172",
+    "escudo": "auxerre",
     "amarelos": 1,
     "vermelhos": 0
    },

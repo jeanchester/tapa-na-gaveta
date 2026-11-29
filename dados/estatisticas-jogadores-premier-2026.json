@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-29T01:56:12",
+ "atualizado": "2026-11-29T17:30:42",
  "artilheiros": [
   {
    "nome": "Erling Haaland",
@@ -38,6 +38,12 @@
    "n": 5
   },
   {
+   "nome": "Dominic Calvert-Lewin",
+   "time": "357",
+   "escudo": "leeds",
+   "n": 5
+  },
+  {
    "nome": "Marcus Tavernier",
    "time": "349",
    "escudo": "bournemouth",
@@ -56,24 +62,6 @@
    "n": 5
   },
   {
-   "nome": "Oliver McBurnie",
-   "time": "306",
-   "escudo": "hull_city",
-   "n": 4
-  },
-  {
-   "nome": "Pascal Gross",
-   "time": "331",
-   "escudo": "brighton",
-   "n": 4
-  },
-  {
-   "nome": "Dominic Calvert-Lewin",
-   "time": "357",
-   "escudo": "leeds",
-   "n": 4
-  },
-  {
    "nome": "Bryan Mbeumo",
    "time": "360",
    "escudo": "man_united",
@@ -86,9 +74,27 @@
    "n": 4
   },
   {
+   "nome": "Kevin Schade",
+   "time": "337",
+   "escudo": "brentford",
+   "n": 4
+  },
+  {
    "nome": "Bruno Fernandes",
    "time": "360",
    "escudo": "man_united",
+   "n": 4
+  },
+  {
+   "nome": "Oliver McBurnie",
+   "time": "306",
+   "escudo": "hull_city",
+   "n": 4
+  },
+  {
+   "nome": "Pascal Gross",
+   "time": "331",
+   "escudo": "brighton",
    "n": 4
   },
   {
@@ -98,9 +104,21 @@
    "n": 4
   },
   {
+   "nome": "Leif Davis",
+   "time": "373",
+   "escudo": "ipswich_town",
+   "n": 3
+  },
+  {
    "nome": "Cole Palmer",
    "time": "363",
    "escudo": "chelsea",
+   "n": 3
+  },
+  {
+   "nome": "Jack Rudoni",
+   "time": "388",
+   "escudo": "coventry_city",
    "n": 3
   },
   {
@@ -110,9 +128,21 @@
    "n": 3
   },
   {
+   "nome": "Emersonn",
+   "time": "373",
+   "escudo": "ipswich_town",
+   "n": 3
+  },
+  {
    "nome": "Morgan Gibbs-White",
    "time": "393",
    "escudo": "forest",
+   "n": 3
+  },
+  {
+   "nome": "Vitaly Janelt",
+   "time": "337",
+   "escudo": "brentford",
    "n": 3
   },
   {
@@ -146,21 +176,9 @@
    "n": 3
   },
   {
-   "nome": "Jack Rudoni",
-   "time": "388",
-   "escudo": "coventry_city",
-   "n": 3
-  },
-  {
    "nome": "Kai Havertz",
    "time": "359",
    "escudo": "arsenal",
-   "n": 3
-  },
-  {
-   "nome": "Kevin Schade",
-   "time": "337",
-   "escudo": "brentford",
    "n": 3
   },
   {
@@ -170,9 +188,9 @@
    "n": 3
   },
   {
-   "nome": "Vitaly Janelt",
-   "time": "337",
-   "escudo": "brentford",
+   "nome": "Alysson",
+   "time": "362",
+   "escudo": "villa",
    "n": 3
   },
   {
@@ -218,6 +236,30 @@
    "n": 3
   },
   {
+   "nome": "Kristoffer Ajer",
+   "time": "337",
+   "escudo": "brentford",
+   "n": 2
+  },
+  {
+   "nome": "Julio Enciso",
+   "time": "373",
+   "escudo": "ipswich_town",
+   "n": 2
+  },
+  {
+   "nome": "Jayden Bogle",
+   "time": "357",
+   "escudo": "leeds",
+   "n": 2
+  },
+  {
+   "nome": "John McGinn",
+   "time": "362",
+   "escudo": "villa",
+   "n": 2
+  },
+  {
    "nome": "Dan Ndoye",
    "time": "393",
    "escudo": "forest",
@@ -227,12 +269,6 @@
    "nome": "Jan Paul van Hecke",
    "time": "367",
    "escudo": "tottenham",
-   "n": 2
-  },
-  {
-   "nome": "Leif Davis",
-   "time": "373",
-   "escudo": "ipswich_town",
    "n": 2
   },
   {
@@ -248,21 +284,9 @@
    "n": 2
   },
   {
-   "nome": "Julio Enciso",
-   "time": "373",
-   "escudo": "ipswich_town",
-   "n": 2
-  },
-  {
    "nome": "Maxim De Cuyper",
    "time": "331",
    "escudo": "brighton",
-   "n": 2
-  },
-  {
-   "nome": "Jayden Bogle",
-   "time": "357",
-   "escudo": "leeds",
    "n": 2
   },
   {
@@ -276,30 +300,6 @@
    "time": "370",
    "escudo": "fulham",
    "n": 2
-  },
-  {
-   "nome": "John McGinn",
-   "time": "362",
-   "escudo": "villa",
-   "n": 2
-  },
-  {
-   "nome": "Yéremy Pino",
-   "time": "384",
-   "escudo": "crystal",
-   "n": 2
-  },
-  {
-   "nome": "Emersonn",
-   "time": "373",
-   "escudo": "ipswich_town",
-   "n": 2
-  },
-  {
-   "nome": "Joe Willock",
-   "time": "361",
-   "escudo": "newcastle",
-   "n": 2
   }
  ],
  "assistencias": [
@@ -308,6 +308,12 @@
    "time": "359",
    "escudo": "arsenal",
    "n": 5
+  },
+  {
+   "nome": "John McGinn",
+   "time": "362",
+   "escudo": "villa",
+   "n": 4
   },
   {
    "nome": "Pascal Gross",
@@ -328,12 +334,6 @@
    "n": 4
   },
   {
-   "nome": "John McGinn",
-   "time": "362",
-   "escudo": "villa",
-   "n": 4
-  },
-  {
    "nome": "Jaidon Anthony",
    "time": "337",
    "escudo": "brentford",
@@ -346,9 +346,27 @@
    "n": 4
   },
   {
+   "nome": "Johan Manzambi",
+   "time": "362",
+   "escudo": "villa",
+   "n": 4
+  },
+  {
    "nome": "Cole Palmer",
    "time": "363",
    "escudo": "chelsea",
+   "n": 3
+  },
+  {
+   "nome": "Julio Enciso",
+   "time": "373",
+   "escudo": "ipswich_town",
+   "n": 3
+  },
+  {
+   "nome": "Dango Ouattara",
+   "time": "337",
+   "escudo": "brentford",
    "n": 3
   },
   {
@@ -394,12 +412,6 @@
    "n": 3
   },
   {
-   "nome": "Johan Manzambi",
-   "time": "362",
-   "escudo": "villa",
-   "n": 3
-  },
-  {
    "nome": "Antoine Semenyo",
    "time": "382",
    "escudo": "city",
@@ -418,9 +430,27 @@
    "n": 3
   },
   {
+   "nome": "Tarik Muharemovic",
+   "time": "357",
+   "escudo": "leeds",
+   "n": 2
+  },
+  {
    "nome": "Morgan Rogers",
    "time": "363",
    "escudo": "chelsea",
+   "n": 2
+  },
+  {
+   "nome": "Dominic Calvert-Lewin",
+   "time": "357",
+   "escudo": "leeds",
+   "n": 2
+  },
+  {
+   "nome": "Jack Rudoni",
+   "time": "388",
+   "escudo": "coventry_city",
    "n": 2
   },
   {
@@ -433,60 +463,6 @@
    "nome": "Pedro Neto",
    "time": "363",
    "escudo": "chelsea",
-   "n": 2
-  },
-  {
-   "nome": "Tarik Muharemovic",
-   "time": "357",
-   "escudo": "leeds",
-   "n": 2
-  },
-  {
-   "nome": "Oliver McBurnie",
-   "time": "306",
-   "escudo": "hull_city",
-   "n": 2
-  },
-  {
-   "nome": "Harvey Barnes",
-   "time": "361",
-   "escudo": "newcastle",
-   "n": 2
-  },
-  {
-   "nome": "Diego Gómez",
-   "time": "331",
-   "escudo": "brighton",
-   "n": 2
-  },
-  {
-   "nome": "Dominic Calvert-Lewin",
-   "time": "357",
-   "escudo": "leeds",
-   "n": 2
-  },
-  {
-   "nome": "Julio Enciso",
-   "time": "373",
-   "escudo": "ipswich_town",
-   "n": 2
-  },
-  {
-   "nome": "Riccardo Calafiori",
-   "time": "359",
-   "escudo": "arsenal",
-   "n": 2
-  },
-  {
-   "nome": "Jack Rudoni",
-   "time": "388",
-   "escudo": "coventry_city",
-   "n": 2
-  },
-  {
-   "nome": "Charalambos Kostoulas",
-   "time": "331",
-   "escudo": "brighton",
    "n": 2
   },
   {
@@ -514,9 +490,45 @@
    "n": 2
   },
   {
+   "nome": "Oliver McBurnie",
+   "time": "306",
+   "escudo": "hull_city",
+   "n": 2
+  },
+  {
+   "nome": "Harvey Barnes",
+   "time": "361",
+   "escudo": "newcastle",
+   "n": 2
+  },
+  {
+   "nome": "Diego Gómez",
+   "time": "331",
+   "escudo": "brighton",
+   "n": 2
+  },
+  {
+   "nome": "Riccardo Calafiori",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 2
+  },
+  {
+   "nome": "Charalambos Kostoulas",
+   "time": "331",
+   "escudo": "brighton",
+   "n": 2
+  },
+  {
    "nome": "Igor Thiago",
    "time": "337",
    "escudo": "brentford",
+   "n": 2
+  },
+  {
+   "nome": "Gabriel Gudmundsson",
+   "time": "357",
+   "escudo": "leeds",
    "n": 2
   },
   {
@@ -562,6 +574,12 @@
    "n": 2
   },
   {
+   "nome": "Patrick Dorgu",
+   "time": "360",
+   "escudo": "man_united",
+   "n": 2
+  },
+  {
    "nome": "Georginio Rutter",
    "time": "331",
    "escudo": "brighton",
@@ -574,33 +592,15 @@
    "n": 2
   },
   {
-   "nome": "Patrick Dorgu",
-   "time": "360",
-   "escudo": "man_united",
-   "n": 2
-  },
-  {
    "nome": "Jorrel Hato",
    "time": "363",
    "escudo": "chelsea",
    "n": 2
   },
   {
-   "nome": "Murillo",
-   "time": "393",
-   "escudo": "forest",
-   "n": 1
-  },
-  {
    "nome": "Carl Rushworth",
    "time": "388",
    "escudo": "coventry_city",
-   "n": 1
-  },
-  {
-   "nome": "James Hill",
-   "time": "349",
-   "escudo": "bournemouth",
    "n": 1
   }
  ],
@@ -624,6 +624,12 @@
    "n": 6
   },
   {
+   "nome": "Marcus Tavernier",
+   "time": "349",
+   "escudo": "bournemouth",
+   "n": 6
+  },
+  {
    "nome": "Nicolas Jackson",
    "time": "362",
    "escudo": "villa",
@@ -642,12 +648,6 @@
    "n": 5
   },
   {
-   "nome": "Marcus Tavernier",
-   "time": "349",
-   "escudo": "bournemouth",
-   "n": 5
-  },
-  {
    "nome": "Morgan Rogers",
    "time": "363",
    "escudo": "chelsea",
@@ -663,6 +663,12 @@
    "nome": "Dominic Calvert-Lewin",
    "time": "357",
    "escudo": "leeds",
+   "n": 5
+  },
+  {
+   "nome": "Oliver McBurnie",
+   "time": "306",
+   "escudo": "hull_city",
    "n": 5
   },
   {
@@ -690,9 +696,9 @@
    "n": 4
   },
   {
-   "nome": "Oliver McBurnie",
-   "time": "306",
-   "escudo": "hull_city",
+   "nome": "Harvey Barnes",
+   "time": "361",
+   "escudo": "newcastle",
    "n": 4
   },
   {
@@ -738,15 +744,27 @@
    "n": 3
   },
   {
-   "nome": "Harvey Barnes",
-   "time": "361",
-   "escudo": "newcastle",
-   "n": 3
-  },
-  {
    "nome": "Jack Hinshelwood",
    "time": "331",
    "escudo": "brighton",
+   "n": 3
+  },
+  {
+   "nome": "James Maddison",
+   "time": "367",
+   "escudo": "tottenham",
+   "n": 3
+  },
+  {
+   "nome": "Justin Kluivert",
+   "time": "349",
+   "escudo": "bournemouth",
+   "n": 3
+  },
+  {
+   "nome": "Jørgen Strand Larsen",
+   "time": "384",
+   "escudo": "crystal",
    "n": 3
   },
   {
@@ -822,9 +840,21 @@
    "n": 3
   },
   {
+   "nome": "Dominik Szoboszlai",
+   "time": "364",
+   "escudo": "liverpool",
+   "n": 3
+  },
+  {
    "nome": "Jack Rudoni",
    "time": "388",
    "escudo": "coventry_city",
+   "n": 3
+  },
+  {
+   "nome": "Rodrigo Muniz",
+   "time": "370",
+   "escudo": "fulham",
    "n": 3
   },
   {
@@ -948,18 +978,6 @@
    "n": 2
   },
   {
-   "nome": "Justin Kluivert",
-   "time": "349",
-   "escudo": "bournemouth",
-   "n": 2
-  },
-  {
-   "nome": "Jørgen Strand Larsen",
-   "time": "384",
-   "escudo": "crystal",
-   "n": 2
-  },
-  {
    "nome": "Kristoffer Ajer",
    "time": "337",
    "escudo": "brentford",
@@ -981,12 +999,6 @@
    "nome": "Noni Madueke",
    "time": "359",
    "escudo": "arsenal",
-   "n": 2
-  },
-  {
-   "nome": "Rodrigo Muniz",
-   "time": "370",
-   "escudo": "fulham",
    "n": 2
   },
   {
@@ -1020,12 +1032,6 @@
    "n": 2
   },
   {
-   "nome": "Dominik Szoboszlai",
-   "time": "364",
-   "escudo": "liverpool",
-   "n": 2
-  },
-  {
    "nome": "Jack Clarke",
    "time": "373",
    "escudo": "ipswich_town",
@@ -1047,6 +1053,12 @@
    "nome": "Abdoul Ouattara",
    "time": "373",
    "escudo": "ipswich_town",
+   "n": 1
+  },
+  {
+   "nome": "Adam Wharton",
+   "time": "384",
+   "escudo": "crystal",
    "n": 1
   },
   {
@@ -1266,12 +1278,6 @@
    "n": 1
   },
   {
-   "nome": "James Maddison",
-   "time": "367",
-   "escudo": "tottenham",
-   "n": 1
-  },
-  {
    "nome": "James Tarkowski",
    "time": "368",
    "escudo": "everton",
@@ -1446,6 +1452,12 @@
    "n": 1
   },
   {
+   "nome": "Regan Slater",
+   "time": "306",
+   "escudo": "hull_city",
+   "n": 1
+  },
+  {
    "nome": "Riccardo Calafiori",
    "time": "359",
    "escudo": "arsenal",
@@ -1479,6 +1491,12 @@
    "nome": "Sidiki Cherif",
    "time": "388",
    "escudo": "coventry_city",
+   "n": 1
+  },
+  {
+   "nome": "Sorba Thomas",
+   "time": "306",
+   "escudo": "hull_city",
    "n": 1
   },
   {
@@ -1594,6 +1612,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Olivier Boscagli",
+    "time": "331",
+    "escudo": "brighton",
+    "amarelos": 5,
+    "vermelhos": 0
+   },
+   {
     "nome": "Yéremy Pino",
     "time": "384",
     "escudo": "crystal",
@@ -1671,6 +1696,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Jacob Ramsey",
+    "time": "361",
+    "escudo": "newcastle",
+    "amarelos": 2,
+    "vermelhos": 1
+   },
+   {
     "nome": "James McAtee",
     "time": "393",
     "escudo": "forest",
@@ -1713,16 +1745,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Murillo",
-    "time": "393",
-    "escudo": "forest",
+    "nome": "Micky van de Ven",
+    "time": "367",
+    "escudo": "tottenham",
     "amarelos": 4,
     "vermelhos": 0
    },
    {
-    "nome": "Olivier Boscagli",
-    "time": "331",
-    "escudo": "brighton",
+    "nome": "Murillo",
+    "time": "393",
+    "escudo": "forest",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -1734,6 +1766,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Pascal Struijk",
+    "time": "331",
+    "escudo": "brighton",
+    "amarelos": 2,
+    "vermelhos": 1
+   },
+   {
     "nome": "Pedro Neto",
     "time": "363",
     "escudo": "chelsea",
@@ -1741,9 +1780,51 @@
     "vermelhos": 0
    },
    {
+    "nome": "Tyler Adams",
+    "time": "349",
+    "escudo": "bournemouth",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Vitaliy Mykolenko",
+    "time": "368",
+    "escudo": "everton",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Yoane Wissa",
+    "time": "361",
+    "escudo": "newcastle",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Adrien Truffert",
+    "time": "349",
+    "escudo": "bournemouth",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Alysson",
     "time": "362",
     "escudo": "villa",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Anan Khalaili",
+    "time": "384",
+    "escudo": "crystal",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Brooke Norton-Cuffy",
+    "time": "306",
+    "escudo": "hull_city",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -1804,13 +1885,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Jacob Ramsey",
-    "time": "361",
-    "escudo": "newcastle",
-    "amarelos": 1,
-    "vermelhos": 1
-   },
-   {
     "nome": "James Garner",
     "time": "368",
     "escudo": "everton",
@@ -1844,6 +1918,13 @@
     "escudo": "ipswich_town",
     "amarelos": 3,
     "vermelhos": 0
+   },
+   {
+    "nome": "Justin Kluivert",
+    "time": "349",
+    "escudo": "bournemouth",
+    "amarelos": 1,
+    "vermelhos": 1
    },
    {
     "nome": "Kristoffer Ajer",
@@ -1881,13 +1962,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Micky van de Ven",
-    "time": "367",
-    "escudo": "tottenham",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Milos Kerkez",
     "time": "364",
     "escudo": "liverpool",
@@ -1912,6 +1986,13 @@
     "nome": "Nilson Angulo",
     "time": "366",
     "escudo": "sunderland",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Nobel Mendy",
+    "time": "306",
+    "escudo": "hull_city",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -1944,13 +2025,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Pascal Struijk",
-    "time": "331",
-    "escudo": "brighton",
-    "amarelos": 1,
-    "vermelhos": 1
-   },
-   {
     "nome": "Phil Foden",
     "time": "382",
     "escudo": "city",
@@ -1961,6 +2035,13 @@
     "nome": "Reinildo Mandava",
     "time": "366",
     "escudo": "sunderland",
+    "amarelos": 1,
+    "vermelhos": 1
+   },
+   {
+    "nome": "Rodrigo Bentancur",
+    "time": "367",
+    "escudo": "tottenham",
     "amarelos": 1,
     "vermelhos": 1
    },
@@ -1979,6 +2060,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Ryan Sessegnon",
+    "time": "370",
+    "escudo": "fulham",
+    "amarelos": 1,
+    "vermelhos": 1
+   },
+   {
     "nome": "Sasa Lukic",
     "time": "373",
     "escudo": "ipswich_town",
@@ -1986,23 +2074,23 @@
     "vermelhos": 0
    },
    {
-    "nome": "Tyler Adams",
-    "time": "349",
-    "escudo": "bournemouth",
+    "nome": "Shea Charles",
+    "time": "370",
+    "escudo": "fulham",
     "amarelos": 3,
     "vermelhos": 0
+   },
+   {
+    "nome": "Thomas Meunier",
+    "time": "366",
+    "escudo": "sunderland",
+    "amarelos": 1,
+    "vermelhos": 1
    },
    {
     "nome": "Virgil van Dijk",
     "time": "364",
     "escudo": "liverpool",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Vitaliy Mykolenko",
-    "time": "368",
-    "escudo": "everton",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2021,23 +2109,9 @@
     "vermelhos": 1
    },
    {
-    "nome": "Yoane Wissa",
-    "time": "361",
-    "escudo": "newcastle",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Adam Wharton",
     "time": "384",
     "escudo": "crystal",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Adrien Truffert",
-    "time": "349",
-    "escudo": "bournemouth",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2056,16 +2130,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Anan Khalaili",
-    "time": "384",
-    "escudo": "crystal",
+    "nome": "Andrey Santos",
+    "time": "360",
+    "escudo": "man_united",
     "amarelos": 2,
     "vermelhos": 0
    },
    {
-    "nome": "Andrey Santos",
-    "time": "360",
-    "escudo": "man_united",
+    "nome": "Anthony Elanga",
+    "time": "361",
+    "escudo": "newcastle",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2112,13 +2186,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Brooke Norton-Cuffy",
-    "time": "306",
-    "escudo": "hull_city",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Bruno Fernandes",
     "time": "360",
     "escudo": "man_united",
@@ -2129,6 +2196,13 @@
     "nome": "Bryan Mbeumo",
     "time": "360",
     "escudo": "man_united",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Charalambos Kostoulas",
+    "time": "331",
+    "escudo": "brighton",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2273,6 +2347,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "John Egan",
+    "time": "306",
+    "escudo": "hull_city",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Josko Gvardiol",
     "time": "382",
     "escudo": "city",
@@ -2336,6 +2417,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Lewis Miley",
+    "time": "361",
+    "escudo": "newcastle",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Luke O'Nien",
     "time": "366",
     "escudo": "sunderland",
@@ -2392,13 +2480,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Nobel Mendy",
-    "time": "306",
-    "escudo": "hull_city",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Rayan Cherki",
     "time": "382",
     "escudo": "city",
@@ -2411,13 +2492,6 @@
     "escudo": "hull_city",
     "amarelos": 2,
     "vermelhos": 0
-   },
-   {
-    "nome": "Rodrigo Bentancur",
-    "time": "367",
-    "escudo": "tottenham",
-    "amarelos": 0,
-    "vermelhos": 1
    },
    {
     "nome": "Romeo Lavia",
@@ -2434,13 +2508,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Ryan Sessegnon",
-    "time": "370",
-    "escudo": "fulham",
-    "amarelos": 0,
-    "vermelhos": 1
-   },
-   {
     "nome": "Sean Longstaff",
     "time": "357",
     "escudo": "leeds",
@@ -2451,13 +2518,6 @@
     "nome": "Semi Ajayi",
     "time": "306",
     "escudo": "hull_city",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Shea Charles",
-    "time": "370",
-    "escudo": "fulham",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2479,6 +2539,13 @@
     "nome": "Timothy Castagne",
     "time": "370",
     "escudo": "fulham",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Trai Hume",
+    "time": "366",
+    "escudo": "sunderland",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2539,13 +2606,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Anthony Elanga",
-    "time": "361",
-    "escudo": "newcastle",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Antonee Robinson",
     "time": "370",
     "escudo": "fulham",
@@ -2584,13 +2644,6 @@
     "nome": "Callum Wilson",
     "time": "337",
     "escudo": "brentford",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Charalambos Kostoulas",
-    "time": "331",
-    "escudo": "brighton",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2707,6 +2760,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Enzo Le Fée",
+    "time": "366",
+    "escudo": "sunderland",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Ethan Pinnock",
     "time": "388",
     "escudo": "coventry_city",
@@ -2780,6 +2840,13 @@
     "nome": "Jack Clarke",
     "time": "373",
     "escudo": "ipswich_town",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Jack Grealish",
+    "time": "368",
+    "escudo": "everton",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2861,13 +2928,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "John Egan",
-    "time": "306",
-    "escudo": "hull_city",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Jordan Henderson",
     "time": "363",
     "escudo": "chelsea",
@@ -2903,16 +2963,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Jurriën Timber",
-    "time": "359",
-    "escudo": "arsenal",
+    "nome": "Junior Kroupi",
+    "time": "349",
+    "escudo": "bournemouth",
     "amarelos": 1,
     "vermelhos": 0
    },
    {
-    "nome": "Justin Kluivert",
-    "time": "349",
-    "escudo": "bournemouth",
+    "nome": "Jurriën Timber",
+    "time": "359",
+    "escudo": "arsenal",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2960,13 +3020,6 @@
    },
    {
     "nome": "Lewis Hall",
-    "time": "361",
-    "escudo": "newcastle",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Lewis Miley",
     "time": "361",
     "escudo": "newcastle",
     "amarelos": 1,
@@ -3218,6 +3271,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Sorba Thomas",
+    "time": "306",
+    "escudo": "hull_city",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Tarik Muharemovic",
     "time": "357",
     "escudo": "leeds",
@@ -3228,13 +3288,6 @@
     "nome": "Tatsuhiro Sakamoto",
     "time": "388",
     "escudo": "coventry_city",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Thomas Meunier",
-    "time": "366",
-    "escudo": "sunderland",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3260,9 +3313,9 @@
     "vermelhos": 0
    },
    {
-    "nome": "Trai Hume",
-    "time": "366",
-    "escudo": "sunderland",
+    "nome": "Trey Nyoni",
+    "time": "364",
+    "escudo": "liverpool",
     "amarelos": 1,
     "vermelhos": 0
    },
