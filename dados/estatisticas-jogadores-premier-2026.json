@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-28T17:26:56",
+ "atualizado": "2026-11-29T01:56:12",
  "artilheiros": [
   {
    "nome": "Erling Haaland",
@@ -708,6 +708,12 @@
    "n": 4
   },
   {
+   "nome": "Alysson",
+   "time": "362",
+   "escudo": "villa",
+   "n": 3
+  },
+  {
    "nome": "Brian Brobbey",
    "time": "366",
    "escudo": "sunderland",
@@ -717,6 +723,12 @@
    "nome": "Charalambos Kostoulas",
    "time": "331",
    "escudo": "brighton",
+   "n": 3
+  },
+  {
+   "nome": "Emersonn",
+   "time": "373",
+   "escudo": "ipswich_town",
    "n": 3
   },
   {
@@ -747,6 +759,12 @@
    "nome": "Kiernan Dewsbury-Hall",
    "time": "368",
    "escudo": "everton",
+   "n": 3
+  },
+  {
+   "nome": "Leif Davis",
+   "time": "373",
+   "escudo": "ipswich_town",
    "n": 3
   },
   {
@@ -822,12 +840,6 @@
    "n": 3
   },
   {
-   "nome": "Alysson",
-   "time": "362",
-   "escudo": "villa",
-   "n": 2
-  },
-  {
    "nome": "Anthony Elanga",
    "time": "361",
    "escudo": "newcastle",
@@ -867,12 +879,6 @@
    "nome": "Dominic Solanke",
    "time": "367",
    "escudo": "tottenham",
-   "n": 2
-  },
-  {
-   "nome": "Emersonn",
-   "time": "373",
-   "escudo": "ipswich_town",
    "n": 2
   },
   {
@@ -957,12 +963,6 @@
    "nome": "Kristoffer Ajer",
    "time": "337",
    "escudo": "brentford",
-   "n": 2
-  },
-  {
-   "nome": "Leif Davis",
-   "time": "373",
-   "escudo": "ipswich_town",
    "n": 2
   },
   {
@@ -1314,6 +1314,12 @@
    "n": 1
   },
   {
+   "nome": "João Gomes",
+   "time": "362",
+   "escudo": "villa",
+   "n": 1
+  },
+  {
    "nome": "Jérémy Doku",
    "time": "382",
    "escudo": "city",
@@ -1553,6 +1559,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Matty Cash",
+    "time": "362",
+    "escudo": "villa",
+    "amarelos": 6,
+    "vermelhos": 0
+   },
+   {
     "nome": "Vitaly Janelt",
     "time": "337",
     "escudo": "brentford",
@@ -1577,13 +1590,6 @@
     "nome": "Matt Crooks",
     "time": "306",
     "escudo": "hull_city",
-    "amarelos": 5,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Matty Cash",
-    "time": "362",
-    "escudo": "villa",
     "amarelos": 5,
     "vermelhos": 0
    },
@@ -1679,6 +1685,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "João Gomes",
+    "time": "362",
+    "escudo": "villa",
+    "amarelos": 2,
+    "vermelhos": 1
+   },
+   {
     "nome": "Liam Delap",
     "time": "393",
     "escudo": "forest",
@@ -1725,6 +1738,13 @@
     "time": "363",
     "escudo": "chelsea",
     "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Alysson",
+    "time": "362",
+    "escudo": "villa",
+    "amarelos": 3,
     "vermelhos": 0
    },
    {
@@ -1805,18 +1825,18 @@
     "vermelhos": 0
    },
    {
+    "nome": "John McGinn",
+    "time": "362",
+    "escudo": "villa",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Josh King",
     "time": "370",
     "escudo": "fulham",
     "amarelos": 3,
     "vermelhos": 0
-   },
-   {
-    "nome": "João Gomes",
-    "time": "362",
-    "escudo": "villa",
-    "amarelos": 1,
-    "vermelhos": 1
    },
    {
     "nome": "Julio Enciso",
@@ -1959,6 +1979,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Sasa Lukic",
+    "time": "373",
+    "escudo": "ipswich_town",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Tyler Adams",
     "time": "349",
     "escudo": "bournemouth",
@@ -2018,13 +2045,6 @@
     "nome": "Alex Scott",
     "time": "349",
     "escudo": "bournemouth",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Alysson",
-    "time": "362",
-    "escudo": "villa",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2253,13 +2273,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "John McGinn",
-    "time": "362",
-    "escudo": "villa",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Josko Gvardiol",
     "time": "382",
     "escudo": "city",
@@ -2428,13 +2441,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Sasa Lukic",
-    "time": "373",
-    "escudo": "ipswich_town",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Sean Longstaff",
     "time": "357",
     "escudo": "leeds",
@@ -2561,6 +2567,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Boubacar Kamara",
+    "time": "362",
+    "escudo": "villa",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Brian Madjo",
     "time": "362",
     "escudo": "villa",
@@ -2669,6 +2682,13 @@
     "nome": "Dominik Szoboszlai",
     "time": "364",
     "escudo": "liverpool",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Emersonn",
+    "time": "373",
+    "escudo": "ipswich_town",
     "amarelos": 1,
     "vermelhos": 0
    },

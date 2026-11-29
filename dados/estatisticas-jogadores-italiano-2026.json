@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-28T17:27:00",
+ "atualizado": "2026-11-29T01:56:16",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -624,6 +624,12 @@
    "n": 8
   },
   {
+   "nome": "Marcus Thuram",
+   "time": "110",
+   "escudo": "inter",
+   "n": 8
+  },
+  {
    "nome": "Nikola Krstovic",
    "time": "105",
    "escudo": "atalanta",
@@ -633,12 +639,6 @@
    "nome": "Alphadjo Cissè",
    "time": "103",
    "escudo": "milan",
-   "n": 6
-  },
-  {
-   "nome": "Marcus Thuram",
-   "time": "110",
-   "escudo": "inter",
    "n": 6
   },
   {
@@ -672,9 +672,27 @@
    "n": 5
   },
   {
+   "nome": "Ché Adams",
+   "time": "239",
+   "escudo": "torino",
+   "n": 5
+  },
+  {
    "nome": "Davide Frattesi",
    "time": "112",
    "escudo": "lazio",
+   "n": 5
+  },
+  {
+   "nome": "Gustav Isaksen",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 5
+  },
+  {
+   "nome": "Lautaro Martínez",
+   "time": "110",
+   "escudo": "inter",
    "n": 5
   },
   {
@@ -702,12 +720,6 @@
    "n": 5
   },
   {
-   "nome": "Ché Adams",
-   "time": "239",
-   "escudo": "torino",
-   "n": 4
-  },
-  {
    "nome": "Diego Moreira",
    "time": "103",
    "escudo": "milan",
@@ -717,18 +729,6 @@
    "nome": "Franco Mastantuono",
    "time": "109",
    "escudo": "fiorentina",
-   "n": 4
-  },
-  {
-   "nome": "Gustav Isaksen",
-   "time": "112",
-   "escudo": "lazio",
-   "n": 4
-  },
-  {
-   "nome": "Lautaro Martínez",
-   "time": "110",
-   "escudo": "inter",
    "n": 4
   },
   {
@@ -861,6 +861,12 @@
    "nome": "Federico Bernardeschi",
    "time": "107",
    "escudo": "bologna",
+   "n": 3
+  },
+  {
+   "nome": "Petar Sucic",
+   "time": "110",
+   "escudo": "inter",
    "n": 3
   },
   {
@@ -1020,6 +1026,12 @@
    "n": 2
   },
   {
+   "nome": "Oliver Provstgaard",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 2
+  },
+  {
    "nome": "Romano Schmid",
    "time": "4057",
    "escudo": "frosinone",
@@ -1083,12 +1095,6 @@
    "nome": "Mattia Zaccagni",
    "time": "112",
    "escudo": "lazio",
-   "n": 2
-  },
-  {
-   "nome": "Petar Sucic",
-   "time": "110",
-   "escudo": "inter",
    "n": 2
   },
   {
@@ -1530,12 +1536,6 @@
    "n": 1
   },
   {
-   "nome": "Oliver Provstgaard",
-   "time": "112",
-   "escudo": "lazio",
-   "n": 1
-  },
-  {
    "nome": "Omari Hutchinson",
    "time": "103",
    "escudo": "milan",
@@ -1693,6 +1693,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Carlos Augusto",
+    "time": "110",
+    "escudo": "inter",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Danilo Veiga",
     "time": "113",
     "escudo": "lecce",
@@ -1763,6 +1770,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Alessandro Marcandalli",
+    "time": "3263",
+    "escudo": "genoa",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Anthony Oyono",
     "time": "4057",
     "escudo": "frosinone",
@@ -1773,13 +1787,6 @@
     "nome": "Antonio Raimondo",
     "time": "4057",
     "escudo": "frosinone",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Carlos Augusto",
-    "time": "110",
-    "escudo": "inter",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -1889,6 +1896,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Nicolò Barella",
+    "time": "110",
+    "escudo": "inter",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Oliver Provstgaard",
     "time": "112",
     "escudo": "lazio",
@@ -1990,13 +2004,6 @@
     "nome": "Alessandro Bastoni",
     "time": "110",
     "escudo": "inter",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Alessandro Marcandalli",
-    "time": "3263",
-    "escudo": "genoa",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2302,13 +2309,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Nicolò Barella",
-    "time": "110",
-    "escudo": "inter",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Nicolò Bertola",
     "time": "118",
     "escudo": "udinese",
@@ -2382,6 +2382,13 @@
     "nome": "Samuele Birindelli",
     "time": "4007",
     "escudo": "monza",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Saúl Coco",
+    "time": "239",
+    "escudo": "torino",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -3208,13 +3215,6 @@
     "nome": "Sascha Britschgi",
     "time": "115",
     "escudo": "parma",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Saúl Coco",
-    "time": "239",
-    "escudo": "torino",
     "amarelos": 1,
     "vermelhos": 0
    },
