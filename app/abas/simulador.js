@@ -770,7 +770,7 @@
   const VERBO = {
     titulo: ['é campeão', 'não é campeão', 'Título', 'Título'],
     lib: ['vai direto à Libertadores', 'fica fora do G4', 'Libertadores direta (1º a 4º)', 'G4'],
-    pre: ['garante ao menos a pré-Libertadores', 'fica fora do G6', 'Libertadores ou pré (1º a 6º)', 'Até a pré-Liberta'],
+    pre: ['garante ao menos a pré-Libertadores', 'fica fora do G6', 'Libertadores ou pré (1º a 6º)', 'Até a pré-Libertadores'],
     sula: ['garante ao menos a Sul-Americana', 'fica fora das copas', 'Ao menos a Sul-Americana (1º a 12º)', 'Sul-Americana'],
     escapar: ['escapa do rebaixamento', 'cai para a Série B', 'Escapar da queda', 'Escapar da queda'],
   };

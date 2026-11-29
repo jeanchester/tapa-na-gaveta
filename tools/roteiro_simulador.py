@@ -98,11 +98,12 @@ def simulador(pagina, saida, inteira):
         erros.append(f'meu time: esperava só os jogos que faltam ao Flamengo (1 a 4), achei {n_meu}')
     foto(pg, 'sim-390-6-meu-time')
     pg.click('.seg-cel [data-aba="chances"]')
-    pg.wait_for_selector('.obj', timeout=20000)
+    pg.wait_for_selector('.obj-chips', timeout=20000)
     calculado(pg)
+    # com o título/zonas já decididos (fim de temporada) não há .obj aberto: o que precisa vira só os chips
     foto(pg, 'sim-390-7-precisa', True)
     pg.goto(f'{BASE}?offline#/simulador/fluminense?aba=chances')
-    pg.wait_for_selector('.obj', timeout=20000)
+    pg.wait_for_selector('.obj-chips', timeout=20000)
     calculado(pg)
     foto(pg, 'sim-390-8-precisa-flu', True)
     pg.goto(f'{BASE}?offline#/simulador')
@@ -167,7 +168,7 @@ def simulador(pagina, saida, inteira):
         if tema == 'dark':
             pg.click('[data-a="limpar"]')
             pg.goto(f'{BASE}?offline#/simulador/palmeiras?aba=chances')
-            pg.wait_for_selector('.obj', timeout=20000)
+            pg.wait_for_selector('.obj-chips', timeout=20000)
             calculado(pg)
             foto(pg, 'sim-1280-dark-precisa')
         ctx.close()
