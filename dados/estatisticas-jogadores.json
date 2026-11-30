@@ -1,17 +1,17 @@
 {
- "atualizado": "2026-11-30T02:31:44",
+ "atualizado": "2026-11-30T22:07:02",
  "artilheiros": [
+  {
+   "nome": "Pedro",
+   "time": "819",
+   "escudo": "flamengo",
+   "n": 21
+  },
   {
    "nome": "Kevin Viveros",
    "time": "3458",
    "escudo": "athletico",
    "n": 21
-  },
-  {
-   "nome": "Pedro",
-   "time": "819",
-   "escudo": "flamengo",
-   "n": 20
   },
   {
    "nome": "Gabriel Barbosa",
@@ -29,18 +29,18 @@
    "nome": "Samuel Lino",
    "time": "819",
    "escudo": "flamengo",
+   "n": 14
+  },
+  {
+   "nome": "Renê",
+   "time": "3457",
+   "escudo": "vitoria",
    "n": 13
   },
   {
    "nome": "Jonathan Calleri",
    "time": "2026",
    "escudo": "sp",
-   "n": 12
-  },
-  {
-   "nome": "Renê",
-   "time": "3457",
-   "escudo": "vitoria",
    "n": 12
   },
   {
@@ -86,6 +86,12 @@
    "n": 10
   },
   {
+   "nome": "Neymar",
+   "time": "2674",
+   "escudo": "santos",
+   "n": 10
+  },
+  {
    "nome": "Pedro Rocha",
    "time": "3456",
    "escudo": "coritiba",
@@ -116,9 +122,15 @@
    "n": 8
   },
   {
-   "nome": "Neymar",
-   "time": "2674",
-   "escudo": "santos",
+   "nome": "Carlos Eduardo",
+   "time": "9169",
+   "escudo": "mirassol",
+   "n": 8
+  },
+  {
+   "nome": "Kaio",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 8
   },
   {
@@ -152,12 +164,6 @@
    "n": 7
   },
   {
-   "nome": "Carlos Eduardo",
-   "time": "9169",
-   "escudo": "mirassol",
-   "n": 7
-  },
-  {
    "nome": "Jefferson Savarino",
    "time": "3445",
    "escudo": "fluminense",
@@ -167,12 +173,6 @@
    "nome": "Lucas Paquetá",
    "time": "819",
    "escudo": "flamengo",
-   "n": 7
-  },
-  {
-   "nome": "Kaio",
-   "time": "874",
-   "escudo": "corinthians",
    "n": 7
   },
   {
@@ -200,15 +200,15 @@
    "n": 6
   },
   {
-   "nome": "Agustín Canobbio",
-   "time": "3445",
-   "escudo": "fluminense",
-   "n": 6
-  },
-  {
    "nome": "Renato Kayzer",
    "time": "3457",
    "escudo": "vitoria",
+   "n": 6
+  },
+  {
+   "nome": "Agustín Canobbio",
+   "time": "3445",
+   "escudo": "fluminense",
    "n": 6
   },
   {
@@ -236,15 +236,15 @@
    "n": 5
   },
   {
-   "nome": "Alex Telles",
-   "time": "6086",
-   "escudo": "botafogo",
-   "n": 5
-  },
-  {
    "nome": "Erick",
    "time": "3457",
    "escudo": "vitoria",
+   "n": 5
+  },
+  {
+   "nome": "Alex Telles",
+   "time": "6086",
+   "escudo": "botafogo",
    "n": 5
   },
   {
@@ -254,27 +254,27 @@
    "n": 5
   },
   {
-   "nome": "Marcinho",
-   "time": "9318",
-   "escudo": "chapecoense",
-   "n": 5
-  },
-  {
    "nome": "Andrés Gómez",
    "time": "3454",
    "escudo": "vasco",
    "n": 5
   },
   {
-   "nome": "Hércules",
-   "time": "3445",
-   "escudo": "fluminense",
+   "nome": "Marcinho",
+   "time": "9318",
+   "escudo": "chapecoense",
    "n": 5
   },
   {
    "nome": "Joaquín Lavega",
    "time": "3456",
    "escudo": "coritiba",
+   "n": 5
+  },
+  {
+   "nome": "Hércules",
+   "time": "3445",
+   "escudo": "fluminense",
    "n": 5
   },
   {
@@ -304,15 +304,15 @@
  ],
  "assistencias": [
   {
-   "nome": "Andreas Pereira",
-   "time": "2029",
-   "escudo": "palmeiras",
-   "n": 10
-  },
-  {
    "nome": "Josué Pesqueira",
    "time": "3456",
    "escudo": "coritiba",
+   "n": 11
+  },
+  {
+   "nome": "Andreas Pereira",
+   "time": "2029",
+   "escudo": "palmeiras",
    "n": 10
   },
   {
@@ -358,15 +358,15 @@
    "n": 7
   },
   {
-   "nome": "Keny Arroyo",
-   "time": "2022",
-   "escudo": "cruzeiro",
-   "n": 7
-  },
-  {
    "nome": "João Cruz",
    "time": "3458",
    "escudo": "athletico",
+   "n": 7
+  },
+  {
+   "nome": "Keny Arroyo",
+   "time": "2022",
+   "escudo": "cruzeiro",
    "n": 7
   },
   {
@@ -385,7 +385,7 @@
    "nome": "Igor Marques",
    "time": "9169",
    "escudo": "mirassol",
-   "n": 5
+   "n": 6
   },
   {
    "nome": "Alesson",
@@ -460,15 +460,15 @@
    "n": 4
   },
   {
-   "nome": "Alex Telles",
-   "time": "6086",
-   "escudo": "botafogo",
-   "n": 4
-  },
-  {
    "nome": "Reinaldo",
    "time": "9169",
    "escudo": "mirassol",
+   "n": 4
+  },
+  {
+   "nome": "Alex Telles",
+   "time": "6086",
+   "escudo": "botafogo",
    "n": 4
   },
   {
@@ -496,15 +496,15 @@
    "n": 4
   },
   {
-   "nome": "Jean Lucas",
-   "time": "9967",
-   "escudo": "bahia",
-   "n": 4
-  },
-  {
    "nome": "Cristian Pavón",
    "time": "6273",
    "escudo": "gremio",
+   "n": 4
+  },
+  {
+   "nome": "Jean Lucas",
+   "time": "9967",
+   "escudo": "bahia",
    "n": 4
   },
   {
@@ -514,7 +514,7 @@
    "n": 4
   },
   {
-   "nome": "Bruno Henrique",
+   "nome": "Jorginho",
    "time": "819",
    "escudo": "flamengo",
    "n": 4
@@ -523,6 +523,12 @@
    "nome": "Gabriel Barbosa",
    "time": "2674",
    "escudo": "santos",
+   "n": 4
+  },
+  {
+   "nome": "Bruno Henrique",
+   "time": "819",
+   "escudo": "flamengo",
    "n": 4
   },
   {
@@ -568,6 +574,12 @@
    "n": 4
   },
   {
+   "nome": "Neymar",
+   "time": "2674",
+   "escudo": "santos",
+   "n": 4
+  },
+  {
    "nome": "Hulk",
    "time": "3445",
    "escudo": "fluminense",
@@ -586,21 +598,9 @@
    "n": 4
   },
   {
-   "nome": "Yago Pikachu",
-   "time": "4936",
-   "escudo": "remo",
-   "n": 3
-  },
-  {
    "nome": "Lucas Barbosa",
    "time": "6079",
    "escudo": "bragantino",
-   "n": 3
-  },
-  {
-   "nome": "Kevin Viveros",
-   "time": "3458",
-   "escudo": "athletico",
    "n": 3
   }
  ],
@@ -2190,7 +2190,7 @@
    "n": 1
   },
   {
-   "nome": "Lucas Emanuel ",
+   "nome": "Lucas Emanuel",
    "time": "6086",
    "escudo": "botafogo",
    "n": 1
