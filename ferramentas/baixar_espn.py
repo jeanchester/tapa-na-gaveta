@@ -216,6 +216,28 @@ def resumo_cartoes(cartoes, jogos, times, LIGA='bra.1'):
     return {'limite_amarelos': limite, 'jogadores': out}
 
 
+def completar_artilharia(out, limite=50):
+    """O quadro de líderes da ESPN costuma atrasar uma rodada; os placares do dia já têm o gol. Quem
+    tem mais gols nos placares do que no quadro passa a valer o dos placares (nunca diminui, porque
+    um placar sem detalhes não conta o gol), e quem já passou do último do quadro entra nele."""
+    if out.get('fonte_artilharia') == 'placares' or not out.get('artilheiros'):
+        return out
+    placar = {(x['nome'], x['time']): x for x in out.get('gols_por_jogador') or []}
+    quadro, vistos = out['artilheiros'], set()
+    for a in quadro:
+        vistos.add((a['nome'], a['time']))
+        p = placar.get((a['nome'], a['time']))
+        if p and p['n'] > a['n']:
+            a['n'] = p['n']
+    piso = min(a['n'] for a in quadro) if len(quadro) >= limite else 0
+    for chave, p in placar.items():
+        if chave not in vistos and p['n'] > piso:
+            quadro.append({'nome': p['nome'], 'time': p['time'], 'escudo': p.get('escudo'), 'n': p['n']})
+    quadro.sort(key=lambda a: -a['n'])      # estável: a ordem da ESPN decide os empates
+    out['artilheiros'] = quadro[:limite]
+    return out
+
+
 def lideres(ano, gols, times, LIGA='bra.1'):
     """Artilheiros e garçons. Tenta o quadro de líderes da ESPN; sem ele, conta os gols do placar."""
     out = {'atualizado': datetime.datetime.now().isoformat(timespec='seconds'), 'artilheiros': [], 'assistencias': []}
@@ -254,7 +276,7 @@ def lideres(ano, gols, times, LIGA='bra.1'):
     if not out['artilheiros'] and todos:
         out['artilheiros'] = out['gols_por_jogador'][:50]
         out['fonte_artilharia'] = 'placares'
-    return out
+    return completar_artilharia(out)
 
 
 def ultimas_escalacoes(jogos, times, LIGA='bra.1'):
