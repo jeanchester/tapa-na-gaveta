@@ -1,23 +1,23 @@
 {
- "atualizado": "2026-11-28T17:25:14",
+ "atualizado": "2026-11-30T02:31:45",
  "times": {
   "flamengo": {
-   "jogo": "401841322",
-   "data": "2026-11-21T19:30Z",
-   "contra": "Palmeiras",
-   "esquema": "4-2-3-1",
+   "jogo": "401841333",
+   "data": "2026-11-29T19:00Z",
+   "contra": "Coritiba",
+   "esquema": "4-3-3",
    "titulares": [
     {
-     "n": "Agustín Rossi",
-     "curto": "A. Rossi",
-     "num": 1,
+     "n": "Andrew",
+     "curto": "Andrew",
+     "num": 42,
      "pos": "G",
      "lugar": 1
     },
     {
-     "n": "Danilo",
-     "curto": "Danilo",
-     "num": 13,
+     "n": "Vitão",
+     "curto": "Vitão",
+     "num": 44,
      "pos": "CD-L",
      "lugar": 6
     },
@@ -29,39 +29,39 @@
      "lugar": 5
     },
     {
-     "n": "Alex Sandro",
-     "curto": "Alex Sandro",
-     "num": 26,
+     "n": "Ayrton Lucas",
+     "curto": "Ayrton Lucas",
+     "num": 6,
      "pos": "LB",
      "lugar": 3
     },
     {
-     "n": "Guillermo Varela",
-     "curto": "G. Varela",
-     "num": 2,
+     "n": "Emerson Royal",
+     "curto": "E. Royal",
+     "num": 22,
      "pos": "RB",
      "lugar": 2
     },
     {
-     "n": "Giorgian de Arrascaeta",
-     "curto": "G. de Arrascaeta",
-     "num": 10,
-     "pos": "AM",
-     "lugar": 10
-    },
-    {
-     "n": "Jorginho",
-     "curto": "Jorginho",
-     "num": 21,
-     "pos": "LM",
+     "n": "Erick Pulgar",
+     "curto": "E. Pulgar",
+     "num": 5,
+     "pos": "CM",
      "lugar": 4
     },
     {
      "n": "Lucas Paquetá",
      "curto": "L. Paquetá",
      "num": 11,
-     "pos": "RM",
+     "pos": "LM",
      "lugar": 8
+    },
+    {
+     "n": "Joaquin Freitas",
+     "curto": "J. Freitas",
+     "num": 30,
+     "pos": "RM",
+     "lugar": 7
     },
     {
      "n": "Pedro",
@@ -71,18 +71,18 @@
      "lugar": 9
     },
     {
-     "n": "Samuel Lino",
-     "curto": "S. Lino",
-     "num": 16,
-     "pos": "AM-L",
+     "n": "Jorge Carrascal",
+     "curto": "J. Carrascal",
+     "num": 15,
+     "pos": "LF",
      "lugar": 11
     },
     {
-     "n": "Gonzalo Plata",
-     "curto": "G. Plata",
-     "num": 19,
-     "pos": "AM-R",
-     "lugar": 7
+     "n": "Luiz Araújo",
+     "curto": "L. Araújo",
+     "num": 7,
+     "pos": "RF",
+     "lugar": 10
     }
    ]
   },
@@ -342,10 +342,10 @@
    ]
   },
   "athletico": {
-   "jogo": "401841318",
-   "data": "2026-11-22T19:00Z",
-   "contra": "Remo",
-   "esquema": "3-4-2-1",
+   "jogo": "401841330",
+   "data": "2026-11-29T21:30Z",
+   "contra": "Mirassol",
+   "esquema": "3-5-2",
    "titulares": [
     {
      "n": "Mycael",
@@ -355,9 +355,9 @@
      "lugar": 1
     },
     {
-     "n": "Dantas",
-     "curto": "Dantas",
-     "num": 25,
+     "n": "Juan Felipe Aguirre",
+     "curto": "J. Felipe Aguirre",
+     "num": 33,
      "pos": "CD",
      "lugar": 5
     },
@@ -369,16 +369,16 @@
      "lugar": 4
     },
     {
-     "n": "Arthur Dias",
-     "curto": "A. Dias",
-     "num": 4,
+     "n": "Dantas",
+     "curto": "Dantas",
+     "num": 25,
      "pos": "CD-R",
      "lugar": 6
     },
     {
-     "n": "Luiz Gustavo",
-     "curto": "Luiz Gustavo",
-     "num": 14,
+     "n": "João Cruz",
+     "curto": "J. Cruz",
+     "num": 8,
      "pos": "CM-L",
      "lugar": 8
     },
@@ -388,6 +388,13 @@
      "num": 16,
      "pos": "CM-R",
      "lugar": 7
+    },
+    {
+     "n": "Luiz Gustavo",
+     "curto": "Luiz Gustavo",
+     "num": 14,
+     "pos": "AM",
+     "lugar": 11
     },
     {
      "n": "Stiven Mendoza",
@@ -407,15 +414,8 @@
      "n": "Kerwin Vargas",
      "curto": "K. Vargas",
      "num": 18,
-     "pos": "F",
-     "lugar": 9
-    },
-    {
-     "n": "Bruno Zapelli",
-     "curto": "B. Zapelli",
-     "num": 10,
      "pos": "CF-L",
-     "lugar": 11
+     "lugar": 9
     },
     {
      "n": "Leozinho",
@@ -427,9 +427,9 @@
    ]
   },
   "bahia": {
-   "jogo": "401841327",
-   "data": "2026-11-21T20:30Z",
-   "contra": "Coritiba",
+   "jogo": "401841336",
+   "data": "2026-11-29T00:00Z",
+   "contra": "Botafogo",
    "esquema": "4-3-3",
    "titulares": [
     {
@@ -461,16 +461,16 @@
      "lugar": 3
     },
     {
-     "n": "Marcos Victor",
-     "curto": "Marcos Victor",
-     "num": 44,
+     "n": "Román Gómez",
+     "curto": "R. Gómez",
+     "num": 31,
      "pos": "RB",
      "lugar": 2
     },
     {
-     "n": "Nicolás Acevedo",
-     "curto": "N. Acevedo",
-     "num": 5,
+     "n": "Caio Alexandre",
+     "curto": "Caio Alexandre",
+     "num": 8,
      "pos": "CM",
      "lugar": 4
     },
@@ -482,9 +482,9 @@
      "lugar": 8
     },
     {
-     "n": "Erick",
-     "curto": "Erick",
-     "num": 14,
+     "n": "Jean Lucas",
+     "curto": "Jean Lucas",
+     "num": 6,
      "pos": "RM",
      "lugar": 7
     },
@@ -511,11 +511,96 @@
     }
    ]
   },
+  "santos": {
+   "jogo": "401841332",
+   "data": "2026-11-29T19:00Z",
+   "contra": "Vitória",
+   "esquema": "4-2-3-1",
+   "titulares": [
+    {
+     "n": "Diogenes",
+     "curto": "Diogenes",
+     "num": 1,
+     "pos": "G",
+     "lugar": 1
+    },
+    {
+     "n": "João Alencar",
+     "curto": "João Alencar",
+     "num": 42,
+     "pos": "CD-L",
+     "lugar": 6
+    },
+    {
+     "n": "Willian Arão",
+     "curto": "W. Arão",
+     "num": 15,
+     "pos": "CD-R",
+     "lugar": 5
+    },
+    {
+     "n": "Luan Peres",
+     "curto": "L. Peres",
+     "num": 14,
+     "pos": "LB",
+     "lugar": 3
+    },
+    {
+     "n": "Rodinei",
+     "curto": "Rodinei",
+     "num": 23,
+     "pos": "RB",
+     "lugar": 2
+    },
+    {
+     "n": "Neymar",
+     "curto": "Neymar",
+     "num": 10,
+     "pos": "AM",
+     "lugar": 10
+    },
+    {
+     "n": "Arthur",
+     "curto": "Arthur",
+     "num": 6,
+     "pos": "LM",
+     "lugar": 4
+    },
+    {
+     "n": "Gustavo Henrique",
+     "curto": "G. Henrique",
+     "num": 48,
+     "pos": "RM",
+     "lugar": 8
+    },
+    {
+     "n": "Gabriel Barbosa",
+     "curto": "G. Barbosa",
+     "num": 9,
+     "pos": "F",
+     "lugar": 9
+    },
+    {
+     "n": "Everton",
+     "curto": "Everton",
+     "num": 7,
+     "pos": "AM-L",
+     "lugar": 11
+    },
+    {
+     "n": "Gabriel Bontempo",
+     "curto": "G. Bontempo",
+     "num": 8,
+     "pos": "AM-R",
+     "lugar": 7
+    }
+   ]
+  },
   "atleticomg": {
-   "jogo": "401841319",
-   "data": "2026-11-25T23:00Z",
-   "contra": "Corinthians",
-   "esquema": "4-1-4-1",
+   "jogo": "401841328",
+   "data": "2026-11-29T22:30Z",
+   "contra": "Vasco da Gama",
+   "esquema": "4-2-3-1",
    "titulares": [
     {
      "n": "Éverson",
@@ -532,18 +617,11 @@
      "lugar": 6
     },
     {
-     "n": "Léo Duarte",
-     "curto": "L. Duarte",
-     "num": 3,
+     "n": "Vitão",
+     "curto": "Vitão",
+     "num": 40,
      "pos": "CD-R",
      "lugar": 5
-    },
-    {
-     "n": "Tomás Pérez",
-     "curto": "T. Pérez",
-     "num": 25,
-     "pos": "DM",
-     "lugar": 4
     },
     {
      "n": "Renan Lodi",
@@ -560,47 +638,54 @@
      "lugar": 2
     },
     {
-     "n": "Kevin Castaño",
-     "curto": "K. Castaño",
-     "num": 15,
-     "pos": "CM-L",
+     "n": "Fred",
+     "curto": "Fred",
+     "num": 7,
+     "pos": "AM",
      "lugar": 10
     },
     {
-     "n": "Mamady Cissé",
-     "curto": "M. Cissé",
-     "num": 39,
-     "pos": "CM-R",
+     "n": "Kevin Castaño",
+     "curto": "K. Castaño",
+     "num": 15,
+     "pos": "LM",
+     "lugar": 4
+    },
+    {
+     "n": "Alan Franco",
+     "curto": "A. Franco",
+     "num": 21,
+     "pos": "RM",
      "lugar": 8
     },
     {
-     "n": "Tomás Cuello",
-     "curto": "T. Cuello",
-     "num": 28,
-     "pos": "LM",
-     "lugar": 11
+     "n": "Victor Hugo",
+     "curto": "Victor Hugo",
+     "num": 30,
+     "pos": "F",
+     "lugar": 9
     },
     {
      "n": "Bernard",
      "curto": "Bernard",
      "num": 11,
-     "pos": "RM",
-     "lugar": 7
+     "pos": "AM-L",
+     "lugar": 11
     },
     {
-     "n": "Thiago Borbas",
-     "curto": "T. Borbas",
-     "num": 18,
-     "pos": "F",
-     "lugar": 9
+     "n": "Tomás Cuello",
+     "curto": "T. Cuello",
+     "num": 28,
+     "pos": "AM-R",
+     "lugar": 7
     }
    ]
   },
   "bragantino": {
-   "jogo": "401841321",
-   "data": "2026-11-22T22:30Z",
-   "contra": "Vasco da Gama",
-   "esquema": "4-2-3-1",
+   "jogo": "401841331",
+   "data": "2026-11-29T21:30Z",
+   "contra": "Internacional",
+   "esquema": "4-3-3",
    "titulares": [
     {
      "n": "Tiago Volpi",
@@ -638,131 +723,131 @@
      "lugar": 2
     },
     {
-     "n": "Wallace Yan",
-     "curto": "W. Yan",
-     "num": 47,
-     "pos": "AM",
-     "lugar": 10
-    },
-    {
      "n": "Fabinho",
      "curto": "Fabinho",
      "num": 5,
-     "pos": "LM",
+     "pos": "CM",
      "lugar": 4
+    },
+    {
+     "n": "Gustavinho",
+     "curto": "Gustavinho",
+     "num": 22,
+     "pos": "LM",
+     "lugar": 8
     },
     {
      "n": "Ramires",
      "curto": "Ramires",
      "num": 7,
      "pos": "RM",
-     "lugar": 8
+     "lugar": 7
     },
     {
-     "n": "Eduardo Sasha",
-     "curto": "Eduardo Sasha",
-     "num": 8,
+     "n": "Isidro Pitta",
+     "curto": "I. Pitta",
+     "num": 9,
      "pos": "F",
      "lugar": 9
     },
     {
-     "n": "Henry Mosquera",
-     "curto": "H. Mosquera",
-     "num": 30,
-     "pos": "AM-L",
+     "n": "Fernando",
+     "curto": "Fernando",
+     "num": 11,
+     "pos": "LF",
      "lugar": 11
     },
     {
      "n": "Lucas Barbosa",
      "curto": "L. Barbosa",
      "num": 21,
-     "pos": "AM-R",
-     "lugar": 7
+     "pos": "RF",
+     "lugar": 10
     }
    ]
   },
-  "santos": {
-   "jogo": "401841320",
-   "data": "2026-11-24T00:00Z",
-   "contra": "Grêmio",
-   "esquema": "4-2-3-1",
+  "vasco": {
+   "jogo": "401841328",
+   "data": "2026-11-29T22:30Z",
+   "contra": "Atlético-MG",
+   "esquema": "4-1-4-1",
    "titulares": [
     {
-     "n": "Diogenes",
-     "curto": "Diogenes",
+     "n": "Léo Jardim",
+     "curto": "L. Jardim",
      "num": 1,
      "pos": "G",
      "lugar": 1
     },
     {
-     "n": "Willian Arão",
-     "curto": "W. Arão",
-     "num": 15,
+     "n": "Lucas Freitas",
+     "curto": "Lucas Freitas",
+     "num": 43,
      "pos": "CD-L",
      "lugar": 6
     },
     {
-     "n": "João Alencar",
-     "curto": "João Alencar",
-     "num": 42,
+     "n": "Gabriel Pereira",
+     "curto": "G. Pereira",
+     "num": 55,
      "pos": "CD-R",
      "lugar": 5
     },
     {
-     "n": "Luan Peres",
-     "curto": "L. Peres",
-     "num": 14,
+     "n": "Santiago Sosa",
+     "curto": "S. Sosa",
+     "num": 5,
+     "pos": "DM",
+     "lugar": 4
+    },
+    {
+     "n": "Cuiabano",
+     "curto": "Cuiabano",
+     "num": 66,
      "pos": "LB",
      "lugar": 3
     },
     {
-     "n": "Rodinei",
-     "curto": "Rodinei",
-     "num": 23,
+     "n": "José Luis Rodríguez",
+     "curto": "J. Rodríguez",
+     "num": 2,
      "pos": "RB",
      "lugar": 2
     },
     {
-     "n": "Neymar",
-     "curto": "Neymar",
-     "num": 10,
-     "pos": "AM",
+     "n": "Thiago Mendes",
+     "curto": "T. Mendes",
+     "num": 23,
+     "pos": "CM-L",
      "lugar": 10
     },
     {
-     "n": "Arthur",
-     "curto": "Arthur",
-     "num": 6,
-     "pos": "LM",
-     "lugar": 4
-    },
-    {
-     "n": "Philippe Coutinho",
-     "curto": "P. Coutinho",
-     "num": 11,
-     "pos": "RM",
+     "n": "Alan Lescano",
+     "curto": "A. Lescano",
+     "num": 22,
+     "pos": "CM-R",
      "lugar": 8
     },
     {
-     "n": "Gabriel Barbosa",
-     "curto": "G. Barbosa",
-     "num": 9,
-     "pos": "F",
-     "lugar": 9
-    },
-    {
-     "n": "Everton",
-     "curto": "Everton",
-     "num": 7,
-     "pos": "AM-L",
+     "n": "Brenner",
+     "curto": "Brenner",
+     "num": 20,
+     "pos": "LM",
      "lugar": 11
     },
     {
-     "n": "Gabriel Bontempo",
-     "curto": "G. Bontempo",
-     "num": 8,
-     "pos": "AM-R",
+     "n": "Andrés Gómez",
+     "curto": "A. Gómez",
+     "num": 11,
+     "pos": "RM",
      "lugar": 7
+    },
+    {
+     "n": "Bruno Duarte",
+     "curto": "B. Duarte",
+     "num": 19,
+     "pos": "F",
+     "lugar": 9
     }
    ]
   },
@@ -851,96 +936,11 @@
     }
    ]
   },
-  "vasco": {
-   "jogo": "401841321",
-   "data": "2026-11-22T22:30Z",
-   "contra": "Red Bull Bragantino",
-   "esquema": "4-1-4-1",
-   "titulares": [
-    {
-     "n": "Léo Jardim",
-     "curto": "L. Jardim",
-     "num": 1,
-     "pos": "G",
-     "lugar": 1
-    },
-    {
-     "n": "Robert",
-     "curto": "Robert",
-     "num": 30,
-     "pos": "CD-L",
-     "lugar": 6
-    },
-    {
-     "n": "Gabriel Pereira",
-     "curto": "G. Pereira",
-     "num": 55,
-     "pos": "CD-R",
-     "lugar": 5
-    },
-    {
-     "n": "Santiago Sosa",
-     "curto": "S. Sosa",
-     "num": 5,
-     "pos": "DM",
-     "lugar": 4
-    },
-    {
-     "n": "Cuiabano",
-     "curto": "Cuiabano",
-     "num": 66,
-     "pos": "LB",
-     "lugar": 3
-    },
-    {
-     "n": "Paulo Henrique",
-     "curto": "Paulo Henrique",
-     "num": 96,
-     "pos": "RB",
-     "lugar": 2
-    },
-    {
-     "n": "Thiago Mendes",
-     "curto": "T. Mendes",
-     "num": 23,
-     "pos": "CM-L",
-     "lugar": 10
-    },
-    {
-     "n": "Alan Lescano",
-     "curto": "A. Lescano",
-     "num": 22,
-     "pos": "CM-R",
-     "lugar": 8
-    },
-    {
-     "n": "Facundo Colidio",
-     "curto": "F. Colidio",
-     "num": 9,
-     "pos": "LM",
-     "lugar": 11
-    },
-    {
-     "n": "Andrés Gómez",
-     "curto": "A. Gómez",
-     "num": 11,
-     "pos": "RM",
-     "lugar": 7
-    },
-    {
-     "n": "Bruno Duarte",
-     "curto": "B. Duarte",
-     "num": 19,
-     "pos": "F",
-     "lugar": 9
-    }
-   ]
-  },
   "coritiba": {
-   "jogo": "401841327",
-   "data": "2026-11-21T20:30Z",
-   "contra": "Bahia",
-   "esquema": "3-4-3",
+   "jogo": "401841333",
+   "data": "2026-11-29T19:00Z",
+   "contra": "Flamengo",
+   "esquema": "4-3-3",
    "titulares": [
     {
      "n": "Pedro Luccas",
@@ -950,53 +950,53 @@
      "lugar": 1
     },
     {
-     "n": "Maicon",
-     "curto": "Maicon",
-     "num": 3,
-     "pos": "CD",
-     "lugar": 5
-    },
-    {
-     "n": "Bruno Melo",
-     "curto": "B. Melo",
-     "num": 26,
+     "n": "Jacy Maranhão",
+     "curto": "J. Maranhão",
+     "num": 55,
      "pos": "CD-L",
-     "lugar": 4
+     "lugar": 6
     },
     {
      "n": "Tiago",
      "curto": "Tiago",
      "num": 23,
      "pos": "CD-R",
-     "lugar": 6
+     "lugar": 5
     },
     {
-     "n": "Sebastián Gómez",
-     "curto": "S. Gómez",
-     "num": 19,
-     "pos": "CM-L",
-     "lugar": 8
-    },
-    {
-     "n": "Thiago Santos",
-     "curto": "T. Santos",
-     "num": 21,
-     "pos": "CM-R",
-     "lugar": 7
-    },
-    {
-     "n": "Felipe Jonatan",
-     "curto": "Felipe Jonatan",
-     "num": 6,
-     "pos": "LM",
+     "n": "Bruno Melo",
+     "curto": "B. Melo",
+     "num": 26,
+     "pos": "LB",
      "lugar": 3
     },
     {
      "n": "Tinga",
      "curto": "Tinga",
      "num": 2,
-     "pos": "RM",
+     "pos": "RB",
      "lugar": 2
+    },
+    {
+     "n": "Nicolás Fonseca",
+     "curto": "N. Fonseca",
+     "num": 5,
+     "pos": "CM",
+     "lugar": 4
+    },
+    {
+     "n": "Sebastián Gómez",
+     "curto": "S. Gómez",
+     "num": 19,
+     "pos": "LM",
+     "lugar": 8
+    },
+    {
+     "n": "Thiago Santos",
+     "curto": "T. Santos",
+     "num": 21,
+     "pos": "RM",
+     "lugar": 7
     },
     {
      "n": "Josué Pesqueira",
@@ -1009,22 +1009,22 @@
      "n": "Pedro Rocha",
      "curto": "P. Rocha",
      "num": 32,
-     "pos": "CF-L",
+     "pos": "LF",
      "lugar": 11
     },
     {
      "n": "Breno",
      "curto": "Breno",
      "num": 77,
-     "pos": "CF-R",
+     "pos": "RF",
      "lugar": 10
     }
    ]
   },
   "vitoria": {
-   "jogo": "401841323",
-   "data": "2026-11-23T22:30Z",
-   "contra": "Internacional",
+   "jogo": "401841332",
+   "data": "2026-11-29T19:00Z",
+   "contra": "Santos",
    "esquema": "4-2-3-1",
    "titulares": [
     {
@@ -1070,9 +1070,9 @@
      "lugar": 10
     },
     {
-     "n": "Emmanuel Martínez",
-     "curto": "E. Martínez",
-     "num": 6,
+     "n": "Caique",
+     "curto": "Caique",
+     "num": 95,
      "pos": "LM",
      "lugar": 4
     },
@@ -1106,95 +1106,10 @@
     }
    ]
   },
-  "botafogo": {
-   "jogo": "401841326",
-   "data": "2026-11-23T23:00Z",
-   "contra": "São Paulo",
-   "esquema": "3-4-3",
-   "titulares": [
-    {
-     "n": "Gabriel Batista",
-     "curto": "G. Batista",
-     "num": 12,
-     "pos": "G",
-     "lugar": 1
-    },
-    {
-     "n": "Gabriel Justino",
-     "curto": "G. Justino",
-     "num": 34,
-     "pos": "CD",
-     "lugar": 5
-    },
-    {
-     "n": "Fernando Marçal",
-     "curto": "F. Marçal",
-     "num": 21,
-     "pos": "CD-L",
-     "lugar": 4
-    },
-    {
-     "n": "Nahuel Ferraresi",
-     "curto": "N. Ferraresi",
-     "num": 5,
-     "pos": "CD-R",
-     "lugar": 6
-    },
-    {
-     "n": "Cristian Medina",
-     "curto": "C. Medina",
-     "num": 6,
-     "pos": "CM-L",
-     "lugar": 8
-    },
-    {
-     "n": "Allan",
-     "curto": "Allan",
-     "num": 25,
-     "pos": "CM-R",
-     "lugar": 7
-    },
-    {
-     "n": "Alex Telles",
-     "curto": "A. Telles",
-     "num": 13,
-     "pos": "LM",
-     "lugar": 3
-    },
-    {
-     "n": "Vitinho",
-     "curto": "Vitinho",
-     "num": 2,
-     "pos": "RM",
-     "lugar": 2
-    },
-    {
-     "n": "Tiquinho Soares",
-     "curto": "T. Soares",
-     "num": 9,
-     "pos": "F",
-     "lugar": 9
-    },
-    {
-     "n": "Matheus Martins",
-     "curto": "M. Martins",
-     "num": 11,
-     "pos": "CF-L",
-     "lugar": 11
-    },
-    {
-     "n": "Hakim Ziyech",
-     "curto": "H. Ziyech",
-     "num": 22,
-     "pos": "CF-R",
-     "lugar": 10
-    }
-   ]
-  },
   "corinthians": {
-   "jogo": "401841319",
-   "data": "2026-11-25T23:00Z",
-   "contra": "Atlético-MG",
+   "jogo": "401841334",
+   "data": "2026-11-29T21:30Z",
+   "contra": "Grêmio",
    "esquema": "4-2-3-1",
    "titulares": [
     {
@@ -1212,9 +1127,9 @@
      "lugar": 6
     },
     {
-     "n": "João Pedro",
-     "curto": "João Pedro",
-     "num": 4,
+     "n": "André Ramalho",
+     "curto": "A. Ramalho",
+     "num": 5,
      "pos": "CD-R",
      "lugar": 5
     },
@@ -1233,30 +1148,30 @@
      "lugar": 2
     },
     {
-     "n": "Vitinho",
-     "curto": "Vitinho",
-     "num": 11,
+     "n": "Memphis Depay",
+     "curto": "M. Depay",
+     "num": 10,
      "pos": "AM",
      "lugar": 10
-    },
-    {
-     "n": "Raniele",
-     "curto": "Raniele",
-     "num": 14,
-     "pos": "LM",
-     "lugar": 4
     },
     {
      "n": "Breno Bidon",
      "curto": "B. Bidon",
      "num": 7,
+     "pos": "LM",
+     "lugar": 4
+    },
+    {
+     "n": "André Carrillo",
+     "curto": "A. Carrillo",
+     "num": 19,
      "pos": "RM",
      "lugar": 8
     },
     {
-     "n": "Memphis Depay",
-     "curto": "M. Depay",
-     "num": 10,
+     "n": "Yuri Alberto",
+     "curto": "Y. Alberto",
+     "num": 9,
      "pos": "F",
      "lugar": 9
     },
@@ -1276,96 +1191,11 @@
     }
    ]
   },
-  "gremio": {
-   "jogo": "401841320",
-   "data": "2026-11-24T00:00Z",
-   "contra": "Santos",
-   "esquema": "4-1-4-1",
-   "titulares": [
-    {
-     "n": "Weverton",
-     "curto": "Weverton",
-     "num": 1,
-     "pos": "G",
-     "lugar": 1
-    },
-    {
-     "n": "Wálter Kannemann",
-     "curto": "W. Kannemann",
-     "num": 4,
-     "pos": "CD-L",
-     "lugar": 6
-    },
-    {
-     "n": "Wallace",
-     "curto": "Wallace",
-     "num": 82,
-     "pos": "CD-R",
-     "lugar": 5
-    },
-    {
-     "n": "Erick Noriega",
-     "curto": "E. Noriega",
-     "num": 8,
-     "pos": "DM",
-     "lugar": 4
-    },
-    {
-     "n": "Marlon",
-     "curto": "Marlon",
-     "num": 23,
-     "pos": "LB",
-     "lugar": 3
-    },
-    {
-     "n": "Diego Caito",
-     "curto": "Diego Caito",
-     "num": 27,
-     "pos": "RB",
-     "lugar": 2
-    },
-    {
-     "n": "Dodi",
-     "curto": "Dodi",
-     "num": 17,
-     "pos": "CM-L",
-     "lugar": 10
-    },
-    {
-     "n": "Mathías Villasanti",
-     "curto": "M. Villasanti",
-     "num": 20,
-     "pos": "CM-R",
-     "lugar": 8
-    },
-    {
-     "n": "Francis Amuzu",
-     "curto": "F. Amuzu",
-     "num": 9,
-     "pos": "LM",
-     "lugar": 11
-    },
-    {
-     "n": "Cristian Pavón",
-     "curto": "C. Pavón",
-     "num": 7,
-     "pos": "RM",
-     "lugar": 7
-    },
-    {
-     "n": "Carlos Vinícius",
-     "curto": "C. Vinícius",
-     "num": 95,
-     "pos": "F",
-     "lugar": 9
-    }
-   ]
-  },
   "mirassol": {
-   "jogo": "401841324",
-   "data": "2026-11-22T21:30Z",
-   "contra": "Fluminense",
-   "esquema": "4-4-2",
+   "jogo": "401841330",
+   "data": "2026-11-29T21:30Z",
+   "contra": "Athletico Paranaense",
+   "esquema": "4-2-3-1",
    "titulares": [
     {
      "n": "Walter",
@@ -1403,53 +1233,138 @@
      "lugar": 2
     },
     {
-     "n": "José Aldo",
-     "curto": "José Aldo",
-     "num": 21,
-     "pos": "CM-L",
-     "lugar": 8
+     "n": "Carlos Eduardo",
+     "curto": "Carlos Eduardo",
+     "num": 33,
+     "pos": "AM",
+     "lugar": 10
     },
     {
      "n": "Denilson",
      "curto": "Denilson",
      "num": 27,
-     "pos": "CM-R",
+     "pos": "LM",
      "lugar": 4
+    },
+    {
+     "n": "Neto Moura",
+     "curto": "Neto Moura",
+     "num": 25,
+     "pos": "RM",
+     "lugar": 8
+    },
+    {
+     "n": "Zé Roberto",
+     "curto": "Zé Roberto",
+     "num": 99,
+     "pos": "F",
+     "lugar": 9
     },
     {
      "n": "Alesson",
      "curto": "Alesson",
      "num": 77,
-     "pos": "LM",
+     "pos": "AM-L",
      "lugar": 11
     },
     {
-     "n": "Wallison Luiz",
-     "curto": "Wallison Luiz",
-     "num": 80,
-     "pos": "RM",
+     "n": "Edson Carioca",
+     "curto": "E. Carioca",
+     "num": 95,
+     "pos": "AM-R",
      "lugar": 7
+    }
+   ]
+  },
+  "botafogo": {
+   "jogo": "401841336",
+   "data": "2026-11-29T00:00Z",
+   "contra": "Bahia",
+   "esquema": "4-2-3-1",
+   "titulares": [
+    {
+     "n": "Gabriel Batista",
+     "curto": "G. Batista",
+     "num": 12,
+     "pos": "G",
+     "lugar": 1
     },
     {
-     "n": "Bruno Santos",
-     "curto": "Bruno Santos",
-     "num": 30,
-     "pos": "CF-L",
+     "n": "Arthur Chaves",
+     "curto": "A. Chaves",
+     "num": 3,
+     "pos": "CD-L",
+     "lugar": 6
+    },
+    {
+     "n": "Kaio",
+     "curto": "Kaio",
+     "num": 31,
+     "pos": "CD-R",
+     "lugar": 5
+    },
+    {
+     "n": "Alex Telles",
+     "curto": "A. Telles",
+     "num": 13,
+     "pos": "LB",
+     "lugar": 3
+    },
+    {
+     "n": "Vitinho",
+     "curto": "Vitinho",
+     "num": 2,
+     "pos": "RB",
+     "lugar": 2
+    },
+    {
+     "n": "Cristian Medina",
+     "curto": "C. Medina",
+     "num": 6,
+     "pos": "AM",
+     "lugar": 10
+    },
+    {
+     "n": "Victor Hugo",
+     "curto": "Victor Hugo",
+     "num": 75,
+     "pos": "LM",
+     "lugar": 4
+    },
+    {
+     "n": "Danilo Santos",
+     "curto": "D. Santos",
+     "num": 8,
+     "pos": "RM",
+     "lugar": 8
+    },
+    {
+     "n": "Tiquinho Soares",
+     "curto": "T. Soares",
+     "num": 9,
+     "pos": "F",
      "lugar": 9
     },
     {
-     "n": "Carlos Eduardo",
-     "curto": "Carlos Eduardo",
-     "num": 33,
-     "pos": "CF-R",
-     "lugar": 10
+     "n": "Álvaro Montoro",
+     "curto": "Á. Montoro",
+     "num": 10,
+     "pos": "AM-L",
+     "lugar": 11
+    },
+    {
+     "n": "Matheus Martins",
+     "curto": "M. Martins",
+     "num": 11,
+     "pos": "AM-R",
+     "lugar": 7
     }
    ]
   },
   "internacional": {
-   "jogo": "401841323",
-   "data": "2026-11-23T22:30Z",
-   "contra": "Vitória",
+   "jogo": "401841331",
+   "data": "2026-11-29T21:30Z",
+   "contra": "Red Bull Bragantino",
    "esquema": "3-4-2-1",
    "titulares": [
     {
@@ -1460,9 +1375,9 @@
      "lugar": 1
     },
     {
-     "n": "Gabriel Mercado",
-     "curto": "G. Mercado",
-     "num": 25,
+     "n": "Guillermo Maripán",
+     "curto": "G. Maripán",
+     "num": 3,
      "pos": "CD",
      "lugar": 5
     },
@@ -1481,16 +1396,16 @@
      "lugar": 6
     },
     {
-     "n": "Rodrigo Villagra",
-     "curto": "R. Villagra",
-     "num": 5,
+     "n": "Thiago Maia",
+     "curto": "T. Maia",
+     "num": 29,
      "pos": "CM-L",
      "lugar": 8
     },
     {
-     "n": "Ronaldo",
-     "curto": "Ronaldo",
-     "num": 16,
+     "n": "Rodrigo Villagra",
+     "curto": "R. Villagra",
+     "num": 5,
      "pos": "CM-R",
      "lugar": 7
     },
@@ -1509,16 +1424,16 @@
      "lugar": 2
     },
     {
-     "n": "Alerrando",
-     "curto": "Alerrando",
-     "num": 9,
+     "n": "João Bezerra",
+     "curto": "João Bezerra",
+     "num": 49,
      "pos": "F",
      "lugar": 9
     },
     {
-     "n": "Johan Carbonero",
-     "curto": "J. Carbonero",
-     "num": 7,
+     "n": "Alan Patrick",
+     "curto": "Alan Patrick",
+     "num": 10,
      "pos": "CF-L",
      "lugar": 11
     },
@@ -1526,6 +1441,91 @@
      "n": "Vitinho",
      "curto": "Vitinho",
      "num": 28,
+     "pos": "CF-R",
+     "lugar": 10
+    }
+   ]
+  },
+  "gremio": {
+   "jogo": "401841334",
+   "data": "2026-11-29T21:30Z",
+   "contra": "Corinthians",
+   "esquema": "3-4-3",
+   "titulares": [
+    {
+     "n": "Weverton",
+     "curto": "Weverton",
+     "num": 1,
+     "pos": "G",
+     "lugar": 1
+    },
+    {
+     "n": "Fabián Balbuena",
+     "curto": "F. Balbuena",
+     "num": 2,
+     "pos": "CD",
+     "lugar": 5
+    },
+    {
+     "n": "Wallace",
+     "curto": "Wallace",
+     "num": 82,
+     "pos": "CD-L",
+     "lugar": 4
+    },
+    {
+     "n": "Gustavo Martins",
+     "curto": "G. Martins",
+     "num": 6,
+     "pos": "CD-R",
+     "lugar": 6
+    },
+    {
+     "n": "Mathías Villasanti",
+     "curto": "M. Villasanti",
+     "num": 20,
+     "pos": "CM-L",
+     "lugar": 8
+    },
+    {
+     "n": "Dodi",
+     "curto": "Dodi",
+     "num": 17,
+     "pos": "CM-R",
+     "lugar": 7
+    },
+    {
+     "n": "Marlon",
+     "curto": "Marlon",
+     "num": 23,
+     "pos": "LM",
+     "lugar": 3
+    },
+    {
+     "n": "João Pedro",
+     "curto": "João Pedro",
+     "num": 18,
+     "pos": "RM",
+     "lugar": 2
+    },
+    {
+     "n": "Carlos Vinícius",
+     "curto": "C. Vinícius",
+     "num": 95,
+     "pos": "F",
+     "lugar": 9
+    },
+    {
+     "n": "Francis Amuzu",
+     "curto": "F. Amuzu",
+     "num": 9,
+     "pos": "CF-L",
+     "lugar": 11
+    },
+    {
+     "n": "Cristian Pavón",
+     "curto": "C. Pavón",
+     "num": 7,
      "pos": "CF-R",
      "lugar": 10
     }
