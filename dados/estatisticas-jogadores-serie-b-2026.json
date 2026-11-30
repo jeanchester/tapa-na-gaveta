@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-22T16:57:36",
+ "atualizado": "2026-11-30T02:31:49",
  "artilheiros": [
   {
    "nome": "Mikael",
@@ -44,6 +44,12 @@
    "n": 12
   },
   {
+   "nome": "Maílton dos Santos",
+   "time": "6272",
+   "escudo": "fortaleza",
+   "n": 11
+  },
+  {
    "nome": "Hygor",
    "time": "10281",
    "escudo": "botafogosp",
@@ -77,12 +83,6 @@
    "nome": "Everton Morelli",
    "time": "10281",
    "escudo": "botafogosp",
-   "n": 10
-  },
-  {
-   "nome": "Maílton dos Santos",
-   "time": "6272",
-   "escudo": "fortaleza",
    "n": 10
   },
   {
@@ -128,6 +128,18 @@
    "n": 7
   },
   {
+   "nome": "Marcelo Hermes",
+   "time": "9971",
+   "escudo": "criciuma",
+   "n": 6
+  },
+  {
+   "nome": "Fellipe Mateus",
+   "time": "9971",
+   "escudo": "criciuma",
+   "n": 6
+  },
+  {
    "nome": "Dadá",
    "time": "9970",
    "escudo": "crb",
@@ -137,12 +149,6 @@
    "nome": "Juninho",
    "time": "18127",
    "escudo": "novorizontino",
-   "n": 6
-  },
-  {
-   "nome": "Fellipe Mateus",
-   "time": "9971",
-   "escudo": "criciuma",
    "n": 6
   },
   {
@@ -182,6 +188,12 @@
    "n": 6
   },
   {
+   "nome": "Dudu",
+   "time": "9973",
+   "escudo": "vilanova",
+   "n": 5
+  },
+  {
    "nome": "Danielzinho",
    "time": "9970",
    "escudo": "crb",
@@ -197,12 +209,6 @@
    "nome": "Marcos Paulo",
    "time": "6270",
    "escudo": "juventude",
-   "n": 5
-  },
-  {
-   "nome": "Dudu",
-   "time": "9973",
-   "escudo": "vilanova",
    "n": 5
   },
   {
@@ -254,15 +260,15 @@
    "n": 5
   },
   {
-   "nome": "Anselmo Ramon",
-   "time": "3395",
-   "escudo": "goias",
-   "n": 5
-  },
-  {
    "nome": "Juan Miritello",
    "time": "6272",
    "escudo": "fortaleza",
+   "n": 5
+  },
+  {
+   "nome": "Anselmo Ramon",
+   "time": "3395",
+   "escudo": "goias",
    "n": 5
   },
   {
@@ -294,12 +300,6 @@
    "time": "10357",
    "escudo": "atleticogo",
    "n": 4
-  },
-  {
-   "nome": "Marcelo Hermes",
-   "time": "9971",
-   "escudo": "criciuma",
-   "n": 4
   }
  ],
  "assistencias": [
@@ -322,15 +322,21 @@
    "n": 9
   },
   {
-   "nome": "Jean Lucas Figueiredo",
-   "time": "9966",
-   "escudo": "avai",
-   "n": 7
-  },
-  {
    "nome": "Marquinhos Gabriel",
    "time": "9973",
    "escudo": "vilanova",
+   "n": 8
+  },
+  {
+   "nome": "Rómulo Otero",
+   "time": "9971",
+   "escudo": "criciuma",
+   "n": 7
+  },
+  {
+   "nome": "Jean Lucas Figueiredo",
+   "time": "9966",
+   "escudo": "avai",
    "n": 7
   },
   {
@@ -400,21 +406,15 @@
    "n": 5
   },
   {
-   "nome": "Robson",
-   "time": "18127",
-   "escudo": "novorizontino",
-   "n": 5
-  },
-  {
-   "nome": "Rómulo Otero",
-   "time": "9971",
-   "escudo": "criciuma",
-   "n": 5
-  },
-  {
    "nome": "João Pedro Vieira",
    "time": "9973",
    "escudo": "vilanova",
+   "n": 5
+  },
+  {
+   "nome": "Robson",
+   "time": "18127",
+   "escudo": "novorizontino",
    "n": 5
   },
   {
@@ -427,6 +427,12 @@
    "nome": "Aderlan Silva",
    "time": "6270",
    "escudo": "juventude",
+   "n": 5
+  },
+  {
+   "nome": "Dodô",
+   "time": "9973",
+   "escudo": "vilanova",
    "n": 5
   },
   {
@@ -472,15 +478,15 @@
    "n": 4
   },
   {
-   "nome": "Lino",
-   "time": "11268",
-   "escudo": "saobernardo",
-   "n": 4
-  },
-  {
    "nome": "Bruno José",
    "time": "10357",
    "escudo": "atleticogo",
+   "n": 4
+  },
+  {
+   "nome": "Lino",
+   "time": "11268",
+   "escudo": "saobernardo",
    "n": 4
   },
   {
@@ -538,15 +544,15 @@
    "n": 4
   },
   {
-   "nome": "Hugo",
-   "time": "10281",
-   "escudo": "botafogosp",
-   "n": 3
-  },
-  {
    "nome": "Guilherme Almeida",
    "time": "10357",
    "escudo": "atleticogo",
+   "n": 3
+  },
+  {
+   "nome": "Hugo",
+   "time": "10281",
+   "escudo": "botafogosp",
    "n": 3
   },
   {
@@ -556,15 +562,9 @@
    "n": 3
   },
   {
-   "nome": "Luis",
-   "time": "18127",
-   "escudo": "novorizontino",
-   "n": 3
-  },
-  {
-   "nome": "Kauan",
-   "time": "17313",
-   "escudo": "cuiaba",
+   "nome": "Maílton dos Santos",
+   "time": "6272",
+   "escudo": "fortaleza",
    "n": 3
   },
   {
@@ -574,9 +574,9 @@
    "n": 3
   },
   {
-   "nome": "Maílton dos Santos",
-   "time": "6272",
-   "escudo": "fortaleza",
+   "nome": "Luis",
+   "time": "18127",
+   "escudo": "novorizontino",
    "n": 3
   },
   {
@@ -586,21 +586,21 @@
    "n": 3
   },
   {
+   "nome": "Kauan",
+   "time": "17313",
+   "escudo": "cuiaba",
+   "n": 3
+  },
+  {
+   "nome": "Luiz Fernando",
+   "time": "6272",
+   "escudo": "fortaleza",
+   "n": 3
+  },
+  {
    "nome": "Aylon",
    "time": "18187",
    "escudo": "operario",
-   "n": 3
-  },
-  {
-   "nome": "Thiago Fernandes",
-   "time": "9970",
-   "escudo": "crb",
-   "n": 3
-  },
-  {
-   "nome": "Matías Segovia",
-   "time": "6154",
-   "escudo": "americamg",
    "n": 3
   }
  ],
@@ -672,6 +672,12 @@
    "n": 11
   },
   {
+   "nome": "Maílton dos Santos",
+   "time": "6272",
+   "escudo": "fortaleza",
+   "n": 11
+  },
+  {
    "nome": "Janderson",
    "time": "9973",
    "escudo": "vilanova",
@@ -681,12 +687,6 @@
    "nome": "Raí",
    "time": "6270",
    "escudo": "juventude",
-   "n": 10
-  },
-  {
-   "nome": "Maílton dos Santos",
-   "time": "6272",
-   "escudo": "fortaleza",
    "n": 10
   },
   {
@@ -825,6 +825,12 @@
    "nome": "Lucas Lima",
    "time": "11268",
    "escudo": "saobernardo",
+   "n": 5
+  },
+  {
+   "nome": "Marcelo Hermes",
+   "time": "9971",
+   "escudo": "criciuma",
    "n": 5
   },
   {
@@ -966,12 +972,6 @@
    "n": 4
   },
   {
-   "nome": "Marcelo Hermes",
-   "time": "9971",
-   "escudo": "criciuma",
-   "n": 4
-  },
-  {
    "nome": "Pedro Vitor",
    "time": "11268",
    "escudo": "saobernardo",
@@ -1005,6 +1005,12 @@
    "nome": "Ian Luccas",
    "time": "20851",
    "escudo": "athleticbr",
+   "n": 4
+  },
+  {
+   "nome": "João Pedro Vieira",
+   "time": "9973",
+   "escudo": "vilanova",
    "n": 4
   },
   {
@@ -1257,12 +1263,6 @@
    "nome": "Guilherme",
    "time": "10357",
    "escudo": "atleticogo",
-   "n": 3
-  },
-  {
-   "nome": "João Pedro Vieira",
-   "time": "9973",
-   "escudo": "vilanova",
    "n": 3
   },
   {
@@ -2226,6 +2226,12 @@
    "n": 1
   },
   {
+   "nome": "Lucas Xavier Gazal",
+   "time": "6272",
+   "escudo": "fortaleza",
+   "n": 1
+  },
+  {
    "nome": "Lucca",
    "time": "6272",
    "escudo": "fortaleza",
@@ -2882,6 +2888,16 @@
     "pendurado": true
    },
    {
+    "nome": "Cunha",
+    "time": "3459",
+    "escudo": "pontepreta",
+    "amarelos": 8,
+    "vermelhos": 0,
+    "ciclo": 2,
+    "suspenso": false,
+    "pendurado": true
+   },
+   {
     "nome": "Gabriel Boschilia",
     "time": "18187",
     "escudo": "operario",
@@ -2930,16 +2946,6 @@
     "ciclo": 0,
     "suspenso": false,
     "pendurado": false
-   },
-   {
-    "nome": "Lucas Cunha",
-    "time": "3459",
-    "escudo": "pontepreta",
-    "amarelos": 8,
-    "vermelhos": 0,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true
    },
    {
     "nome": "Lucas Lovat",
