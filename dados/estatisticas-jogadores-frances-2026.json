@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-29T17:30:49",
+ "atualizado": "2026-11-30T02:33:27",
  "artilheiros": [
   {
    "nome": "Lassine Sinayoko",
@@ -627,7 +627,7 @@
    "nome": "Esteban Lepaul",
    "time": "169",
    "escudo": "rennes",
-   "n": 7
+   "n": 9
   },
   {
    "nome": "Abdallah Sima",
@@ -654,6 +654,12 @@
    "n": 6
   },
   {
+   "nome": "Casper Tengstedt",
+   "time": "179",
+   "escudo": "toulouse",
+   "n": 6
+  },
+  {
    "nome": "Ferran Torres",
    "time": "160",
    "escudo": "paris",
@@ -669,12 +675,6 @@
    "nome": "Ludovic Ajorque",
    "time": "6997",
    "escudo": "brest",
-   "n": 5
-  },
-  {
-   "nome": "Casper Tengstedt",
-   "time": "179",
-   "escudo": "toulouse",
    "n": 5
   },
   {
@@ -705,6 +705,12 @@
    "nome": "Sebastian Szymanski",
    "time": "169",
    "escudo": "rennes",
+   "n": 4
+  },
+  {
+   "nome": "Thomas Jørgensen",
+   "time": "179",
+   "escudo": "toulouse",
    "n": 4
   },
   {
@@ -810,12 +816,6 @@
    "n": 3
   },
   {
-   "nome": "Thomas Jørgensen",
-   "time": "179",
-   "escudo": "toulouse",
-   "n": 3
-  },
-  {
    "nome": "Conrad Harder",
    "time": "180",
    "escudo": "strasbourg",
@@ -882,6 +882,12 @@
    "n": 2
   },
   {
+   "nome": "Folarin Balogun",
+   "time": "174",
+   "escudo": "monaco",
+   "n": 2
+  },
+  {
    "nome": "Franjo Ivanovic",
    "time": "175",
    "escudo": "lens",
@@ -921,6 +927,12 @@
    "nome": "Matthieu Udol",
    "time": "175",
    "escudo": "lens",
+   "n": 2
+  },
+  {
+   "nome": "Matthis Abline",
+   "time": "174",
+   "escudo": "monaco",
    "n": 2
   },
   {
@@ -975,6 +987,12 @@
    "nome": "Samuel Amo-Ameyaw",
    "time": "180",
    "escudo": "strasbourg",
+   "n": 2
+  },
+  {
+   "nome": "Sion Oppong",
+   "time": "179",
+   "escudo": "toulouse",
    "n": 2
   },
   {
@@ -1098,12 +1116,6 @@
    "n": 1
   },
   {
-   "nome": "Folarin Balogun",
-   "time": "174",
-   "escudo": "monaco",
-   "n": 1
-  },
-  {
    "nome": "Gabin Bernardeau",
    "time": "273",
    "escudo": "lorient",
@@ -1173,6 +1185,12 @@
    "nome": "Jeremy Le Douaron",
    "time": "170",
    "escudo": "troyes",
+   "n": 1
+  },
+  {
+   "nome": "Keito Nakamura",
+   "time": "167",
+   "escudo": "lyon",
    "n": 1
   },
   {
@@ -1275,12 +1293,6 @@
    "nome": "Martial Godo",
    "time": "180",
    "escudo": "strasbourg",
-   "n": 1
-  },
-  {
-   "nome": "Matthis Abline",
-   "time": "174",
-   "escudo": "monaco",
    "n": 1
   },
   {
@@ -1410,12 +1422,6 @@
    "n": 1
   },
   {
-   "nome": "Sion Oppong",
-   "time": "179",
-   "escudo": "toulouse",
-   "n": 1
-  },
-  {
    "nome": "Soriba Diaoune",
    "time": "166",
    "escudo": "lille",
@@ -1461,6 +1467,12 @@
    "nome": "Valentin Rongier",
    "time": "169",
    "escudo": "rennes",
+   "n": 1
+  },
+  {
+   "nome": "Vanderson",
+   "time": "174",
+   "escudo": "monaco",
    "n": 1
   },
   {
@@ -1611,6 +1623,13 @@
     "nome": "Noa Boissé",
     "time": "2697",
     "escudo": "le_mans",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Vanderson",
+    "time": "174",
+    "escudo": "monaco",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -1804,13 +1823,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Vanderson",
-    "time": "174",
-    "escudo": "monaco",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Youssouf Ndayishimiye",
     "time": "2502",
     "escudo": "nice",
@@ -1821,6 +1833,13 @@
     "nome": "Angel Gomes",
     "time": "176",
     "escudo": "marseille",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Aron Donnum",
+    "time": "179",
+    "escudo": "toulouse",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -1923,6 +1942,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Ernest Nuamah",
+    "time": "167",
+    "escudo": "lyon",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Esteban Lepaul",
     "time": "169",
     "escudo": "rennes",
@@ -1979,6 +2005,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Kail Boudache",
+    "time": "167",
+    "escudo": "lyon",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Keito Nakamura",
     "time": "167",
     "escudo": "lyon",
@@ -1996,6 +2029,13 @@
     "nome": "Lucas Tousart",
     "time": "6997",
     "escudo": "brest",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Mahamadou Nagida",
+    "time": "169",
+    "escudo": "rennes",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2085,6 +2125,13 @@
    },
    {
     "nome": "Przemyslaw Frankowski",
+    "time": "169",
+    "escudo": "rennes",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Quentin Merlin",
     "time": "169",
     "escudo": "rennes",
     "amarelos": 2,
@@ -2266,13 +2313,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Aron Donnum",
-    "time": "179",
-    "escudo": "toulouse",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Arthur Avom",
     "time": "273",
     "escudo": "lorient",
@@ -2420,9 +2460,9 @@
     "vermelhos": 0
    },
    {
-    "nome": "Ernest Nuamah",
-    "time": "167",
-    "escudo": "lyon",
+    "nome": "Eric Dier",
+    "time": "174",
+    "escudo": "monaco",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2486,6 +2526,13 @@
     "nome": "Haris Belkebla",
     "time": "7868",
     "escudo": "angers",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Henrick Do Marcolino",
+    "time": "169",
+    "escudo": "rennes",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2623,13 +2670,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Kail Boudache",
-    "time": "167",
-    "escudo": "lyon",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Karim Coulibaly",
     "time": "180",
     "escudo": "strasbourg",
@@ -2710,13 +2750,6 @@
     "nome": "Maghnes Akliouche",
     "time": "160",
     "escudo": "paris",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Mahamadou Nagida",
-    "time": "169",
-    "escudo": "rennes",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2948,13 +2981,6 @@
     "nome": "Prosper Peter",
     "time": "7868",
     "escudo": "angers",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Quentin Merlin",
-    "time": "169",
-    "escudo": "rennes",
     "amarelos": 1,
     "vermelhos": 0
    },

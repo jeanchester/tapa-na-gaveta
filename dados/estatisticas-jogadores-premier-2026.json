@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-29T17:30:42",
+ "atualizado": "2026-11-30T02:33:22",
  "artilheiros": [
   {
    "nome": "Erling Haaland",
@@ -609,7 +609,7 @@
    "nome": "Erling Haaland",
    "time": "382",
    "escudo": "city",
-   "n": 9
+   "n": 10
   },
   {
    "nome": "Alexander Isak",
@@ -675,6 +675,12 @@
    "nome": "Bryan Mbeumo",
    "time": "360",
    "escudo": "man_united",
+   "n": 4
+  },
+  {
+   "nome": "Kai Havertz",
+   "time": "359",
+   "escudo": "arsenal",
    "n": 4
   },
   {
@@ -765,12 +771,6 @@
    "nome": "Jørgen Strand Larsen",
    "time": "384",
    "escudo": "crystal",
-   "n": 3
-  },
-  {
-   "nome": "Kai Havertz",
-   "time": "359",
-   "escudo": "arsenal",
    "n": 3
   },
   {
@@ -909,6 +909,12 @@
    "nome": "Dominic Solanke",
    "time": "367",
    "escudo": "tottenham",
+   "n": 2
+  },
+  {
+   "nome": "Enzo Fernández",
+   "time": "382",
+   "escudo": "city",
    "n": 2
   },
   {
@@ -1218,12 +1224,6 @@
    "n": 1
   },
   {
-   "nome": "Enzo Fernández",
-   "time": "382",
-   "escudo": "city",
-   "n": 1
-  },
-  {
    "nome": "Ezri Konsa",
    "time": "359",
    "escudo": "arsenal",
@@ -1323,6 +1323,12 @@
    "nome": "João Gomes",
    "time": "362",
    "escudo": "villa",
+   "n": 1
+  },
+  {
+   "nome": "Jurriën Timber",
+   "time": "359",
+   "escudo": "arsenal",
    "n": 1
   },
   {
@@ -2277,6 +2283,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Enzo Fernández",
+    "time": "382",
+    "escudo": "city",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Gabriel Gudmundsson",
     "time": "357",
     "escudo": "leeds",
@@ -2287,6 +2300,13 @@
     "nome": "Gabriel Magalhães",
     "time": "359",
     "escudo": "arsenal",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Gianluigi Donnarumma",
+    "time": "382",
+    "escudo": "city",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2357,6 +2377,13 @@
     "nome": "Josko Gvardiol",
     "time": "382",
     "escudo": "city",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Jurriën Timber",
+    "time": "359",
+    "escudo": "arsenal",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2445,9 +2472,23 @@
     "vermelhos": 0
    },
    {
+    "nome": "Marc Guéhi",
+    "time": "382",
+    "escudo": "city",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Michael Kayode",
     "time": "337",
     "escudo": "brentford",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Mikel Merino",
+    "time": "359",
+    "escudo": "arsenal",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2641,6 +2682,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Bruno Guimarães",
+    "time": "359",
+    "escudo": "arsenal",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Callum Wilson",
     "time": "337",
     "escudo": "brentford",
@@ -2753,13 +2801,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Enzo Fernández",
-    "time": "382",
-    "escudo": "city",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Enzo Le Fée",
     "time": "366",
     "escudo": "sunderland",
@@ -2809,13 +2850,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Gianluigi Donnarumma",
-    "time": "382",
-    "escudo": "city",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Harry Wilson",
     "time": "357",
     "escudo": "leeds",
@@ -2833,6 +2867,13 @@
     "nome": "Ibrahim Sangaré",
     "time": "393",
     "escudo": "forest",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Iliman Ndiaye",
+    "time": "382",
+    "escudo": "city",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2970,13 +3011,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Jurriën Timber",
-    "time": "359",
-    "escudo": "arsenal",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Kai Havertz",
     "time": "359",
     "escudo": "arsenal",
@@ -3082,13 +3116,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Marc Guéhi",
-    "time": "382",
-    "escudo": "city",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Martin Ødegaard",
     "time": "359",
     "escudo": "arsenal",
@@ -3127,13 +3154,6 @@
     "nome": "Mike Penders",
     "time": "363",
     "escudo": "chelsea",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Mikel Merino",
-    "time": "359",
-    "escudo": "arsenal",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3232,6 +3252,13 @@
     "nome": "Reece James",
     "time": "363",
     "escudo": "chelsea",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Riccardo Calafiori",
+    "time": "359",
+    "escudo": "arsenal",
     "amarelos": 1,
     "vermelhos": 0
    },

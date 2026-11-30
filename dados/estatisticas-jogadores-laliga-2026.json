@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-29T17:30:44",
+ "atualizado": "2026-11-30T02:33:23",
  "artilheiros": [
   {
    "nome": "Raphinha",
@@ -696,9 +696,21 @@
    "n": 5
   },
   {
+   "nome": "Luka Sucic",
+   "time": "89",
+   "escudo": "sociedad",
+   "n": 5
+  },
+  {
    "nome": "Roger Brugué",
    "time": "1538",
    "escudo": "levante",
+   "n": 5
+  },
+  {
+   "nome": "Georges Mikautadze",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 5
   },
   {
@@ -714,15 +726,15 @@
    "n": 4
   },
   {
-   "nome": "Iván Romero",
-   "time": "1538",
-   "escudo": "levante",
+   "nome": "Isaac Romero",
+   "time": "243",
+   "escudo": "sevilla",
    "n": 4
   },
   {
-   "nome": "Luka Sucic",
-   "time": "89",
-   "escudo": "sociedad",
+   "nome": "Iván Romero",
+   "time": "1538",
+   "escudo": "levante",
    "n": 4
   },
   {
@@ -762,6 +774,18 @@
    "n": 3
   },
   {
+   "nome": "Felix Correia",
+   "time": "243",
+   "escudo": "sevilla",
+   "n": 3
+  },
+  {
+   "nome": "Ferran Jutglà",
+   "time": "85",
+   "escudo": "celta",
+   "n": 3
+  },
+  {
    "nome": "Gabriel Jesus",
    "time": "83",
    "escudo": "barcelona",
@@ -771,12 +795,6 @@
    "nome": "Gonçalo Guedes",
    "time": "89",
    "escudo": "sociedad",
-   "n": 3
-  },
-  {
-   "nome": "Isaac Romero",
-   "time": "243",
-   "escudo": "sevilla",
    "n": 3
   },
   {
@@ -849,12 +867,6 @@
    "nome": "Álvaro García",
    "time": "101",
    "escudo": "rayo",
-   "n": 3
-  },
-  {
-   "nome": "Georges Mikautadze",
-   "time": "102",
-   "escudo": "villarreal",
    "n": 3
   },
   {
@@ -942,18 +954,6 @@
    "n": 2
   },
   {
-   "nome": "Felix Correia",
-   "time": "243",
-   "escudo": "sevilla",
-   "n": 2
-  },
-  {
-   "nome": "Ferran Jutglà",
-   "time": "85",
-   "escudo": "celta",
-   "n": 2
-  },
-  {
    "nome": "Germán Valera",
    "time": "3751",
    "escudo": "elche",
@@ -1011,6 +1011,12 @@
    "nome": "Umar Sadiq",
    "time": "94",
    "escudo": "valencia",
+   "n": 2
+  },
+  {
+   "nome": "Youssouf Fofana",
+   "time": "243",
+   "escudo": "sevilla",
    "n": 2
   },
   {
@@ -1167,6 +1173,12 @@
    "nome": "Dani Raba",
    "time": "94",
    "escudo": "valencia",
+   "n": 1
+  },
+  {
+   "nome": "Daniel Díaz",
+   "time": "89",
+   "escudo": "sociedad",
    "n": 1
   },
   {
@@ -1518,6 +1530,12 @@
    "n": 1
   },
   {
+   "nome": "Rubén Vargas",
+   "time": "243",
+   "escudo": "sevilla",
+   "n": 1
+  },
+  {
    "nome": "Sergio Martínez",
    "time": "87",
    "escudo": "racing_santander",
@@ -1593,12 +1611,6 @@
    "nome": "Yangel Herrera",
    "time": "89",
    "escudo": "sociedad",
-   "n": 1
-  },
-  {
-   "nome": "Youssouf Fofana",
-   "time": "243",
-   "escudo": "sevilla",
    "n": 1
   },
   {
@@ -1733,6 +1745,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Enrique Salas",
+    "time": "243",
+    "escudo": "sevilla",
+    "amarelos": 3,
+    "vermelhos": 1
+   },
+   {
     "nome": "Fermín López",
     "time": "83",
     "escudo": "barcelona",
@@ -1768,6 +1787,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Jon Aramburu",
+    "time": "89",
+    "escudo": "sociedad",
+    "amarelos": 5,
+    "vermelhos": 0
+   },
+   {
     "nome": "Jon Moncayola",
     "time": "97",
     "escudo": "osasuna",
@@ -1789,11 +1815,25 @@
     "vermelhos": 0
    },
    {
+    "nome": "Marcos Alonso",
+    "time": "85",
+    "escudo": "celta",
+    "amarelos": 3,
+    "vermelhos": 1
+   },
+   {
     "nome": "Nemanja Gudelj",
     "time": "2922",
     "escudo": "getafe",
     "amarelos": 5,
     "vermelhos": 0
+   },
+   {
+    "nome": "Pape Gueye",
+    "time": "102",
+    "escudo": "villarreal",
+    "amarelos": 3,
+    "vermelhos": 1
    },
    {
     "nome": "Pathé Ciss",
@@ -1852,6 +1892,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Andrés Castrín",
+    "time": "243",
+    "escudo": "sevilla",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Arouna Sangante",
     "time": "243",
     "escudo": "sevilla",
@@ -1894,13 +1941,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Enrique Salas",
-    "time": "243",
-    "escudo": "sevilla",
-    "amarelos": 2,
-    "vermelhos": 1
-   },
-   {
     "nome": "Giacomo Quagliata",
     "time": "90",
     "escudo": "deportivo",
@@ -1918,13 +1958,6 @@
     "nome": "Iñigo Vicente",
     "time": "87",
     "escudo": "racing_santander",
-    "amarelos": 4,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Jon Aramburu",
-    "time": "89",
-    "escudo": "sociedad",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -1964,13 +1997,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Marcos Alonso",
-    "time": "85",
-    "escudo": "celta",
-    "amarelos": 2,
-    "vermelhos": 1
-   },
-   {
     "nome": "Omar El Hilali",
     "time": "88",
     "escudo": "espanyol",
@@ -1992,13 +2018,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Pape Gueye",
-    "time": "102",
-    "escudo": "villarreal",
-    "amarelos": 2,
-    "vermelhos": 1
-   },
-   {
     "nome": "Ramón Terrats",
     "time": "2922",
     "escudo": "getafe",
@@ -2011,6 +2030,13 @@
     "escudo": "atletico",
     "amarelos": 2,
     "vermelhos": 1
+   },
+   {
+    "nome": "Santi Comesaña",
+    "time": "102",
+    "escudo": "villarreal",
+    "amarelos": 4,
+    "vermelhos": 0
    },
    {
     "nome": "Unai López",
@@ -2086,13 +2112,6 @@
     "nome": "Alvaro Mantilla",
     "time": "87",
     "escudo": "racing_santander",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Andrés Castrín",
-    "time": "243",
-    "escudo": "sevilla",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2363,7 +2382,7 @@
     "vermelhos": 0
    },
    {
-    "nome": "Santi Comesaña",
+    "nome": "Santiago Mouriño",
     "time": "102",
     "escudo": "villarreal",
     "amarelos": 3,
@@ -2475,6 +2494,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Ayoze Pérez",
+    "time": "102",
+    "escudo": "villarreal",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Beñat Turrientes",
     "time": "89",
     "escudo": "sociedad",
@@ -2485,6 +2511,13 @@
     "nome": "Bryan Zaragoza",
     "time": "88",
     "escudo": "espanyol",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Carlos Macià",
+    "time": "102",
+    "escudo": "villarreal",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2881,13 +2914,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Santiago Mouriño",
-    "time": "102",
-    "escudo": "villarreal",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Sebastián Boselli",
     "time": "2922",
     "escudo": "getafe",
@@ -3105,13 +3131,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Ayoze Pérez",
-    "time": "102",
-    "escudo": "villarreal",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Bernardo Silva",
     "time": "86",
     "escudo": "real_madrid",
@@ -3150,13 +3169,6 @@
     "nome": "Carlos Espí",
     "time": "86",
     "escudo": "real_madrid",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Carlos Macià",
-    "time": "102",
-    "escudo": "villarreal",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3283,6 +3295,13 @@
     "nome": "Fran García",
     "time": "244",
     "escudo": "betis",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Georges Mikautadze",
+    "time": "102",
+    "escudo": "villarreal",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3574,6 +3593,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Odisseas Vlachodimos",
+    "time": "243",
+    "escudo": "sevilla",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Oihan Sancet",
     "time": "93",
     "escudo": "athletic",
@@ -3815,6 +3841,13 @@
     "nome": "Yeray",
     "time": "93",
     "escudo": "athletic",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Youssouf Fofana",
+    "time": "243",
+    "escudo": "sevilla",
     "amarelos": 1,
     "vermelhos": 0
    },

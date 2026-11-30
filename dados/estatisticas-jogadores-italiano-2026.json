@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-29T17:30:45",
+ "atualizado": "2026-11-30T02:33:25",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -609,7 +609,7 @@
    "nome": "Donyell Malen",
    "time": "104",
    "escudo": "roma",
-   "n": 12
+   "n": 13
   },
   {
    "nome": "Gustavo Varela",
@@ -633,6 +633,12 @@
    "nome": "Nikola Krstovic",
    "time": "105",
    "escudo": "atalanta",
+   "n": 7
+  },
+  {
+   "nome": "Tasos Douvikas",
+   "time": "2572",
+   "escudo": "como",
    "n": 7
   },
   {
@@ -696,15 +702,15 @@
    "n": 5
   },
   {
-   "nome": "Rodrigo Mora",
+   "nome": "Matìas Soulè",
    "time": "104",
    "escudo": "roma",
    "n": 5
   },
   {
-   "nome": "Tasos Douvikas",
-   "time": "2572",
-   "escudo": "como",
+   "nome": "Rodrigo Mora",
+   "time": "104",
+   "escudo": "roma",
    "n": 5
   },
   {
@@ -735,6 +741,12 @@
    "nome": "Mateo Pellegrino",
    "time": "109",
    "escudo": "fiorentina",
+   "n": 4
+  },
+  {
+   "nome": "Nico Paz",
+   "time": "2572",
+   "escudo": "como",
    "n": 4
   },
   {
@@ -792,21 +804,9 @@
    "n": 3
   },
   {
-   "nome": "Matìas Soulè",
-   "time": "104",
-   "escudo": "roma",
-   "n": 3
-  },
-  {
    "nome": "Niccolò Pisilli",
    "time": "104",
    "escudo": "roma",
-   "n": 3
-  },
-  {
-   "nome": "Nico Paz",
-   "time": "2572",
-   "escudo": "como",
    "n": 3
   },
   {
@@ -1041,6 +1041,12 @@
    "nome": "Sandro Kulenovic",
    "time": "239",
    "escudo": "torino",
+   "n": 2
+  },
+  {
+   "nome": "Santiago Castro",
+   "time": "104",
+   "escudo": "roma",
    "n": 2
   },
   {
@@ -1620,12 +1626,6 @@
    "n": 1
   },
   {
-   "nome": "Santiago Castro",
-   "time": "104",
-   "escudo": "roma",
-   "n": 1
-  },
-  {
    "nome": "Stanislav Lobotka",
    "time": "114",
    "escudo": "napoli",
@@ -1783,6 +1783,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Andrea Carboni",
+    "time": "4007",
+    "escudo": "monza",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Anthony Oyono",
     "time": "4057",
     "escudo": "frosinone",
@@ -1909,6 +1916,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Niccolò Pisilli",
+    "time": "104",
+    "escudo": "roma",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Nicolò Barella",
     "time": "110",
     "escudo": "inter",
@@ -1935,6 +1949,13 @@
     "escudo": "napoli",
     "amarelos": 3,
     "vermelhos": 0
+   },
+   {
+    "nome": "Randal Kolo Muani",
+    "time": "111",
+    "escudo": "juventus",
+    "amarelos": 1,
+    "vermelhos": 1
    },
    {
     "nome": "Simon Sohm",
@@ -2031,13 +2052,6 @@
     "nome": "Alphadjo Cissè",
     "time": "103",
     "escudo": "milan",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Andrea Carboni",
-    "time": "4007",
-    "escudo": "monza",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2210,6 +2224,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Leonardo Balerdi",
+    "time": "104",
+    "escudo": "roma",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Luca Lipani",
     "time": "3997",
     "escudo": "sassuolo",
@@ -2329,13 +2350,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Niccolò Pisilli",
-    "time": "104",
-    "escudo": "roma",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Nicolò Bertola",
     "time": "118",
     "escudo": "udinese",
@@ -2451,6 +2465,13 @@
     "nome": "Youssef Maleh",
     "time": "113",
     "escudo": "lecce",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Álex Valle",
+    "time": "2572",
+    "escudo": "como",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2959,16 +2980,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Leonardo Balerdi",
-    "time": "104",
-    "escudo": "roma",
+    "nome": "Luca Pellegrini",
+    "time": "112",
+    "escudo": "lazio",
     "amarelos": 1,
     "vermelhos": 0
    },
    {
-    "nome": "Luca Pellegrini",
-    "time": "112",
-    "escudo": "lazio",
+    "nome": "Lucas Da Cunha",
+    "time": "2572",
+    "escudo": "como",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3137,13 +3158,6 @@
     "nome": "Pontus Almqvist",
     "time": "115",
     "escudo": "parma",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Randal Kolo Muani",
-    "time": "111",
-    "escudo": "juventus",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3347,13 +3361,6 @@
     "nome": "Álex Jiménez",
     "time": "109",
     "escudo": "fiorentina",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Álex Valle",
-    "time": "2572",
-    "escudo": "como",
     "amarelos": 1,
     "vermelhos": 0
    }
