@@ -173,11 +173,10 @@
       '<thead><tr><th class="t" scope="col"><abbr title="Posição">#</abbr></th><th class="t" scope="col">Time</th>' + (colJ ? '<th scope="col"><abbr title="Jogos">J</abbr></th>' : '') + '<th scope="col"><abbr title="Pontos esperados">xPts</abbr></th><th scope="col"><abbr title="Pontos de verdade">Pts</abbr></th>' +
       '<th scope="col"><abbr title="Pontos de verdade menos os esperados, nos mesmos jogos">±</abbr></th><th class="hide-s" scope="col"><abbr title="xG a favor">xG</abbr></th><th class="hide-s" scope="col"><abbr title="xG contra">xGC</abbr></th><th class="hide-s" scope="col">Tabela</th></tr></thead><tbody>' +
       R.tab.map(linha).join('') + '</tbody></table></div>' +
-      '<p class="nota">Cada jogo vira pontos esperados a partir do xG dos dois times: a chance de cada finalização virar gol, somada. ' +
-      'O ± compara com os pontos de verdade nos mesmos jogos: positivo, o time somou mais do que as chances davam; negativo, somou menos.' +
-      (desde ? ' A ESPN só tem o xG ' + (comp.id === 'seriea' ? 'do Brasileirão' : 'desta competição') + ' a partir de ' + diaMes(desde + 'T15:00Z') + ': J e Pts contam só os jogos desde então.' : '') +
-      ' xG de ' + R.comXg + ' dos ' + R.feitos + ' jogos, pela ESPN' + (faltam && proj ? '; nos ' + faltam + ' sem xG, o total do time usa a média dos outros jogos dele' : '') + '.' +
-      (R.estimados ? ' Em ' + R.estimados + (R.estimados === 1 ? ' jogo' : ' jogos') + ', um goleiro não fez defesa e a ESPN não deu o xG do adversário: ele foi estimado pelas finalizações.' : '') + '</p></section>';
+      '<p class="nota">xPts são os pontos que as chances de cada jogo davam, pelo xG dos dois times. ± são os pontos de verdade menos os esperados.' +
+      (desde ? ' A ESPN só tem o xG ' + (comp.id === 'seriea' ? 'do Brasileirão' : 'desta competição') + ' desde ' + diaMes(desde + 'T15:00Z') + ', então J e Pts contam só daí para cá.' : '') +
+      (faltam && proj ? ' ' + faltam + (faltam === 1 ? ' jogo ficou' : ' jogos ficaram') + ' sem xG e entram pela média do time.' : '') +
+      (R.estimados ? ' Em ' + R.estimados + (R.estimados === 1 ? ' jogo' : ' jogos') + ', o xG de um lado foi estimado pelas finalizações.' : '') + ' Fonte: ESPN.</p></section>';
   }
 
   function barra(v, max) { return '<i class="bar" style="--w:' + Math.round(100 * v / max) + '%"></i>'; }
