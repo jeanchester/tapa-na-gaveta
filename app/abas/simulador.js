@@ -44,7 +44,6 @@
     lixo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
     dado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r=".6" fill="currentColor"/><circle cx="15" cy="15" r=".6" fill="currentColor"/><circle cx="15" cy="9" r=".6" fill="currentColor"/><circle cx="9" cy="15" r=".6" fill="currentColor"/></svg>',
     mais: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>',
-    xg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
     revela: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg>',
   };
 
@@ -60,7 +59,7 @@
     precisa: null, precisaVersao: '',
     view: null, worker: null, pedidos: {}, nPedido: 0,
   };
-  const PREFS_PADRAO = { forma: 5, esconder: false, ordem: 'baixo', revelacao: 'auto', N: 10000, visual: 'lado', visualV: 2 };
+  const PREFS_PADRAO = { forma: 5, esconder: false, ordem: 'baixo', revelacao: 'auto', N: 10000, visual: 'lado', visualV: 2, tabela: 'pts' };
 
   // Série A usa as chaves de sempre; as outras competições ganham um sufixo
   const k_ = (k) => (st.comp && st.comp.id !== 'seriea' ? k + '.' + st.comp.id : k);
@@ -119,6 +118,9 @@
       if (salvo && salvo.temporada === liga.temporada) { st.p = salvo.p || {}; st.sim = salvo.sim || {}; }
       recalcular();
       if (ehSerieA()) migrarAntigos();
+      // xG dos jogos (classificação por xG): chega depois, sem travar a tela
+      st.xg = null;
+      if (comp.xg) json(comp.xg).then((x) => { if (st.comp === comp) { st.xg = x; if (st.view) desenharTabela(); } }).catch(() => {});
     });
   }
 
@@ -263,7 +265,6 @@
       '<button class="link-btn" data-a="salvar-cen">' + ICON.salvar + 'Salvar cenário</button>' +
       '<button class="link-btn" data-a="cenarios">' + ICON.pasta + 'Cenários</button>' +
       '<a class="link-btn so-cel" href="#/estatisticas">' + ICON.revela + 'Estatísticas</a>' +
-      '<a class="link-btn" href="#/estatisticas' + (st.comp && st.comp.id !== 'seriea' ? '/' + st.comp.id : '') + '/xg">' + ICON.xg + 'Classificação por xG</a>' +
       '<div class="vis-sel" role="group" aria-label="Como ver os jogos"><span>Ver</span>' +
       [['lado', 'Jogos + tabela'], ['lista', 'Lista'], ['cartoes', 'Cartões']].map(([k, n]) =>
         '<button type="button" data-vis="' + k + '" aria-pressed="' + (st.prefs.visual === k) + '">' + n + '</button>').join('') + '</div>' +
@@ -541,9 +542,14 @@
   function desenharTabela() {
     const el = st.view.querySelector('#painel-tabela');
     const faltam = restantes().filter((j) => !placarDe(j)).length;
-    let html = '<div class="sec-title"><h2>Classificação</h2><button class="link-btn" data-a="esconder" aria-pressed="' + st.prefs.esconder + '">' +
-      (st.prefs.esconder ? ICON.olho + 'Mostrar' : ICON.olhoX + 'Esconder até o fim') + '</button></div>';
-    if (st.prefs.esconder) {
+    const X = xgDaTabela(), porXg = !!X && st.prefs.tabela === 'xg';
+    let html = '<div class="sec-title"><h2>Classificação</h2>' + (porXg ? '' : '<button class="link-btn" data-a="esconder" aria-pressed="' + st.prefs.esconder + '">' +
+      (st.prefs.esconder ? ICON.olho + 'Mostrar' : ICON.olhoX + 'Esconder até o fim') + '</button>') + '</div>';
+    if (X) html += '<div class="vis-sel tab-modo" role="group" aria-label="Ordenar a classificação"><span>Por</span>' +
+      [['pts', 'Pontos'], ['xg', 'xG']].map(([k, n]) => '<button type="button" data-a="tab-modo" data-m="' + k + '" aria-pressed="' + ((k === 'xg') === porXg) + '">' + n + '</button>').join('') + '</div>';
+    if (porXg) {
+      html += xgTabelaHtml(X);
+    } else if (st.prefs.esconder) {
       // escondida, "Simular o que falta" continua aqui: sorteia os placares sem mostrar a tabela,
       // e a revelação fica para quando o torcedor quiser (sem spoiler)
       html += '<div class="capa"><div class="capa-in"><b>A tabela está escondida</b><span>' +
@@ -558,17 +564,19 @@
     }
     // as linhas que mudam de lugar deslizam até o novo lugar, e os pontos contam (FLIP)
     const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const antes = {};
+    const antes = {}, modoAntes = el.dataset.modo, modo = porXg ? 'xg' : 'pts';
     if (!reduz) el.querySelectorAll('tr[data-i]').forEach((tr) => { antes[tr.dataset.i] = { y: tr.getBoundingClientRect().top, pts: +tr.querySelector('.pts').textContent }; });
     el.innerHTML = html;
+    el.dataset.modo = modo;
     if (reduz || !Object.keys(antes).length) return;
+    const contar = modoAntes === modo && modo === 'pts';   // trocando Pontos/xG, as linhas deslizam e os números só aparecem
     el.querySelectorAll('tr[data-i]').forEach((tr) => {
       const a = antes[tr.dataset.i];
       if (!a) return;
       const dy = a.y - tr.getBoundingClientRect().top;
       if (Math.abs(dy) > 1 && tr.animate) tr.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.23,1,.32,1)' });
       const td = tr.querySelector('.pts'), alvo = +td.textContent;
-      if (a.pts !== alvo) contarPts(td, a.pts, alvo);
+      if (contar && a.pts !== alvo) contarPts(td, a.pts, alvo);
     });
   }
   function contarPts(el, de, ate) {
@@ -579,6 +587,41 @@
       if (k < 1) requestAnimationFrame(passo);
     };
     requestAnimationFrame(passo);
+  }
+
+  // ---------------------------------------------------------------- classificação por xG
+  // Os jogos que já aconteceram, ordenados pelos pontos esperados (xPts) que as chances de cada jogo
+  // davam (TNGCore.pontosEsperados). Não usa os palpites: é a tabela de verdade vista pelo xG.
+  // null quando a competição não tem xG suficiente (Série B): aí o seletor nem aparece.
+  function xgDaTabela() {
+    if (!st.xg || !st.xg.jogos || !st.L) return null;
+    const C = window.TNGCore, desde = C.recorteXg(st.L, st.xg.jogos), R = C.pontosEsperados(st.L, st.xg.jogos, { desde });
+    if (!R.comXg || R.cobertura < 0.5 || R.tab.length < st.L.n) return null;
+    R.desde = desde;
+    return R;
+  }
+  const dec1 = (x) => x.toFixed(1).replace('.', ',');
+  function xgTabelaHtml(R) {
+    const posReal = {};
+    tabelaReal().forEach((x) => { posReal[x.i] = x.pos; });
+    const zsT = window.TNGCore.zonasTab(st.L, R.tab), meu = st.meu && st.meu.i;
+    const linhas = R.tab.map((x) => {
+      const t = st.L.times[x.i], z = zsT[x.pos - 1], d = posReal[x.i] - x.pos, dif = x.dif;
+      return '<tr data-i="' + x.i + '"' + (meu === x.i ? ' class="meu"' : '') + '><td class="pos" style="--zc:' + (z ? 'var(--z-' + z + ')' : 'transparent') + '">' + x.pos + '</td>' +
+        '<th scope="row" class="t"><div>' + crest(t) + '<span>' + esc(nome(t)) + '</span><abbr class="sig" title="' + esc(nome(t)) + '">' + sig(t) + '</abbr>' +
+        (d ? '<em class="delta ' + (d > 0 ? 'sobe' : 'desce') + '" title="' + Math.abs(d) + (d > 0 ? ' acima' : ' abaixo') + ' da tabela de verdade">' + (d > 0 ? '▲' : '▼') + Math.abs(d) + '</em>' : '') + '</div></th>' +
+        '<td class="pts">' + dec1(x.xptsProj) + '</td><td>' + x.ptsx + '</td>' +
+        '<td class="xg-dif ' + (dif >= 0.05 ? 'acima' : dif <= -0.05 ? 'abaixo' : '') + '">' + (Math.abs(dif) < 0.05 ? '0,0' : (dif > 0 ? '+' : '−') + dec1(Math.abs(dif))) + '</td>' +
+        '<td class="hide-s">' + x.j + '</td><td class="hide-s">' + dec1(x.xgp) + '</td><td class="hide-s">' + dec1(x.xgc) + '</td></tr>';
+    }).join('');
+    const dia = R.desde ? new Date(R.desde + 'T15:00Z').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }) : '';
+    return '<div class="tbl-box"><table class="tbl xg"><caption class="sr">Classificação por xG (pontos esperados)' + (dia ? ', desde ' + dia : '') + '</caption><thead><tr>' +
+      '<th class="t" colspan="2" scope="col">Time</th><th scope="col"><abbr title="Pontos esperados pelo xG">xPts</abbr></th><th scope="col"><abbr title="Pontos de verdade">P</abbr></th>' +
+      '<th scope="col"><abbr title="Pontos de verdade menos os esperados">±</abbr></th><th class="hide-s" scope="col"><abbr title="Jogos">J</abbr></th>' +
+      '<th class="hide-s" scope="col"><abbr title="xG a favor">xG</abbr></th><th class="hide-s" scope="col"><abbr title="xG contra">xGC</abbr></th></tr></thead><tbody>' + linhas + '</tbody></table></div>' +
+      '<p class="nota xg-nota">Ordenada pelos pontos que as chances de cada jogo davam (xPts, pelo xG dos dois times). ± é a diferença para os pontos de verdade; ▲▼, para a posição na tabela.' +
+      (dia ? ' A ESPN só tem o xG ' + (ehSerieA() ? 'do Brasileirão' : 'desta competição') + ' desde ' + dia + ': os números contam só daí para cá.' : '') +
+      (R.estimados ? ' Em ' + R.estimados + (R.estimados === 1 ? ' jogo' : ' jogos') + ', o xG de um lado foi estimado pelas finalizações.' : '') + ' Fonte: ESPN.</p>';
   }
 
   function tabelaHtml(tab, opc) {
@@ -1589,6 +1632,7 @@
       else if (a === 'limpar') limpar();
 
       else if (a === 'anteriores') { st.anteriores = !st.anteriores; desenharJogos(); }
+      else if (a === 'tab-modo') { st.prefs.tabela = b.dataset.m; salvarPrefs(); desenharTabela(); }
       else if (a === 'esconder') { st.prefs.esconder = !st.prefs.esconder; salvarPrefs(); desenharTabela(); desenharResumo(); atualizarResumoMeu(); atualizarBarraRevelar(); }
       else if (a === 'revelar') revelar();
       else if (a === 'partilhar') abrirCompartilhar();

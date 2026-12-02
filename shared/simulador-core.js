@@ -969,8 +969,22 @@
     return { tab, feitos, comXg, estimados, desde: desde || null, cobertura: feitos ? comXg / feitos : 0 };
   }
 
+  // Se a fonte só tem xG de parte da temporada (Brasileirão: desde julho), a classificação por xG
+  // vira um recorte: começa na primeira data a partir da qual pelo menos 80% dos jogos têm xG (um
+  // jogo solto lá atrás não estica o recorte). '' quando o xG cobre a temporada (até 10% de falta
+  // antes do início entra pela média de cada time).
+  function recorteXg(L, xg) {
+    const feitos = L.jogos.filter((j) => j.feito).sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+    let com = xg ? feitos.filter((j) => xg[j.id]).length : 0, inicio = '';
+    for (let k = 0; k < feitos.length && com; k++) {
+      if (xg[feitos[k].id] && com / (feitos.length - k) >= 0.8) { inicio = feitos[k].data; break; }
+      if (xg[feitos[k].id]) com--;
+    }
+    return inicio && feitos.filter((j) => j.data < inicio).length > 0.1 * feitos.length ? inicio.slice(0, 10) : '';
+  }
+
   return {
-    probResultado, pontosEsperados,
+    probResultado, pontosEsperados, recorteXg,
     rng, preparar, condicoes, porPontos, deduzirRodadas, placarDe, estatisticas, tabela, ordenar, confronto, zonaDe, zonasTab, forma,
     PARAMS_PADRAO, PARAMS_FORMA3, modelo, matriz, amostrar, amostrarCrivel, avaliar, MAX_MOSTRAR, NITIDEZ, simularRestantes, monteCarlo, chances,
     codificar, decodificar, decodificarAntigo, playoff, precisaVolta, placaresAntigos, migrarAntigos, LEGADO_V3, objetivos, situacao, jogosRelevantes, enumerar, resumir,

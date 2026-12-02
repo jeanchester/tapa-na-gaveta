@@ -725,6 +725,8 @@ body.modo-jogo main.wrap { max-width: none; padding: 0; }
 .tbl.est td { position: relative; width: 92px; padding-bottom: 6px; }
 .tbl.est td .bar { position: absolute; right: 4px; bottom: 9px; width: 60px; height: 3px; border-radius: var(--r-sm); background: linear-gradient(90deg, var(--brand) var(--w), var(--surface-2) var(--w)); }
 .tbl.est td.sofre .bar { background: linear-gradient(90deg, var(--bad) var(--w), var(--surface-2) var(--w)); }
+.tab-modo { margin: 0 0 10px; }
+@media (max-width: 899px) { .tab-modo { width: fit-content; } .tab-modo button { flex: none; padding: 0 16px; } }
 .tbl.xg td { width: 46px; }
 .tbl.xg td.pos { width: 34px; }
 .tbl.xg td.pts { width: 50px; }
@@ -733,7 +735,6 @@ body.modo-jogo main.wrap { max-width: none; padding: 0; }
 .tbl.xg td.xg-dif.acima { color: var(--ok); }
 .tbl.xg td.xg-dif.abaixo { color: var(--bad); }
 .tbl.xg td:last-child { width: 56px; }
-.xg-sec { scroll-margin-top: 76px; }
 .ferr .so-estreito { display: none; }
 @media (max-width: 379px) { .ferr .so-estreito { display: inline-flex; } }
 
@@ -1100,8 +1101,14 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
 }
 @media (max-width: 899px) {
   .sim-cols.compacto.lado .pnum span:nth-child(2)::after { font-size: 10px; }
-  .sim-cols.compacto.lado .tbl:not(.chances) thead tr > :nth-child(3) { display: none; }
-  .sim-cols.compacto.lado .tbl:not(.chances) tbody tr > :nth-child(4) { display: none; }
+  .sim-cols.compacto.lado .tbl:not(.chances):not(.xg) thead tr > :nth-child(3) { display: none; }
+  .sim-cols.compacto.lado .tbl:not(.chances):not(.xg) tbody tr > :nth-child(4) { display: none; }
+  /* classificação por xG na coluna estreita: xPts e P; o seletor sem o "Por" */
+  .sim-cols.compacto.lado .tbl.xg td { width: auto; }
+  .sim-cols.compacto.lado .tbl.xg thead tr > :nth-child(4), .sim-cols.compacto.lado .tbl.xg tbody tr > :nth-child(5) { display: none; }   /* o ± não cabe: xPts e P lado a lado já dizem */
+  .sim-cols.compacto.lado .tab-modo { width: 100%; }
+  .sim-cols.compacto.lado .tab-modo span { display: none; }
+  .sim-cols.compacto.lado .tab-modo button { flex: 1; min-height: 34px; padding: 0 6px; font-size: 13px; }
 }
 
 /* escolha de visualização: em destaque, principalmente no celular */
