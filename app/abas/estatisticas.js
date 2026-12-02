@@ -181,7 +181,7 @@
       R.tab.map(linha).join('') + '</tbody></table></div>' +
       '<p class="nota">xPts são os pontos que as chances de cada jogo davam, pelo xG dos dois times. ± são os pontos de verdade menos os esperados.' +
       (desde ? ' A ESPN só tem o xG ' + (comp.id === 'seriea' ? 'do Brasileirão' : 'desta competição') + ' desde ' + diaMes(desde + 'T15:00Z') + ', então J e Pts contam só daí para cá.' : '') +
-      (faltam && proj ? ' ' + faltam + (faltam === 1 ? ' jogo ficou' : ' jogos ficaram') + ' sem xG e entram pela média do time.' : '') +
+      (faltam && proj ? ' ' + faltam + (faltam === 1 ? ' jogo ficou sem xG e entra' : ' jogos ficaram sem xG e entram') + ' pela média do time.' : '') +
       (R.estimados ? ' Em ' + R.estimados + (R.estimados === 1 ? ' jogo' : ' jogos') + ', o xG de um lado foi estimado pelas finalizações.' : '') + ' Fonte: ESPN.</p></section>';
   }
 
