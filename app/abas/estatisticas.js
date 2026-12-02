@@ -219,7 +219,8 @@
           '<div class="dq"><b class="num">' + pct(E.vm / E.n) + '</b><span>de vitórias dos mandantes (' + pct(E.emp / E.n) + ' de empates)</span></div>' +
           '<div class="dq"><b class="num">' + invicto.invicto + '</b><span>jogos sem perder: ' + esc(nome(invicto.t)) + ', a maior invencibilidade atual</span></div>' +
           '<div class="dq"><b class="num">' + jejum.semVencer + '</b><span>jogos sem vencer: ' + esc(nome(jejum.t)) + ', o maior jejum atual</span></div></div>' +
-          xgHtml(xg, L, comp, irXg) + jogadoresHtml(jog, L) + bolaDePrataHtml(bp, L) +
+          xgHtml(xg, L, comp, irXg) +
+          jogadoresHtml(jog, L) + bolaDePrataHtml(bp, L) +
           '<div class="sec-title"><h2>Times em números</h2><small>os três primeiros de cada lista</small></div><div class="podios">' +
           podio('Melhor ataque', E.s.slice().sort((a, b) => b.total.gp - a.total.gp), (x) => x.total.gp, 'gols marcados') +
           podio('Melhor defesa', E.s.slice().sort((a, b) => a.total.gc - b.total.gc), (x) => x.total.gc, 'gols sofridos') +
