@@ -1697,7 +1697,7 @@
     const opcoes = st.L.times.slice().sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR')).map((t) =>
       '<option value="' + esc(t.slug) + '"' + (meu && meu.i === t.i ? ' selected' : '') + '>' + esc(nome(t)) + '</option>').join('');
     v.innerHTML =
-      '<div class="sim-topo"><div class="page-head">' + seletorComp() + '<div class="kicker">' + esc(st.comp.rotulo) + ', fase final</div>' +
+      '<div class="sim-topo"><div class="page-head">' + seletorComp() +
       '<h1>' + esc(po.nome || 'Playoff') + '</h1>' +
       '<p id="sim-frase">' + esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' já subiram. As outras duas vagas saem em ida e volta, sem pênalti: <b>empatou no agregado, sobe a melhor campanha</b>.</p>' +
       '<div class="carimbo" id="carimbo" hidden></div></div><div class="resumo" id="resumo" aria-live="polite"></div></div>' +

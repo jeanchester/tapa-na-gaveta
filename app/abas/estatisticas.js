@@ -123,7 +123,7 @@
         (pend.length ? '<ul>' + pend.slice(0, vj.time || vj.todos.pend ? 999 : 12).map((x) => linha(x)).join('') + '</ul>' + (!vj.time && pend.length > 12 ? '<button class="link-btn mais-j" data-mais="pend">' + (vj.todos.pend ? 'Ver menos' : 'Ver todos (' + pend.length + ')') + '</button>' : '') : '<p class="nota">Ninguém pendurado' + (vj.time ? ' neste time' : '') + '.</p>') + '</section>';
     }
     const mais = xs.slice().sort((a, b) => (b.amarelos + 2 * b.vermelhos) - (a.amarelos + 2 * a.vermelhos)).slice(0, vj.time ? 999 : 10);
-    if (mais.length) html += '<section class="ranking-j cart"><div class="sec-title"><h2>Mais cartões</h2><small>no campeonato</small></div><ol>' +
+    if (mais.length) html += '<section class="ranking-j cart"><div class="sec-title"><h2>Mais cartões</h2></div><ol>' +
       mais.map((x, k) => { const t = timeDe(x); return '<li><span class="rk">' + (k + 1) + '</span>' + crest(t) + '<span class="rk-nome"><b>' + esc(x.nome) + '</b><small>' + esc(nome(t)) + '</small></span><span class="cart-tot"><i class="cartao"></i><b class="num">' + x.amarelos + '</b>' + (x.vermelhos ? '<i class="cartao v"></i><b class="num">' + x.vermelhos + '</b>' : '') + '</span></li>'; }).join('') + '</ol></section>';
     return html;
   }
@@ -174,7 +174,7 @@
           '<div class="dq"><b class="num">' + invicto.invicto + '</b><span>jogos sem perder: ' + esc(nome(invicto.t)) + ', a maior invencibilidade atual</span></div>' +
           '<div class="dq"><b class="num">' + jejum.semVencer + '</b><span>jogos sem vencer: ' + esc(nome(jejum.t)) + ', o maior jejum atual</span></div></div>' +
           jogadoresHtml(jog, L) + bolaDePrataHtml(bp, L) +
-          '<div class="sec-title"><h2>Times em números</h2><small>os três primeiros de cada lista</small></div><div class="podios">' +
+          '<div class="sec-title"><h2>Times em números</h2></div><div class="podios">' +
           podio('Melhor ataque', E.s.slice().sort((a, b) => b.total.gp - a.total.gp), (x) => x.total.gp, 'gols marcados') +
           podio('Melhor defesa', E.s.slice().sort((a, b) => a.total.gc - b.total.gc), (x) => x.total.gc, 'gols sofridos') +
           podio('Ataque mais fraco', E.s.slice().sort((a, b) => a.total.gp - b.total.gp), (x) => x.total.gp, 'gols marcados') +

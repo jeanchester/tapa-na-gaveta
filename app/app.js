@@ -327,6 +327,39 @@
     if (act === 'tema') { const t = escuroAgora() ? 'light' : 'dark'; aplicarTema(t); aviso(t === 'dark' ? 'Tema escuro' : 'Tema claro'); }
     else if (act === 'recarregar') location.reload();
   });
+  // fileiras que rolam de lado (competições, rodadas): no dedo já rolam; com mouse, dá para arrastar.
+  // Arrastou mais de 6 px: o clique que vem no fim não abre o link em que o mouse soltou.
+  const FILEIRAS = '.comp-sel, .rodadas';
+  let arr = null;
+  document.addEventListener('mouseover', (ev) => {
+    const f = ev.target.closest && ev.target.closest(FILEIRAS);
+    if (f) f.classList.toggle('arrastavel', f.scrollWidth > f.clientWidth + 1);
+  });
+  document.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+    const f = ev.target.closest(FILEIRAS);
+    if (f && f.scrollWidth > f.clientWidth + 1) arr = { f, x: ev.clientX, s: f.scrollLeft, moveu: false };
+  });
+  document.addEventListener('pointermove', (ev) => {
+    if (!arr) return;
+    const dx = ev.clientX - arr.x;
+    if (!arr.moveu && Math.abs(dx) < 6) return;
+    if (!arr.moveu) { arr.moveu = true; arr.f.classList.add('arrastando'); }
+    arr.f.scrollLeft = arr.s - dx;
+  });
+  const soltar = () => {
+    if (!arr) return;
+    const a = arr; arr = null;
+    a.f.classList.remove('arrastando');
+    if (!a.moveu) return;
+    const engole = (e) => { e.preventDefault(); e.stopPropagation(); };
+    document.addEventListener('click', engole, { capture: true, once: true });
+    setTimeout(() => document.removeEventListener('click', engole, { capture: true }), 0);
+  };
+  document.addEventListener('pointerup', soltar);
+  document.addEventListener('pointercancel', soltar);
+  document.addEventListener('dragstart', (ev) => { if (ev.target.closest && ev.target.closest(FILEIRAS)) ev.preventDefault(); });
+
   // se o tema é automático e o sistema troca, o ícone do topo acompanha
   try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (temaAtual() === 'auto') desenharTopo(); }); } catch (e) { /* navegador antigo */ }
 

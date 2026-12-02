@@ -36,8 +36,8 @@
 
   function lista(view) {
     view.innerHTML =
-      '<div class="page-head"><div class="kicker">Para jogar no intervalo</div><h1>Jogos</h1>' +
-      '<p>Os nossos jogos de futebol para Android, também no navegador. Sem cadastro e sem anúncios.</p></div>' +
+      '<div class="page-head"><h1>Jogos</h1>' +
+      '<p>Para jogar no intervalo: os nossos jogos de futebol para Android, também no navegador. Sem cadastro e sem anúncios.</p></div>' +
       '<ul class="fichas">' + JOGOS.map((j) => {
         const a = app(j.app);
         return '<li class="ficha" id="' + j.rota + '"><img src="midia/icones/' + a.id + '.png" alt="" width="88" height="88" loading="lazy">' +

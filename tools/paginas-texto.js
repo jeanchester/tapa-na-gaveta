@@ -188,7 +188,7 @@ function gerar(o) {
         (pior && pior.s < 0 ? '; a maior derrota, ' + pior.gp + ' x ' + pior.gc + ' para ' + T[advDe(pior.j)].o + ' ' + esc(T[advDe(pior.j)].nome) : '') + '.</p>' : '');
 
     const outros = L.times.filter((u) => u.escudo && u.i !== i).sort((a, b) => posDe[a.i] - posDe[b.i]);
-    const corpo = '<p class="kicker">Brasileirão 2026 · Série A</p>' +
+    const corpo = '' +
       '<h1 class="h1-time">' + escudoRel(i, 48, volta) + '<span>' + esc(nm.nome) + ' no Brasileirão 2026</span></h1>' +
       '<p class="lead">' + lead + '</p>' +
       '<p class="cta"><a class="btn primario" href="' + volta + '#/simulador/' + t.slug + '">Simular os jogos ' + nm.do + ' ' + esc(nm.nome) + '</a></p>' +
@@ -235,7 +235,7 @@ function gerar(o) {
     const chancesHtml = '<div class="tabela-rola"><table class="tab"><thead><tr><th>#</th><th class="esq">Time</th><th>Título</th><th>Libertadores</th><th>Sul-Americana</th><th>Rebaixamento</th></tr></thead><tbody>' +
       tab.map((x, k) => { const c = ch[x.i]; return '<tr><td>' + (k + 1) + '</td><td class="esq">' + escudoRel(x.i, 20, volta) + linkTime(x.i, volta) + '</td><td>' + pctCurto(c.titulo) + '</td><td>' + pctCurto(c.lib + (c.pre || 0)) + '</td><td>' + pctCurto(c.sula || 0) + '</td><td>' + pctCurto(c.rb) + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="legenda">Libertadores inclui a vaga da fase preliminar (até o ' + ordinal(ultPre) + '). Sul-Americana: terminar entre o ' + ordinal(Z.sula ? Z.sula.de : 0) + ' e o ' + ordinal(ultSula) + '.</p>';
-    const corpo = '<p class="kicker">Série A · reta final</p><h1>Brasileirão 2026: tabela, jogos que faltam e chances</h1>' +
+    const corpo = '<h1>Brasileirão 2026: tabela, jogos que faltam e chances</h1>' +
       '<p class="lead">Faltam ' + jogosTxt(faltam) + ' para o fim do Brasileirão 2026. ' + T[lider.i].O + ' ' + linkTime(lider.i, volta) + ' lidera com ' + pts(lider.pts) + ', ' +
       (lider.pts - tab[1].pts ? pts(lider.pts - tab[1].pts) + ' à frente ' + T[tab[1].i].do + ' ' + linkTime(tab[1].i, volta) : 'empatado em pontos com ' + T[tab[1].i].o + ' ' + linkTime(tab[1].i, volta)) + '.</p>' +
       '<p class="cta"><a class="btn primario" href="' + volta + '#/simulador">Simular o que falta</a></p>' +
