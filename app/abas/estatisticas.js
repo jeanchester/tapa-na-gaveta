@@ -149,8 +149,14 @@
     const C = window.TNGCore, xg = (X && X.jogos) || null;
     // se a ESPN só tem xG a partir de certo ponto (Brasileirão: desde julho), a tabela vira um recorte
     // desde o primeiro jogo com xG, em vez de esticar meia temporada com a média
-    const feitos = L.jogos.filter((j) => j.feito), comXg = feitos.filter((j) => xg && xg[j.id]);
-    const inicio = comXg.length ? comXg.reduce((m, j) => (j.data < m ? j.data : m), comXg[0].data) : '';
+    // início: a primeira data a partir da qual pelo menos 80% dos jogos têm xG (um jogo solto lá
+    // atrás não estica o recorte)
+    const feitos = L.jogos.filter((j) => j.feito).sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+    let inicio = '', com = feitos.filter((j) => xg && xg[j.id]).length;
+    for (let k = 0; k < feitos.length && com; k++) {
+      if (xg[feitos[k].id] && com / (feitos.length - k) >= 0.8) { inicio = feitos[k].data; break; }
+      if (xg[feitos[k].id]) com--;
+    }
     const desde = inicio && feitos.filter((j) => j.data < inicio).length > 0.1 * feitos.length ? inicio.slice(0, 10) : '';
     const R = C.pontosEsperados(L, xg, { desde });
     if (!R.comXg || R.cobertura < 0.5) {   // pouco xG: melhor não mostrar uma tabela torta

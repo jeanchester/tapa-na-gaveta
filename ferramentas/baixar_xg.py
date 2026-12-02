@@ -108,7 +108,7 @@ def chutes_do_time(s):
 
 
 XG_GOL, XG_CHUTE = 0.35, 0.09   # xG médio de um chute que vira gol e de um que não vira (ligas grandes)
-MODELO_E = 2                     # muda quando a estimativa muda: os jogos "e" são refeitos
+MODELO_E = 3                     # muda quando a estimativa muda: os jogos "e" são refeitos
 
 
 def estimar(lider, chutes, gols):
@@ -140,6 +140,8 @@ def xg_do_jogo(s, mandante, visitante, gols=(0, 0)):
         return [v['gk'], m['gk'], 'g']   # o que o goleiro do visitante sofreu é o xG do mandante
     if not (m['saves'] and v['saves']):
         return None   # súmula sem a categoria de goleiros: não dá para saber o motivo da falta
+    if m['gk'] is None and v['gk'] is None:
+        return None   # nenhum lado com xG de verdade: a ESPN não tem xG deste jogo (estimar os dois seria só contar chutes)
     ch = chutes_do_time(s)
     xm = v['gk'] if v['gk'] is not None else estimar(m, ch.get(mandante), gols[0])
     xv = m['gk'] if m['gk'] is not None else estimar(v, ch.get(visitante), gols[1])
