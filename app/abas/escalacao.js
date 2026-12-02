@@ -218,7 +218,7 @@
     const grupos = {};
     st.dados.times.forEach((t) => { (grupos[t.grupo] = grupos[t.grupo] || []).push(t); });
     v.innerHTML =
-      '<div class="page-head"><div class="kicker">Você Escala na web</div><h1>Monte sua escalação</h1>' +
+      '<div class="page-head"><h1>Monte sua escalação</h1>' +
       '<p>Escolha o time e o esquema, toque numa posição para escalar e arraste para ajustar. Depois, compartilhe a imagem.</p></div>' +
       '<div class="esc-modo" role="group" aria-label="Modo"><button data-e="modo" data-m="time" aria-pressed="' + (st.modo === 'time') + '">Um time</button><button data-e="modo" data-m="confronto" aria-pressed="' + (st.modo === 'confronto') + '">Confronto</button></div>' +
       '<div class="esc-layout"><div class="esc-campo-col">' +

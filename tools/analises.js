@@ -129,9 +129,8 @@ function gerar(o) {
     const slug = f.replace(/\.md$/, ''), arq = path.join('analises', f);
     const { meta, corpo } = lerArtigo(path.join(pasta, f));
     const volta = '../../', Q = quadros(volta);
-    let html = '<p class="kicker">Análise' + (meta.rodada ? ' · rodada ' + esc(meta.rodada) : '') + '</p>' +
-      '<h1>' + esc(meta.titulo) + '</h1>' +
-      '<p class="assinatura">Por <b>' + esc(meta.autor) + '</b> · ' + esc(dataTxt(meta.data)) + (meta.atualizado ? ' · atualizado em ' + esc(dataTxt(meta.atualizado)) : '') + '</p>' +
+    let html = '<h1>' + esc(meta.titulo) + '</h1>' +
+      '<p class="assinatura">Por <b>' + esc(meta.autor) + '</b>, ' + esc(dataTxt(meta.data)) + (meta.rodada ? ', rodada ' + esc(meta.rodada) : '') + (meta.atualizado ? ' (atualizado em ' + esc(dataTxt(meta.atualizado)) + ')' : '') + '</p>' +
       md(corpo, Q, arq) +
       // uma nota só, no fim (antes ia embaixo de cada quadro: até 4 vezes a mesma frase na página)
       '<p class="fonte">O texto é a opinião de quem assina. ' + (Q.usados ? Q.nota + ' ' : '') + 'Os quadros saem dos dados oficiais da rodada e do <a href="' + volta + 'como-funciona/">modelo do simulador</a>; não são dicas de aposta.</p>';
