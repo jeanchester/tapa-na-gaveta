@@ -388,6 +388,15 @@ grupo('pontos esperados (classificação por xG)', () => {
   ok(porD.B.j === 1 && porD.B.pts === 1, 'recorte: B com 1 jogo e 1 ponto (só o empate com C)');
   xg[M.jogos[2].id] = [0.5, 1.5, 'e'];
   ok(C.pontosEsperados(M, xg).estimados === 1, 'conta os jogos com xG estimado');
+  // recorte: liga de 40 jogos com 2 jogos soltos no começo e xG em todos os 20 últimos
+  const js = [];
+  for (let k = 0; k < 40; k++) js.push(['ABCD'[k % 4], 'ABCD'[(k + 1) % 4], 1, 0]);
+  const M40 = mini(js.slice(0, 26)), xg40 = {};
+  M40.jogos.forEach((j, k) => { if (k === 2 || k === 5 || k >= 13) xg40[j.id] = [1, 1, 'g']; });
+  ok(C.recorteXg(M40, xg40) === M40.jogos[13].data.slice(0, 10), 'recorte começa onde o xG fica contínuo, não no jogo solto');
+  const cheio = {}; M40.jogos.forEach((j) => { cheio[j.id] = [1, 1, 'g']; });
+  ok(C.recorteXg(M40, cheio) === '', 'xG da temporada inteira: sem recorte');
+  ok(C.recorteXg(M40, null) === '', 'sem xG: sem recorte');
 });
 
 grupo('xG baixado (dados/xg-*.json, quando existe)', () => {
