@@ -1,5 +1,5 @@
 {
-  "observacao": "Competições do simulador. 'id' vai na rota (#/simulador/<id>/<time>); a Série A é a padrão e não aparece na rota. 'meses' é o intervalo que o ferramentas/baixar_espn.py percorre na ESPN. 'fase_de_liga': só os times da tabela e no máximo 'max_jogos' jogos por time (a Champions tem qualificatórias antes e mata-mata depois). 'elo': guarda a força de cada time (ClubElo) para o modelo, porque cada time só joga 8 vezes.",
+  "observacao": "Competições do simulador. 'id' vai na rota (#/simulador/<id>/<time>); a Série A é a padrão e não aparece na rota. 'meses' é o intervalo que o ferramentas/baixar_espn.py percorre na ESPN. 'fase_de_liga': só os times da tabela e no máximo 'max_jogos' jogos por time (a Champions tem qualificatórias antes e mata-mata depois). 'elo': guarda a força de cada time (ClubElo) para o modelo, porque cada time só joga 8 vezes. 'xg': xG de cada jogo encerrado (ferramentas/baixar_xg.py), para a classificação por pontos esperados.",
   "lista": [
     {
       "id": "seriea",
@@ -15,7 +15,8 @@
       "dados": "dados/brasileirao-2026.json",
       "regras": "shared/regras-brasileirao-2026.json",
       "pais": "brasil",
-      "jogadores": "dados/estatisticas-jogadores.json"
+      "jogadores": "dados/estatisticas-jogadores.json",
+      "xg": "dados/xg-seriea-2026.json"
     },
     {
       "id": "serieb",
@@ -31,7 +32,8 @@
       "dados": "dados/serie-b-2026.json",
       "regras": "shared/regras-serie-b-2026.json",
       "pais": "brasil",
-      "jogadores": "dados/estatisticas-jogadores-serie-b-2026.json"
+      "jogadores": "dados/estatisticas-jogadores-serie-b-2026.json",
+      "xg": "dados/xg-serieb-2026.json"
     },
     {
       "id": "champions",
@@ -50,7 +52,8 @@
       "jogadores": "dados/estatisticas-jogadores-champions-2026.json",
       "fase_de_liga": true,
       "max_jogos": 8,
-      "elo": true
+      "elo": true,
+      "xg": "dados/xg-champions-2026.json"
     },
     {
       "id": "premier",
@@ -66,7 +69,8 @@
       "dados": "dados/premier-2026.json",
       "regras": "shared/regras-europa-20.json",
       "pais": "europa",
-      "jogadores": "dados/estatisticas-jogadores-premier-2026.json"
+      "jogadores": "dados/estatisticas-jogadores-premier-2026.json",
+      "xg": "dados/xg-premier-2026.json"
     },
     {
       "id": "laliga",
@@ -82,7 +86,8 @@
       "dados": "dados/laliga-2026.json",
       "regras": "shared/regras-laliga.json",
       "pais": "europa",
-      "jogadores": "dados/estatisticas-jogadores-laliga-2026.json"
+      "jogadores": "dados/estatisticas-jogadores-laliga-2026.json",
+      "xg": "dados/xg-laliga-2026.json"
     },
     {
       "id": "italiano",
@@ -98,7 +103,8 @@
       "dados": "dados/italiano-2026.json",
       "regras": "shared/regras-italiano.json",
       "pais": "europa",
-      "jogadores": "dados/estatisticas-jogadores-italiano-2026.json"
+      "jogadores": "dados/estatisticas-jogadores-italiano-2026.json",
+      "xg": "dados/xg-italiano-2026.json"
     },
     {
       "id": "bundesliga",
@@ -114,7 +120,8 @@
       "dados": "dados/bundesliga-2026.json",
       "regras": "shared/regras-europa-18.json",
       "pais": "europa",
-      "jogadores": "dados/estatisticas-jogadores-bundesliga-2026.json"
+      "jogadores": "dados/estatisticas-jogadores-bundesliga-2026.json",
+      "xg": "dados/xg-bundesliga-2026.json"
     },
     {
       "id": "frances",
@@ -130,7 +137,8 @@
       "dados": "dados/frances-2026.json",
       "regras": "shared/regras-europa-18.json",
       "pais": "europa",
-      "jogadores": "dados/estatisticas-jogadores-frances-2026.json"
+      "jogadores": "dados/estatisticas-jogadores-frances-2026.json",
+      "xg": "dados/xg-frances-2026.json"
     }
   ]
 }

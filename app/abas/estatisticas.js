@@ -141,6 +141,50 @@
       (B.fonte ? '<p class="nota">Fonte: <a href="' + esc(B.fonte) + '" target="_blank" rel="noopener">Prêmio ESPN Bola de Prata</a></p>' : '');
   }
 
+  // classificação por xG (pontos esperados): dados/xg-*.json, cálculo em TNGCore.pontosEsperados
+  const dec1 = (x) => x.toFixed(1).replace('.', ',');
+  const sinal = (x) => (Math.abs(x) < 0.05 ? '0,0' : (x > 0 ? '+' : '−') + dec1(Math.abs(x)));
+  const diaMes = (iso) => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
+  function xgHtml(X, L, comp, pedido) {
+    const C = window.TNGCore, xg = (X && X.jogos) || null;
+    // se a ESPN só tem xG a partir de certo ponto (Brasileirão: desde julho), a tabela vira um recorte
+    // desde o primeiro jogo com xG, em vez de esticar meia temporada com a média
+    // início: a primeira data a partir da qual pelo menos 80% dos jogos têm xG (um jogo solto lá
+    // atrás não estica o recorte)
+    const feitos = L.jogos.filter((j) => j.feito).sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+    let inicio = '', com = feitos.filter((j) => xg && xg[j.id]).length;
+    for (let k = 0; k < feitos.length && com; k++) {
+      if (xg[feitos[k].id] && com / (feitos.length - k) >= 0.8) { inicio = feitos[k].data; break; }
+      if (xg[feitos[k].id]) com--;
+    }
+    const desde = inicio && feitos.filter((j) => j.data < inicio).length > 0.1 * feitos.length ? inicio.slice(0, 10) : '';
+    const R = C.pontosEsperados(L, xg, { desde });
+    if (!R.comXg || R.cobertura < 0.5) {   // pouco xG: melhor não mostrar uma tabela torta
+      return pedido ? '<section id="xg" class="xg-sec estreita"><div class="sec-title"><h2>Classificação por xG</h2></div><p class="nota">Ainda sem xG ' + (comp.id === 'seriea' ? 'do Brasileirão' : 'desta competição') + '. A tabela aparece quando a ESPN tiver o xG de pelo menos metade dos jogos.</p></section>' : '';
+    }
+    const real = {};
+    C.tabela(L, {}).forEach((x) => { real[x.i] = x.pos; });
+    const proj = R.tab.filter((x) => x.jx < x.j).length, faltam = R.feitos - R.comXg;
+    const colJ = !!desde;   // no recorte, os times têm números de jogos diferentes: mostra a coluna
+    const linha = (x) => {
+      const t = L.times[x.i], dif = x.dif;
+      return '<tr><td class="pos">' + x.pos + '</td><th scope="row" class="t"><div>' + crest(t) + '<span>' + esc(nome(t)) + '</span></div></th>' +
+        (colJ ? '<td class="xg-j">' + x.j + '</td>' : '') + '<td class="pts">' + dec1(x.xptsProj) + '</td><td>' + x.pts + '</td>' +
+        '<td class="xg-dif ' + (dif >= 0.05 ? 'acima' : dif <= -0.05 ? 'abaixo' : '') + '">' + sinal(dif) + '</td>' +
+        '<td class="hide-s">' + dec1(x.xgp) + '</td><td class="hide-s">' + dec1(x.xgc) + '</td>' +
+        '<td class="hide-s">' + real[x.i] + 'º</td></tr>';
+    };
+    return '<section id="xg" class="xg-sec estreita"><div class="sec-title"><h2>Classificação por xG</h2><small>' + (desde ? 'desde ' + diaMes(desde + 'T15:00Z') + ', pelas chances criadas' : 'pontos esperados pelas chances criadas') + '</small></div>' +
+      '<div class="tbl-box"><table class="tbl xg"><caption class="sr">Classificação por pontos esperados (xG), ' + esc(comp.rotulo) + '</caption>' +
+      '<thead><tr><th class="t" scope="col"><abbr title="Posição">#</abbr></th><th class="t" scope="col">Time</th>' + (colJ ? '<th scope="col"><abbr title="Jogos">J</abbr></th>' : '') + '<th scope="col"><abbr title="Pontos esperados">xPts</abbr></th><th scope="col"><abbr title="Pontos de verdade">Pts</abbr></th>' +
+      '<th scope="col"><abbr title="Pontos de verdade menos os esperados, nos mesmos jogos">±</abbr></th><th class="hide-s" scope="col"><abbr title="xG a favor">xG</abbr></th><th class="hide-s" scope="col"><abbr title="xG contra">xGC</abbr></th><th class="hide-s" scope="col">Tabela</th></tr></thead><tbody>' +
+      R.tab.map(linha).join('') + '</tbody></table></div>' +
+      '<p class="nota">xPts são os pontos que as chances de cada jogo davam, pelo xG dos dois times. ± são os pontos de verdade menos os esperados.' +
+      (desde ? ' A ESPN só tem o xG ' + (comp.id === 'seriea' ? 'do Brasileirão' : 'desta competição') + ' desde ' + diaMes(desde + 'T15:00Z') + ', então J e Pts contam só daí para cá.' : '') +
+      (faltam && proj ? ' ' + faltam + (faltam === 1 ? ' jogo ficou sem xG e entra' : ' jogos ficaram sem xG e entram') + ' pela média do time.' : '') +
+      (R.estimados ? ' Em ' + R.estimados + (R.estimados === 1 ? ' jogo' : ' jogos') + ', o xG de um lado foi estimado pelas finalizações.' : '') + ' Fonte: ESPN.</p></section>';
+  }
+
   function barra(v, max) { return '<i class="bar" style="--w:' + Math.round(100 * v / max) + '%"></i>'; }
 
   T.aba('estatisticas', {
@@ -149,13 +193,15 @@
     render(view, params) {
       return carregarComps().then((cs) => {
       const comp = cs.find((c) => c.id === params[0]) || cs[0];
+      const irXg = params.indexOf('xg') >= 0;
       const ehA = comp.id === 'seriea';
       const J = fetch(comp.jogadores).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const XG = comp.xg ? fetch(comp.xg).then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
       const BP = ehA ? fetch('dados/bola-de-prata.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) : Promise.resolve(null);
       vj.time = ''; vj.todos = {};
-      return Promise.all([dados(comp), J, BP]).then(([L, jog, bp]) => {
+      return Promise.all([dados(comp), J, BP, XG]).then(([L, jog, bp, xg]) => {
         document.title = 'Estatísticas · ' + comp.rotulo + ' · Tapa na Gaveta';
-        const chips = cs.length > 1 ? '<nav class="comp-sel claro" aria-label="Competição">' + cs.map((c) => '<a href="#/estatisticas' + (c.id === 'seriea' ? '' : '/' + c.id) + '"' + (c.id === comp.id ? ' aria-current="page"' : '') + '>' + window.TNG.bandeira(c.id) + esc(c.curto) + '</a>').join('') + '</nav>' : '';
+        const chips = cs.length > 1 ? '<nav class="comp-sel claro" aria-label="Competição">' + cs.map((c) => '<a href="#/estatisticas' + (c.id === 'seriea' ? '' : '/' + c.id) + (irXg ? '/xg' : '') + '"' + (c.id === comp.id ? ' aria-current="page"' : '') + '>' + window.TNG.bandeira(c.id) + esc(c.curto) + '</a>').join('') + '</nav>' : '';
         const rotaSim = '#/simulador' + (ehA ? '' : '/' + comp.id);
         const E = calcular(L);
         const casaFora = E.s.slice().sort((a, b) => (b.casa.pts / Math.max(1, b.casa.j)) - (a.casa.pts / Math.max(1, a.casa.j)));
@@ -173,6 +219,7 @@
           '<div class="dq"><b class="num">' + pct(E.vm / E.n) + '</b><span>de vitórias dos mandantes (' + pct(E.emp / E.n) + ' de empates)</span></div>' +
           '<div class="dq"><b class="num">' + invicto.invicto + '</b><span>jogos sem perder: ' + esc(nome(invicto.t)) + ', a maior invencibilidade atual</span></div>' +
           '<div class="dq"><b class="num">' + jejum.semVencer + '</b><span>jogos sem vencer: ' + esc(nome(jejum.t)) + ', o maior jejum atual</span></div></div>' +
+          xgHtml(xg, L, comp, irXg) +
           jogadoresHtml(jog, L) + bolaDePrataHtml(bp, L) +
           '<div class="sec-title"><h2>Times em números</h2></div><div class="podios">' +
           podio('Melhor ataque', E.s.slice().sort((a, b) => b.total.gp - a.total.gp), (x) => x.total.gp, 'gols marcados') +
@@ -199,6 +246,7 @@
           '</tbody></table></div>' +
           '<p class="nota">Aproveitamento: pontos ganhos divididos pelos pontos disputados. "Sem perder" conta os jogos seguidos sem derrota, do mais recente para trás.</p>' +
           '<p><a class="btn" href="' + rotaSim + '">Simular os jogos que faltam</a></p>';
+        if (irXg) { const x = view.querySelector('#xg'); if (x) requestAnimationFrame(() => x.scrollIntoView({ block: 'start' })); }
         // filtro por time e "ver todos" redesenham só a parte dos jogadores
         const redesenhar = () => { const el = view.querySelector('#jogadores'); if (el) el.outerHTML = jogadoresHtml(jog, L); };
         view.onchange = (e) => { if (e.target.matches('[data-jt]')) { vj.time = e.target.value; redesenhar(); } };

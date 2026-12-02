@@ -725,6 +725,15 @@ body.modo-jogo main.wrap { max-width: none; padding: 0; }
 .tbl.est td { position: relative; width: 92px; padding-bottom: 6px; }
 .tbl.est td .bar { position: absolute; right: 4px; bottom: 9px; width: 60px; height: 3px; border-radius: var(--r-sm); background: linear-gradient(90deg, var(--brand) var(--w), var(--surface-2) var(--w)); }
 .tbl.est td.sofre .bar { background: linear-gradient(90deg, var(--bad) var(--w), var(--surface-2) var(--w)); }
+.tbl.xg td { width: 46px; }
+.tbl.xg td.pos { width: 34px; }
+.tbl.xg td.pts { width: 50px; }
+.tbl.xg td.xg-j { width: 30px; color: var(--ink-3); }
+.tbl.xg td.xg-dif { width: 50px; color: var(--ink-3); }
+.tbl.xg td.xg-dif.acima { color: var(--ok); }
+.tbl.xg td.xg-dif.abaixo { color: var(--bad); }
+.tbl.xg td:last-child { width: 56px; }
+.xg-sec { scroll-margin-top: 76px; }
 .ferr .so-estreito { display: none; }
 @media (max-width: 379px) { .ferr .so-estreito { display: inline-flex; } }
 

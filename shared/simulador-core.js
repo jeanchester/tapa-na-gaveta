@@ -913,7 +913,64 @@
     return out;
   }
 
+  // ================================================================== pontos esperados (xG)
+  // Cada jogo encerrado com xG vira pontos esperados: os gols de cada lado saem de uma Poisson com
+  // média no xG do time, e xPts = 3 x P(vitória) + P(empate). Somando os jogos, a "classificação por
+  // xG". xg: { "<id ESPN>": [xg_mandante, xg_visitante, fonte] } (dados/xg-*.json, campo jogos).
+  // Time com jogo sem xG: o total é completado com a média por jogo dele (projetado), para não punir
+  // quem teve súmula faltando; `jx` diz em quantos jogos houve xG. op.desde (data ISO): conta só os
+  // jogos a partir dela (a ESPN só tem xG do Brasileirão desde julho de 2026); aí `pts` e `j` também
+  // são só desse recorte.
+  function probResultado(lh, la) {
+    const MAX = 12, ph = [], pa = [];
+    let fh = Math.exp(-lh), fa = Math.exp(-la);
+    for (let k = 0; k <= MAX; k++) {
+      ph.push(fh); pa.push(fa);
+      fh *= lh / (k + 1); fa *= la / (k + 1);
+    }
+    let v = 0, e = 0, d = 0;
+    for (let h = 0; h <= MAX; h++) {
+      for (let a = 0; a <= MAX; a++) {
+        const p = ph[h] * pa[a];
+        if (h > a) v += p; else if (h < a) d += p; else e += p;
+      }
+    }
+    const t = v + e + d;                         // o que passa de 12 gols é desprezível: renormaliza
+    return { v: v / t, e: e / t, d: d / t };
+  }
+  function pontosEsperados(L, xg, op) {
+    const desde = (op && op.desde) || '';
+    const s = L.times.map((t) => ({ i: t.i, j: 0, jx: 0, pts: 0, ptsx: 0, xpts: 0, xgp: 0, xgc: 0, gp: 0, gc: 0 }));
+    let feitos = 0, comXg = 0, estimados = 0;
+    L.jogos.forEach((jg) => {
+      if (!jg.feito || (desde && jg.data < desde)) return;
+      feitos++;
+      const h = s[jg.h], a = s[jg.a];
+      const ph = jg.gh > jg.ga ? 3 : jg.gh === jg.ga ? 1 : 0, pa = jg.gh < jg.ga ? 3 : jg.gh === jg.ga ? 1 : 0;
+      h.j++; a.j++; h.pts += ph; a.pts += pa;
+      const x = xg && xg[jg.id];
+      if (!x || !(x[0] >= 0) || !(x[1] >= 0)) return;
+      comXg++;
+      if (x[2] === 'e') estimados++;
+      const r = probResultado(+x[0], +x[1]);
+      h.jx++; a.jx++; h.ptsx += ph; a.ptsx += pa;
+      h.xpts += 3 * r.v + r.e; a.xpts += 3 * r.d + r.e;
+      h.xgp += +x[0]; h.xgc += +x[1]; a.xgp += +x[1]; a.xgc += +x[0];
+      h.gp += jg.gh; h.gc += jg.ga; a.gp += jg.ga; a.gc += jg.gh;
+    });
+    s.forEach((x) => {
+      const f = x.jx ? x.j / x.jx : 0;
+      x.xptsProj = x.xpts * f;                  // = xpts quando todos os jogos têm xG
+      x.saldoXg = x.xgp - x.xgc;
+      x.dif = x.ptsx - x.xpts;                  // pontos reais menos esperados, nos mesmos jogos
+    });
+    const tab = s.filter((x) => x.jx).sort((a, b) => b.xptsProj - a.xptsProj || b.saldoXg - a.saldoXg || a.i - b.i);
+    tab.forEach((x, k) => { x.pos = k + 1; });
+    return { tab, feitos, comXg, estimados, desde: desde || null, cobertura: feitos ? comXg / feitos : 0 };
+  }
+
   return {
+    probResultado, pontosEsperados,
     rng, preparar, condicoes, porPontos, deduzirRodadas, placarDe, estatisticas, tabela, ordenar, confronto, zonaDe, zonasTab, forma,
     PARAMS_PADRAO, PARAMS_FORMA3, modelo, matriz, amostrar, amostrarCrivel, avaliar, MAX_MOSTRAR, NITIDEZ, simularRestantes, monteCarlo, chances,
     codificar, decodificar, decodificarAntigo, playoff, precisaVolta, placaresAntigos, migrarAntigos, LEGADO_V3, objetivos, situacao, jogosRelevantes, enumerar, resumir,
