@@ -14,7 +14,7 @@ Cuidados:
 - quando a súmula ainda não fechou, a ESPN devolve os líderes da TEMPORADA (com goalsLeaders e
   assistsLeaders, números enormes): essa súmula é descartada e o jogo fica para a próxima rodada;
 - goleiro que não fez nenhuma defesa não aparece nos líderes; aí o xG do adversário é estimado pelo
-  xG por chute do maior finalizador dele vezes os chutes do time (fonte "e"). Esses jogos são quase
+  pelos chutes e gols do time (0,35 por gol, 0,09 por chute que não entrou; fonte "e"). Esses jogos são quase
   sempre os de um time que pouco criou, então pular o jogo inflaria o xG dos times mais fracos;
 - se houve troca no gol, só o goleiro listado conta e o xG do adversário sai um pouco menor;
 - jogo sem xG é tentado de novo nas próximas 3 execuções (a ESPN às vezes completa depois) e então
@@ -107,20 +107,24 @@ def chutes_do_time(s):
     return out
 
 
-def estimar(lider, chutes):
-    """xG de um time cujo adversário não teve goleiro listado (nenhuma defesa): o xG por chute do
-    maior finalizador vezes os chutes do time, nunca menos que o xG dele. None se não der."""
-    top = (lider or {}).get('top')
-    if chutes == 0:
-        return 0.0
-    if not top:
+XG_GOL, XG_CHUTE = 0.35, 0.09   # xG médio de um chute que vira gol e de um que não vira (ligas grandes)
+MODELO_E = 2                     # muda quando a estimativa muda: os jogos "e" são refeitos
+
+
+def estimar(lider, chutes, gols):
+    """xG de um time cujo adversário não teve goleiro listado (nenhuma defesa): cada gol vale 0,35 e
+    cada chute que não entrou 0,09, nunca menos que o xG do maior finalizador (que é o que mais
+    chutou, não o de melhores chances: sozinho ele subestima). None se não der."""
+    top = ((lider or {}).get('top') or {}).get('xg')
+    gols = gols or 0
+    if chutes is not None:
+        return round(max(top or 0, XG_GOL * gols + XG_CHUTE * max(0, chutes - gols)), 3)
+    if top is None:
         return None
-    if chutes and top.get('chutes'):
-        return round(max(top['xg'], top['xg'] / top['chutes'] * chutes), 3)
-    return round(top['xg'], 3)
+    return round(max(top, XG_GOL * gols + XG_CHUTE), 3)
 
 
-def xg_do_jogo(s, mandante, visitante):
+def xg_do_jogo(s, mandante, visitante, gols=(0, 0)):
     """[xg_mandante, xg_visitante, fonte] ou None. fonte: j (jogadores), g (goleiros),
     e (um dos lados estimado pelas finalizações, porque o goleiro do outro não fez defesa)."""
     if not s or not encerrada(s):
@@ -137,8 +141,8 @@ def xg_do_jogo(s, mandante, visitante):
     if not (m['saves'] and v['saves']):
         return None   # súmula sem a categoria de goleiros: não dá para saber o motivo da falta
     ch = chutes_do_time(s)
-    xm = v['gk'] if v['gk'] is not None else estimar(m, ch.get(mandante))
-    xv = m['gk'] if m['gk'] is not None else estimar(v, ch.get(visitante))
+    xm = v['gk'] if v['gk'] is not None else estimar(m, ch.get(mandante), gols[0])
+    xv = m['gk'] if m['gk'] is not None else estimar(v, ch.get(visitante), gols[1])
     if xm is None or xv is None:
         return None
     return [xm, xv, 'e']
@@ -164,6 +168,8 @@ def baixar_comp(c, forcar=False):
               and j.get('gols_mandante') is not None]
     ids = {str(j['id']) for j in feitos}
     jogos = {k: v for k, v in jogos.items() if k in ids}   # jogo que sumiu do retrato (remarcado) sai
+    if antigo.get('modelo_e') != MODELO_E:
+        jogos = {k: v for k, v in jogos.items() if v[2] != 'e'}   # estimativa nova: refaz os estimados
     novos = 0
     for j in feitos:
         jid = str(j['id'])
@@ -174,7 +180,7 @@ def baixar_comp(c, forcar=False):
         except Exception as e:  # noqa: BLE001
             print(c['id'], jid, 'súmula falhou:', e)
             continue
-        x = xg_do_jogo(s, str(j['mandante']), str(j['visitante']))
+        x = xg_do_jogo(s, str(j['mandante']), str(j['visitante']), (j['gols_mandante'], j['gols_visitante']))
         if x:
             jogos[jid] = x
             sem.pop(jid, None)
@@ -184,7 +190,7 @@ def baixar_comp(c, forcar=False):
         time.sleep(PAUSA)
     sem = {k: v for k, v in sem.items() if k in ids and k not in jogos}
     cob = {'encerrados': len(feitos), 'com_xg': len(jogos)}
-    out = {'fonte': FONTE, 'atualizado': antigo.get('atualizado'), 'jogos': dict(sorted(jogos.items())),
+    out = {'fonte': FONTE, 'modelo_e': MODELO_E, 'atualizado': antigo.get('atualizado'), 'jogos': dict(sorted(jogos.items())),
            'sem_xg': dict(sorted(sem.items())), 'cobertura': cob}
     if out != antigo:
         out['atualizado'] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')

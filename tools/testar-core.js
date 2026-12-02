@@ -356,6 +356,57 @@ grupo('Champions: fase de liga, desempates da UEFA e força pelo Elo', () => {
   ucl.classificacao.forEach((c) => { const x = porId[c.time]; ok(x.pts === c.pts && x.gp === c.gp && x.gc === c.gc, LU.times[x.i].nome + ': números da ESPN'); });
 });
 
+grupo('pontos esperados (classificação por xG)', () => {
+  const r0 = C.probResultado(0, 0);
+  ok(r0.e === 1 && r0.v === 0 && r0.d === 0, 'xG 0 x 0: empate certo');
+  const r1 = C.probResultado(1.5, 1.5);
+  perto(r1.v, r1.d, 1e-12, 'xG iguais: vitória e derrota com a mesma chance');
+  perto(r1.v + r1.e + r1.d, 1, 1e-9, 'as três chances somam 1');
+  perto(r1.e, 0.2430, 0.001, 'xG 1,5 x 1,5: empate perto de 24%');
+  const r2 = C.probResultado(2.5, 0.3);
+  ok(r2.v > 0.8 && r2.d < 0.05, 'xG 2,5 x 0,3: mandante muito favorito (' + r2.v.toFixed(3) + ')');
+  // A x B 1-0 (xG 0,4 x 2,0), B x C 2-2 (xG 1,0 x 1,0), C x A 0-3 sem xG, D sem jogo
+  const M = mini([['A', 'B', 1, 0], ['B', 'C', 2, 2], ['C', 'A', 0, 3]]);
+  const xg = {}; xg[M.jogos[0].id] = [0.4, 2.0, 'g']; xg[M.jogos[1].id] = [1.0, 1.0, 'g'];
+  const R = C.pontosEsperados(M, xg), por = {};
+  R.tab.forEach((x) => { por[M.times[x.i].nome] = x; });
+  ok(R.feitos === 3 && R.comXg === 2, '3 jogos encerrados, 2 com xG');
+  ok(!por.D, 'time sem jogo com xG fica fora da tabela');
+  ok(por.B.pos === 1, 'B, que criou mais, lidera a classificação por xG');
+  ok(por.A.jx === 1 && por.A.j === 2, 'A: 2 jogos, só 1 com xG');
+  perto(por.A.xptsProj, por.A.xpts * 2, 1e-9, 'A: total projetado com a média do jogo que tem xG');
+  perto(por.A.dif, 3 - por.A.xpts, 1e-9, 'A: diferença compara os pontos reais dos mesmos jogos');
+  perto(por.B.xgp, 3.0, 1e-9, 'B: xG pró somado nos dois lados do campo');
+  perto(por.B.xgc, 1.4, 1e-9, 'B: xG contra');
+  const soma = R.tab.reduce((t, x) => t + x.xpts, 0);
+  ok(soma > 2 * 2 && soma <= 2 * 3, 'cada jogo distribui entre 2 e 3 pontos esperados (' + soma.toFixed(3) + ')');
+  ok(C.pontosEsperados(M, null).tab.length === 0, 'sem arquivo de xG: tabela vazia, sem erro');
+  const D = C.pontosEsperados(M, xg, { desde: M.jogos[1].data }), porD = {};
+  D.tab.forEach((x) => { porD[M.times[x.i].nome] = x; });
+  ok(D.feitos === 2 && D.comXg === 1, 'recorte desde o 2º jogo: 2 jogos, 1 com xG');
+  ok(!porD.A || porD.A.jx === 0, 'recorte: o jogo de A antes da data não conta');
+  ok(porD.B.j === 1 && porD.B.pts === 1, 'recorte: B com 1 jogo e 1 ponto (só o empate com C)');
+  xg[M.jogos[2].id] = [0.5, 1.5, 'e'];
+  ok(C.pontosEsperados(M, xg).estimados === 1, 'conta os jogos com xG estimado');
+});
+
+grupo('xG baixado (dados/xg-*.json, quando existe)', () => {
+  const comps = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/competicoes.json'), 'utf8')).lista;
+  comps.forEach((c) => {
+    ok(/^dados\/xg-[a-z]+-\d{4}\.json$/.test(c.xg || ''), c.id + ': caminho do xG em competicoes.json');
+    const arq = path.join(raiz, c.xg || '');
+    if (!c.xg || !fs.existsSync(arq)) return;
+    const X = JSON.parse(fs.readFileSync(arq, 'utf8')), d = JSON.parse(fs.readFileSync(path.join(raiz, c.dados), 'utf8'));
+    const ids = {}; d.jogos.forEach((j) => { ids[j.id] = j; });
+    const vals = Object.entries(X.jogos || {});
+    ok(vals.every(([id, v]) => ids[id] && v[0] >= 0 && v[0] < 10 && v[1] >= 0 && v[1] < 10), c.id + ': todo xG é de um jogo do retrato e fica entre 0 e 10');
+    if (vals.length >= 30) {
+      const media = vals.reduce((t, [, v]) => t + v[0] + v[1], 0) / vals.length;
+      ok(media > 1.6 && media < 4.2, c.id + ': xG médio por jogo plausível (' + media.toFixed(2) + ')');
+    }
+  });
+});
+
 grupo('dados atuais (o que o robô baixou por último)', () => {
   // só o que vale em qualquer momento da temporada; a classificação da ESPN às vezes demora a contar
   // o jogo que acabou de terminar: time com menos jogos na ESPN do que no placar é atraso dela, não erro
