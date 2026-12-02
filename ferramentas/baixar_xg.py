@@ -13,12 +13,15 @@ com 1,07 e 1,42; o maior xG individual do Vasco, 0,81, cabe dentro de 1,07).
 Cuidados:
 - quando a súmula ainda não fechou, a ESPN devolve os líderes da TEMPORADA (com goalsLeaders e
   assistsLeaders, números enormes): essa súmula é descartada e o jogo fica para a próxima rodada;
-- se só um goleiro aparece e houve troca no gol, o xG do adversário sai um pouco menor;
+- goleiro que não fez nenhuma defesa não aparece nos líderes; aí o xG do adversário é estimado pelo
+  xG por chute do maior finalizador dele vezes os chutes do time (fonte "e"). Esses jogos são quase
+  sempre os de um time que pouco criou, então pular o jogo inflaria o xG dos times mais fracos;
+- se houve troca no gol, só o goleiro listado conta e o xG do adversário sai um pouco menor;
 - jogo sem xG é tentado de novo nas próximas 3 execuções (a ESPN às vezes completa depois) e então
   deixado de lado; --forcar tenta tudo de novo.
 
 Saída (campo "xg" de cada competição em shared/competicoes.json):
-  {"fonte": ..., "atualizado": ..., "jogos": {"<id ESPN>": [xg_mandante, xg_visitante, "g"|"j"]},
+  {"fonte": ..., "atualizado": ..., "jogos": {"<id ESPN>": [xg_mandante, xg_visitante, "g"|"j"|"e"]},
    "sem_xg": {"<id ESPN>": tentativas}, "cobertura": {"encerrados": N, "com_xg": M}}
 """
 import datetime
@@ -70,39 +73,75 @@ def xg_jogadores(s):
     return out
 
 
-def xg_sofrido_goleiros(s):
-    """{id do time: xG sofrido pelos goleiros dele}, a partir dos líderes da súmula do jogo."""
+def lideres_do_jogo(s):
+    """Por time: xG sofrido pelos goleiros ("gk", None se nenhum goleiro aparece) e o maior
+    finalizador ("top": xG e chutes). None se a súmula trouxer os líderes da temporada."""
     out = {}
     for bloco in s.get('leaders') or []:
         cats = bloco.get('leaders') or []
         if any(c.get('name') in ('goalsLeaders', 'assistsLeaders') for c in cats):
-            return {}   # líderes da temporada, não do jogo
+            return None   # líderes da temporada, não do jogo
         tid = str((bloco.get('team') or {}).get('id'))
-        vistos, soma = set(), None
+        vistos, soma, top = set(), None, None
         for c in cats:
             for x in c.get('leaders') or []:
-                v = _stat(x.get('statistics'), 'expectedGoalsConceded')
+                st = x.get('statistics')
+                v = _stat(st, 'expectedGoalsConceded')
                 quem = str((x.get('athlete') or {}).get('id') or (x.get('athlete') or {}).get('displayName'))
-                if v is None or quem in vistos:
-                    continue
-                vistos.add(quem)
-                soma = (soma or 0) + v
-        if soma is not None:
-            out[tid] = round(soma, 3)
+                if v is not None and quem not in vistos:
+                    vistos.add(quem)
+                    soma = (soma or 0) + v
+                if c.get('name') == 'totalShots' and top is None and _stat(st, 'expectedGoals') is not None:
+                    top = {'xg': _stat(st, 'expectedGoals'), 'chutes': _stat(st, 'totalShots')}
+        out[tid] = {'gk': None if soma is None else round(soma, 3), 'top': top,
+                    'saves': any(c.get('name') == 'saves' for c in cats)}
     return out
 
 
+def chutes_do_time(s):
+    out = {}
+    for t in (s.get('boxscore') or {}).get('teams') or []:
+        v = _stat(t.get('statistics'), 'totalShots')
+        if v is not None:
+            out[str((t.get('team') or {}).get('id'))] = v
+    return out
+
+
+def estimar(lider, chutes):
+    """xG de um time cujo adversário não teve goleiro listado (nenhuma defesa): o xG por chute do
+    maior finalizador vezes os chutes do time, nunca menos que o xG dele. None se não der."""
+    top = (lider or {}).get('top')
+    if chutes == 0:
+        return 0.0
+    if not top:
+        return None
+    if chutes and top.get('chutes'):
+        return round(max(top['xg'], top['xg'] / top['chutes'] * chutes), 3)
+    return round(top['xg'], 3)
+
+
 def xg_do_jogo(s, mandante, visitante):
-    """[xg_mandante, xg_visitante, fonte] ou None."""
+    """[xg_mandante, xg_visitante, fonte] ou None. fonte: j (jogadores), g (goleiros),
+    e (um dos lados estimado pelas finalizações, porque o goleiro do outro não fez defesa)."""
     if not s or not encerrada(s):
         return None
     pj = xg_jogadores(s)
     if mandante in pj and visitante in pj:
         return [pj[mandante], pj[visitante], 'j']
-    gk = xg_sofrido_goleiros(s)
-    if mandante in gk and visitante in gk:
-        return [gk[visitante], gk[mandante], 'g']   # o que o goleiro do visitante sofreu é o xG do mandante
-    return None
+    ld = lideres_do_jogo(s)
+    if not ld or mandante not in ld or visitante not in ld:
+        return None
+    m, v = ld[mandante], ld[visitante]
+    if m['gk'] is not None and v['gk'] is not None:
+        return [v['gk'], m['gk'], 'g']   # o que o goleiro do visitante sofreu é o xG do mandante
+    if not (m['saves'] and v['saves']):
+        return None   # súmula sem a categoria de goleiros: não dá para saber o motivo da falta
+    ch = chutes_do_time(s)
+    xm = v['gk'] if v['gk'] is not None else estimar(m, ch.get(mandante))
+    xv = m['gk'] if m['gk'] is not None else estimar(v, ch.get(visitante))
+    if xm is None or xv is None:
+        return None
+    return [xm, xv, 'e']
 
 
 def ler(caminho):
