@@ -357,7 +357,7 @@
     if (meu && st.soMeus) lista = lista.filter((j) => j.h === meu.i || j.a === meu.i);
     const feitos = restantes().filter((j) => placarDe(j)).length;
     const gs = grupos(lista);
-    let html = '<div class="progresso"><div class="prog-txt"><b class="num">' + feitos + '</b> de <span class="num">' + total + '</span> jogos com placar</div>' +
+    let html = '<div class="progresso"><div class="prog-txt"><b class="num">' + feitos + '</b> de <span class="num">' + total + '</span> ' + (total === 1 ? 'jogo' : 'jogos') + ' com placar</div>' +
       '<div class="prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + feitos + '" aria-label="Jogos preenchidos"><i style="width:' + (total ? (100 * feitos / total) : 100) + '%"></i></div>' + '<button class="reiniciar" data-a="limpar"' + (feitos ? '' : ' hidden') + '>' + ICON.lixo + 'Reiniciar placares</button>' + '</div>';
     let heroi = '';
     if (meu) {
@@ -499,7 +499,7 @@
     }
   }
 
-  const fimTxt = (f, t) => (f === t ? 'Todos os ' + t + ' jogos preenchidos.' : f + ' de ' + t + ' jogos preenchidos.');
+  const fimTxt = (f, t) => (t === 1 ? (f ? 'O jogo está preenchido.' : '0 de 1 jogo preenchido.') : f === t ? 'Todos os ' + t + ' jogos preenchidos.' : f + ' de ' + t + ' jogos preenchidos.');
   function atualizarProgresso() {
     const el = st.view.querySelector('.progresso');
     if (!el) return;
@@ -532,7 +532,7 @@
     const tab = tabelaAtual(), x = tab.find((q) => q.i === st.meu.i);
     const jogos = restantes().filter((j) => j.h === st.meu.i || j.a === st.meu.i);
     const meus = jogos.filter((j) => placarDe(j)).length;
-    el.textContent = (st.prefs.esconder || !meus ? '' : 'Com os seus palpites: ' + x.pos + 'º lugar, ' + x.pts + ' pontos, ') + meus + ' de ' + jogos.length + ' jogos preenchidos';
+    el.textContent = (st.prefs.esconder || !meus ? '' : 'Com os seus palpites: ' + x.pos + 'º lugar, ' + x.pts + ' pontos, ') + meus + ' de ' + jogos.length + (jogos.length === 1 ? ' jogo preenchido' : ' jogos preenchidos');
   }
 
   // ---------------------------------------------------------------- tabela
