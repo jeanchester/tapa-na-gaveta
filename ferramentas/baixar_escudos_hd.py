@@ -28,7 +28,7 @@ LADO = 256
 RESPIRO = 0.0           # fração do lado livre em cada borda: 0, como os PNG de 128 px (o respiro é da placa)
 VERSAO = 'lado256-respiro0'   # mudou o enquadramento: tudo é refeito na próxima rodada
 # conferido em 18/11/2026 numa folha lado a lado com os escudos de 128 px da Série A
-MANTER = {'chapecoense', 'coritiba', 'cruzeiro', 'mirassol',                     # Série A
+MANTER = {'chapecoense', 'corinthians', 'coritiba', 'cruzeiro', 'mirassol',      # Série A (Corinthians: o da ESPN vem com contorno branco)
           'avai', 'criciuma',                                                     # Série B
           'forest', 'leeds', 'marseille', 'fiorentina'}                           # Europa
 
