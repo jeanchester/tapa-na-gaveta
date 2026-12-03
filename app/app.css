@@ -1259,3 +1259,26 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 .po-queda li small { margin-left: auto; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
 .po-queda li.meu { border-color: var(--ink); border-left-color: var(--z-rb); }
 @media (max-width: 400px) { .po-queda li { flex-wrap: wrap; } .po-queda li small { margin-left: 34px; flex-basis: 100%; } }
+
+/* ===================================================================== Série A 2027: palpite de posições (#/palpite) */
+.pp-recebido { margin: 14px 0 0; padding: 10px 12px; border-radius: var(--r); background: var(--gold-soft); color: var(--ink); font-size: 14px; font-weight: 600; }
+.pp-barra { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 16px 0 4px; }
+.pp-dica { margin: 6px 2px 0; font-size: 13.5px; color: var(--ink-3); }
+.pp-lista { list-style: none; margin: 8px 0 12px; padding: 0; max-width: 560px; display: grid; gap: 3px; -webkit-user-select: none; user-select: none; }
+.pp-time { position: relative; display: grid; grid-template-columns: 30px 28px 1fr 44px; align-items: center; gap: 10px; min-height: 52px; padding: 0 2px 0 10px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--zc, transparent); border-radius: var(--r); cursor: pointer;
+  transition: background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out); }
+.pp-time[data-zona] { margin-top: 26px; }
+.pp-time[data-zona]::before { content: attr(data-zona); position: absolute; left: 2px; top: -23px; font-size: 13px; font-weight: 800; color: var(--zc); color: color-mix(in srgb, var(--zc) 72%, var(--ink)); }
+.pp-time:first-child[data-zona] { margin-top: 22px; }
+.pp-pos { font: 900 18px/1 var(--f-num); text-align: right; }
+.pp-nome { min-width: 0; display: flex; flex-direction: column; }
+.pp-nome b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-nome small { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.pp-time .crest { width: 28px; height: 28px; }
+.pp-time.sel { background: var(--gold-soft); border-color: var(--gold) var(--gold) var(--gold) var(--zc, transparent); }
+.pp-time.arrastando { z-index: 5; border-color: var(--brand) var(--brand) var(--brand) var(--zc, transparent); transition: none; cursor: grabbing; }
+.pp-puxar { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink-3); touch-action: none; cursor: grab; border-radius: var(--r-sm); }
+.pp-puxar svg { width: 22px; height: 22px; }
+.pp-puxar:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .pp-time:hover { border-color: var(--line-2); } .pp-puxar:hover { color: var(--ink); } }
