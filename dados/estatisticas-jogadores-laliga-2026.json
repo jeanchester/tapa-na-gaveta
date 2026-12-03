@@ -1,11 +1,11 @@
 {
- "atualizado": "2026-12-02T06:41:38",
+ "atualizado": "2026-12-03T10:54:05",
  "artilheiros": [
   {
    "nome": "Raphinha",
    "time": "83",
    "escudo": "barcelona",
-   "n": 18
+   "n": 19
   },
   {
    "nome": "Kylian Mbappé",
@@ -14,16 +14,16 @@
    "n": 14
   },
   {
+   "nome": "Lamine Yamal",
+   "time": "83",
+   "escudo": "barcelona",
+   "n": 12
+  },
+  {
    "nome": "Yassir Zabiri",
    "time": "87",
    "escudo": "racing_santander",
    "n": 12
-  },
-  {
-   "nome": "Lamine Yamal",
-   "time": "83",
-   "escudo": "barcelona",
-   "n": 11
   },
   {
    "nome": "Ante Budimir",
@@ -56,12 +56,6 @@
    "n": 7
   },
   {
-   "nome": "Fer Niño",
-   "time": "3751",
-   "escudo": "elche",
-   "n": 6
-  },
-  {
    "nome": "Álex Baena",
    "time": "1068",
    "escudo": "atletico",
@@ -71,6 +65,12 @@
    "nome": "Alejandro Grimaldo",
    "time": "1068",
    "escudo": "atletico",
+   "n": 6
+  },
+  {
+   "nome": "Fer Niño",
+   "time": "3751",
+   "escudo": "elche",
    "n": 6
   },
   {
@@ -84,6 +84,12 @@
    "time": "90",
    "escudo": "deportivo",
    "n": 6
+  },
+  {
+   "nome": "Luka Sucic",
+   "time": "89",
+   "escudo": "sociedad",
+   "n": 5
   },
   {
    "nome": "Jude Bellingham",
@@ -104,12 +110,6 @@
    "n": 5
   },
   {
-   "nome": "Luka Sucic",
-   "time": "89",
-   "escudo": "sociedad",
-   "n": 5
-  },
-  {
    "nome": "Roger Brugué",
    "time": "1538",
    "escudo": "levante",
@@ -119,6 +119,12 @@
    "nome": "Giuliano Simeone",
    "time": "1068",
    "escudo": "atletico",
+   "n": 4
+  },
+  {
+   "nome": "Arda Güler",
+   "time": "86",
+   "escudo": "real_madrid",
    "n": 4
   },
   {
@@ -146,22 +152,10 @@
    "n": 4
   },
   {
-   "nome": "Martín Satriano",
-   "time": "2922",
-   "escudo": "getafe",
-   "n": 3
-  },
-  {
-   "nome": "Iñaki Williams",
-   "time": "93",
-   "escudo": "athletic",
-   "n": 3
-  },
-  {
-   "nome": "Arda Güler",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 3
+   "nome": "Jonathan David",
+   "time": "1068",
+   "escudo": "atletico",
+   "n": 4
   },
   {
    "nome": "Lee Kang-In",
@@ -176,15 +170,33 @@
    "n": 3
   },
   {
-   "nome": "Pape Gueye",
-   "time": "102",
-   "escudo": "villarreal",
+   "nome": "Martín Satriano",
+   "time": "2922",
+   "escudo": "getafe",
    "n": 3
   },
   {
    "nome": "Mikel Oyarzabal",
    "time": "89",
    "escudo": "sociedad",
+   "n": 3
+  },
+  {
+   "nome": "Iñaki Williams",
+   "time": "93",
+   "escudo": "athletic",
+   "n": 3
+  },
+  {
+   "nome": "Gonçalo Guedes",
+   "time": "89",
+   "escudo": "sociedad",
+   "n": 3
+  },
+  {
+   "nome": "Pape Gueye",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 3
   },
   {
@@ -197,12 +209,6 @@
    "nome": "Ferran Jutglà",
    "time": "85",
    "escudo": "celta",
-   "n": 3
-  },
-  {
-   "nome": "Gonçalo Guedes",
-   "time": "89",
-   "escudo": "sociedad",
    "n": 3
   },
   {
@@ -260,16 +266,16 @@
    "n": 3
   },
   {
-   "nome": "Jonathan David",
-   "time": "1068",
-   "escudo": "atletico",
-   "n": 3
-  },
-  {
    "nome": "Gabriel Jesus",
    "time": "83",
    "escudo": "barcelona",
    "n": 3
+  },
+  {
+   "nome": "Karim Adeyemi",
+   "time": "83",
+   "escudo": "barcelona",
+   "n": 2
   },
   {
    "nome": "Germán Valera",
@@ -294,12 +300,6 @@
    "time": "90",
    "escudo": "deportivo",
    "n": 2
-  },
-  {
-   "nome": "Alberto Moleiro",
-   "time": "102",
-   "escudo": "villarreal",
-   "n": 2
   }
  ],
  "assistencias": [
@@ -310,10 +310,22 @@
    "n": 11
   },
   {
+   "nome": "Arda Güler",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 6
+  },
+  {
    "nome": "Javi Hernandez",
    "time": "88",
    "escudo": "espanyol",
    "n": 6
+  },
+  {
+   "nome": "Anthony Gordon",
+   "time": "83",
+   "escudo": "barcelona",
+   "n": 5
   },
   {
    "nome": "Alberto Moleiro",
@@ -328,16 +340,28 @@
    "n": 5
   },
   {
-   "nome": "Anthony Gordon",
+   "nome": "Fermín López",
    "time": "83",
    "escudo": "barcelona",
    "n": 5
   },
   {
-   "nome": "Fermín López",
+   "nome": "Julián Álvarez",
+   "time": "1068",
+   "escudo": "atletico",
+   "n": 5
+  },
+  {
+   "nome": "Pedri",
    "time": "83",
    "escudo": "barcelona",
-   "n": 5
+   "n": 4
+  },
+  {
+   "nome": "Álex Baena",
+   "time": "1068",
+   "escudo": "atletico",
+   "n": 4
   },
   {
    "nome": "Iñigo Vicente",
@@ -352,9 +376,9 @@
    "n": 4
   },
   {
-   "nome": "Pedri",
-   "time": "83",
-   "escudo": "barcelona",
+   "nome": "Mikel Oyarzabal",
+   "time": "89",
+   "escudo": "sociedad",
    "n": 4
   },
   {
@@ -364,37 +388,25 @@
    "n": 4
   },
   {
-   "nome": "Arda Güler",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 4
-  },
-  {
-   "nome": "Álex Baena",
-   "time": "1068",
-   "escudo": "atletico",
-   "n": 4
-  },
-  {
    "nome": "Ángel Pérez",
    "time": "96",
    "escudo": "alaves",
    "n": 4
   },
   {
-   "nome": "Mikel Oyarzabal",
-   "time": "89",
-   "escudo": "sociedad",
-   "n": 4
-  },
-  {
-   "nome": "Julián Álvarez",
-   "time": "1068",
-   "escudo": "atletico",
+   "nome": "Dani Olmo",
+   "time": "83",
+   "escudo": "barcelona",
    "n": 4
   },
   {
    "nome": "Kylian Mbappé",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 3
+  },
+  {
+   "nome": "Yan Diomande",
    "time": "86",
    "escudo": "real_madrid",
    "n": 3
@@ -406,9 +418,21 @@
    "n": 3
   },
   {
+   "nome": "Raphinha",
+   "time": "83",
+   "escudo": "barcelona",
+   "n": 3
+  },
+  {
    "nome": "Unai López",
    "time": "101",
    "escudo": "rayo",
+   "n": 3
+  },
+  {
+   "nome": "Carlos Soler",
+   "time": "89",
+   "escudo": "sociedad",
    "n": 3
   },
   {
@@ -424,18 +448,6 @@
    "n": 3
   },
   {
-   "nome": "Raphinha",
-   "time": "83",
-   "escudo": "barcelona",
-   "n": 3
-  },
-  {
-   "nome": "Carlos Soler",
-   "time": "89",
-   "escudo": "sociedad",
-   "n": 3
-  },
-  {
    "nome": "José Antonio Morente",
    "time": "3751",
    "escudo": "elche",
@@ -445,12 +457,6 @@
    "nome": "Youssouf Fofana",
    "time": "243",
    "escudo": "sevilla",
-   "n": 3
-  },
-  {
-   "nome": "Dani Olmo",
-   "time": "83",
-   "escudo": "barcelona",
    "n": 3
   },
   {
@@ -466,57 +472,15 @@
    "n": 3
   },
   {
-   "nome": "Jon Ander Olasagasti",
-   "time": "1538",
-   "escudo": "levante",
-   "n": 2
-  },
-  {
    "nome": "Dávid Hancko",
    "time": "1068",
    "escudo": "atletico",
    "n": 2
   },
   {
-   "nome": "Martín Satriano",
-   "time": "2922",
-   "escudo": "getafe",
-   "n": 2
-  },
-  {
    "nome": "Giuliano Simeone",
    "time": "1068",
    "escudo": "atletico",
-   "n": 2
-  },
-  {
-   "nome": "Mario Soriano Carreno",
-   "time": "90",
-   "escudo": "deportivo",
-   "n": 2
-  },
-  {
-   "nome": "Sergio Camello",
-   "time": "101",
-   "escudo": "rayo",
-   "n": 2
-  },
-  {
-   "nome": "Yan Diomande",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 2
-  },
-  {
-   "nome": "Luismi Cruz",
-   "time": "90",
-   "escudo": "deportivo",
-   "n": 2
-  },
-  {
-   "nome": "Lucas Cepeda",
-   "time": "3751",
-   "escudo": "elche",
    "n": 2
   },
   {
@@ -532,9 +496,45 @@
    "n": 2
   },
   {
+   "nome": "Jon Ander Olasagasti",
+   "time": "1538",
+   "escudo": "levante",
+   "n": 2
+  },
+  {
    "nome": "Federico Valverde",
    "time": "86",
    "escudo": "real_madrid",
+   "n": 2
+  },
+  {
+   "nome": "Martín Satriano",
+   "time": "2922",
+   "escudo": "getafe",
+   "n": 2
+  },
+  {
+   "nome": "Mario Soriano Carreno",
+   "time": "90",
+   "escudo": "deportivo",
+   "n": 2
+  },
+  {
+   "nome": "Sergio Camello",
+   "time": "101",
+   "escudo": "rayo",
+   "n": 2
+  },
+  {
+   "nome": "Luismi Cruz",
+   "time": "90",
+   "escudo": "deportivo",
+   "n": 2
+  },
+  {
+   "nome": "Lucas Cepeda",
+   "time": "3751",
+   "escudo": "elche",
    "n": 2
   },
   {
@@ -586,6 +586,12 @@
    "n": 2
   },
   {
+   "nome": "Pau Cubarsí",
+   "time": "83",
+   "escudo": "barcelona",
+   "n": 2
+  },
+  {
    "nome": "Roy Revivo",
    "time": "3751",
    "escudo": "elche",
@@ -596,12 +602,6 @@
    "time": "90",
    "escudo": "deportivo",
    "n": 2
-  },
-  {
-   "nome": "Moi Gómez",
-   "time": "97",
-   "escudo": "osasuna",
-   "n": 2
   }
  ],
  "gols_por_jogador": [
@@ -609,7 +609,7 @@
    "nome": "Raphinha",
    "time": "83",
    "escudo": "barcelona",
-   "n": 18
+   "n": 19
   },
   {
    "nome": "Kylian Mbappé",
@@ -627,7 +627,7 @@
    "nome": "Lamine Yamal",
    "time": "83",
    "escudo": "barcelona",
-   "n": 11
+   "n": 12
   },
   {
    "nome": "Ante Budimir",
@@ -720,6 +720,12 @@
    "n": 5
   },
   {
+   "nome": "Arda Güler",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 4
+  },
+  {
    "nome": "Giuliano Simeone",
    "time": "1068",
    "escudo": "atletico",
@@ -735,6 +741,12 @@
    "nome": "Iván Romero",
    "time": "1538",
    "escudo": "levante",
+   "n": 4
+  },
+  {
+   "nome": "Jonathan David",
+   "time": "1068",
+   "escudo": "atletico",
    "n": 4
   },
   {
@@ -759,12 +771,6 @@
    "nome": "Abde Ezzalzouli",
    "time": "244",
    "escudo": "betis",
-   "n": 3
-  },
-  {
-   "nome": "Arda Güler",
-   "time": "86",
-   "escudo": "real_madrid",
    "n": 3
   },
   {
@@ -801,12 +807,6 @@
    "nome": "Iñaki Williams",
    "time": "93",
    "escudo": "athletic",
-   "n": 3
-  },
-  {
-   "nome": "Jonathan David",
-   "time": "1068",
-   "escudo": "atletico",
    "n": 3
   },
   {
@@ -903,6 +903,12 @@
    "nome": "Anthony Gordon",
    "time": "83",
    "escudo": "barcelona",
+   "n": 2
+  },
+  {
+   "nome": "Antonio Rüdiger",
+   "time": "86",
+   "escudo": "real_madrid",
    "n": 2
   },
   {
@@ -1014,6 +1020,12 @@
    "n": 2
   },
   {
+   "nome": "Vinícius Júnior",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 2
+  },
+  {
    "nome": "Youssouf Fofana",
    "time": "243",
    "escudo": "sevilla",
@@ -1089,12 +1101,6 @@
    "nome": "Andrei Ratiu",
    "time": "101",
    "escudo": "rayo",
-   "n": 1
-  },
-  {
-   "nome": "Antonio Rüdiger",
-   "time": "86",
-   "escudo": "real_madrid",
    "n": 1
   },
   {
@@ -1203,6 +1209,12 @@
    "nome": "Edu Expósito",
    "time": "88",
    "escudo": "espanyol",
+   "n": 1
+  },
+  {
+   "nome": "Eduardo Camavinga",
+   "time": "86",
+   "escudo": "real_madrid",
    "n": 1
   },
   {
@@ -1596,12 +1608,6 @@
    "n": 1
   },
   {
-   "nome": "Vinícius Júnior",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 1
-  },
-  {
    "nome": "Xavi Espart",
    "time": "83",
    "escudo": "barcelona",
@@ -1794,6 +1800,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Jon Martín",
+    "time": "89",
+    "escudo": "sociedad",
+    "amarelos": 3,
+    "vermelhos": 1
+   },
+   {
     "nome": "Jon Moncayola",
     "time": "97",
     "escudo": "osasuna",
@@ -1955,18 +1968,18 @@
     "vermelhos": 0
    },
    {
+    "nome": "Igor Zubeldia",
+    "time": "89",
+    "escudo": "sociedad",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Iñigo Vicente",
     "time": "87",
     "escudo": "racing_santander",
     "amarelos": 4,
     "vermelhos": 0
-   },
-   {
-    "nome": "Jon Martín",
-    "time": "89",
-    "escudo": "sociedad",
-    "amarelos": 2,
-    "vermelhos": 1
    },
    {
     "nome": "Juan Iglesias",
@@ -1988,6 +2001,13 @@
     "escudo": "getafe",
     "amarelos": 2,
     "vermelhos": 1
+   },
+   {
+    "nome": "Lamine Yamal",
+    "time": "83",
+    "escudo": "barcelona",
+    "amarelos": 4,
+    "vermelhos": 0
    },
    {
     "nome": "Lucien Agoumé",
@@ -2123,6 +2143,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Aurélien Tchouaméni",
+    "time": "86",
+    "escudo": "real_madrid",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Aymeric Laporte",
     "time": "93",
     "escudo": "athletic",
@@ -2235,13 +2262,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Igor Zubeldia",
-    "time": "89",
-    "escudo": "sociedad",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Iker Luque",
     "time": "87",
     "escudo": "racing_santander",
@@ -2315,13 +2335,6 @@
     "nome": "Kylian Mbappé",
     "time": "86",
     "escudo": "real_madrid",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Lamine Yamal",
-    "time": "83",
-    "escudo": "barcelona",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2494,13 +2507,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Aurélien Tchouaméni",
-    "time": "86",
-    "escudo": "real_madrid",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Ayoze Pérez",
     "time": "102",
     "escudo": "villarreal",
@@ -2602,6 +2608,13 @@
     "nome": "Gabriel Moscardo",
     "time": "88",
     "escudo": "espanyol",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Gerard Martín",
+    "time": "83",
+    "escudo": "barcelona",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2870,6 +2883,13 @@
     "escudo": "sociedad",
     "amarelos": 0,
     "vermelhos": 1
+   },
+   {
+    "nome": "Pau Cubarsí",
+    "time": "83",
+    "escudo": "barcelona",
+    "amarelos": 2,
+    "vermelhos": 0
    },
    {
     "nome": "Pedro Felipe ",
@@ -3152,6 +3172,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Arnau Ortiz",
+    "time": "1068",
+    "escudo": "atletico",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Bernardo Silva",
     "time": "86",
     "escudo": "real_madrid",
@@ -3327,13 +3354,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Gerard Martín",
-    "time": "83",
-    "escudo": "barcelona",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Giorgi Guliashvili",
     "time": "87",
     "escudo": "racing_santander",
@@ -3379,6 +3399,13 @@
     "nome": "Hugo Sotelo",
     "time": "1538",
     "escudo": "levante",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Héctor Fort",
+    "time": "89",
+    "escudo": "sociedad",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3652,13 +3679,6 @@
     "nome": "Pablo Martínez",
     "time": "99",
     "escudo": "malaga",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Pau Cubarsí",
-    "time": "83",
-    "escudo": "barcelona",
     "amarelos": 1,
     "vermelhos": 0
    },

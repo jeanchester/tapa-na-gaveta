@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-02T06:40:03",
+ "atualizado": "2026-12-03T10:52:27",
  "artilheiros": [
   {
    "nome": "Pedro",
@@ -14,16 +14,16 @@
    "n": 21
   },
   {
+   "nome": "Kaio Jorge",
+   "time": "2022",
+   "escudo": "cruzeiro",
+   "n": 16
+  },
+  {
    "nome": "Gabriel Barbosa",
    "time": "2674",
    "escudo": "santos",
    "n": 16
-  },
-  {
-   "nome": "Kaio Jorge",
-   "time": "2022",
-   "escudo": "cruzeiro",
-   "n": 15
   },
   {
    "nome": "Samuel Lino",
@@ -62,6 +62,12 @@
    "n": 11
   },
   {
+   "nome": "Breno",
+   "time": "3456",
+   "escudo": "coritiba",
+   "n": 10
+  },
+  {
    "nome": "José Manuel López",
    "time": "2029",
    "escudo": "palmeiras",
@@ -98,15 +104,15 @@
    "n": 9
   },
   {
-   "nome": "Breno",
-   "time": "3456",
-   "escudo": "coritiba",
-   "n": 9
-  },
-  {
    "nome": "Luciano",
    "time": "2026",
    "escudo": "sp",
+   "n": 9
+  },
+  {
+   "nome": "Kaio",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 9
   },
   {
@@ -114,6 +120,18 @@
    "time": "3445",
    "escudo": "fluminense",
    "n": 9
+  },
+  {
+   "nome": "Lucas Barbosa",
+   "time": "6079",
+   "escudo": "bragantino",
+   "n": 8
+  },
+  {
+   "nome": "Johan Carbonero",
+   "time": "1936",
+   "escudo": "internacional",
+   "n": 8
   },
   {
    "nome": "Jorge Carrascal",
@@ -128,27 +146,15 @@
    "n": 8
   },
   {
-   "nome": "Kaio",
-   "time": "874",
-   "escudo": "corinthians",
-   "n": 8
-  },
-  {
    "nome": "Stiven Mendoza",
    "time": "3458",
    "escudo": "athletico",
    "n": 7
   },
   {
-   "nome": "Lucas Barbosa",
-   "time": "6079",
-   "escudo": "bragantino",
-   "n": 7
-  },
-  {
-   "nome": "Johan Carbonero",
-   "time": "1936",
-   "escudo": "internacional",
+   "nome": "Thiago Mendes",
+   "time": "3454",
+   "escudo": "vasco",
    "n": 7
   },
   {
@@ -176,9 +182,15 @@
    "n": 7
   },
   {
-   "nome": "Thiago Mendes",
-   "time": "3454",
-   "escudo": "vasco",
+   "nome": "Hércules",
+   "time": "3445",
+   "escudo": "fluminense",
+   "n": 6
+  },
+  {
+   "nome": "Matheus Bidu",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 6
   },
   {
@@ -200,6 +212,12 @@
    "n": 6
   },
   {
+   "nome": "Alerrando",
+   "time": "1936",
+   "escudo": "internacional",
+   "n": 6
+  },
+  {
    "nome": "Renato Kayzer",
    "time": "3457",
    "escudo": "vitoria",
@@ -212,15 +230,21 @@
    "n": 6
   },
   {
-   "nome": "Rodrigo Castillo",
-   "time": "3445",
-   "escudo": "fluminense",
+   "nome": "Yuri Alberto",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 6
   },
   {
    "nome": "Leozinho",
    "time": "3458",
    "escudo": "athletico",
+   "n": 6
+  },
+  {
+   "nome": "Rodrigo Castillo",
+   "time": "3445",
+   "escudo": "fluminense",
    "n": 6
   },
   {
@@ -254,6 +278,12 @@
    "n": 5
   },
   {
+   "nome": "Joaquín Lavega",
+   "time": "3456",
+   "escudo": "coritiba",
+   "n": 5
+  },
+  {
    "nome": "Andrés Gómez",
    "time": "3454",
    "escudo": "vasco",
@@ -266,39 +296,9 @@
    "n": 5
   },
   {
-   "nome": "Joaquín Lavega",
-   "time": "3456",
-   "escudo": "coritiba",
-   "n": 5
-  },
-  {
-   "nome": "Hércules",
-   "time": "3445",
-   "escudo": "fluminense",
-   "n": 5
-  },
-  {
    "nome": "Isidro Pitta",
    "time": "6079",
    "escudo": "bragantino",
-   "n": 5
-  },
-  {
-   "nome": "Matheus Bidu",
-   "time": "874",
-   "escudo": "corinthians",
-   "n": 5
-  },
-  {
-   "nome": "Alexander Bernabei",
-   "time": "1936",
-   "escudo": "internacional",
-   "n": 5
-  },
-  {
-   "nome": "Bernard",
-   "time": "7632",
-   "escudo": "atleticomg",
    "n": 5
   }
  ],
@@ -307,7 +307,7 @@
    "nome": "Josué Pesqueira",
    "time": "3456",
    "escudo": "coritiba",
-   "n": 11
+   "n": 12
   },
   {
    "nome": "Andreas Pereira",
@@ -326,6 +326,12 @@
    "time": "819",
    "escudo": "flamengo",
    "n": 9
+  },
+  {
+   "nome": "Rodrigo Garro",
+   "time": "874",
+   "escudo": "corinthians",
+   "n": 8
   },
   {
    "nome": "Giovanni Augusto",
@@ -352,27 +358,21 @@
    "n": 7
   },
   {
-   "nome": "Rodrigo Garro",
-   "time": "874",
-   "escudo": "corinthians",
-   "n": 7
-  },
-  {
    "nome": "João Cruz",
    "time": "3458",
    "escudo": "athletico",
    "n": 7
   },
   {
-   "nome": "Keny Arroyo",
-   "time": "2022",
-   "escudo": "cruzeiro",
-   "n": 7
-  },
-  {
    "nome": "Guillermo Varela",
    "time": "819",
    "escudo": "flamengo",
+   "n": 7
+  },
+  {
+   "nome": "Keny Arroyo",
+   "time": "2022",
+   "escudo": "cruzeiro",
    "n": 7
   },
   {
@@ -385,6 +385,12 @@
    "nome": "Igor Marques",
    "time": "9169",
    "escudo": "mirassol",
+   "n": 6
+  },
+  {
+   "nome": "José Luis Rodríguez",
+   "time": "3454",
+   "escudo": "vasco",
    "n": 6
   },
   {
@@ -412,15 +418,15 @@
    "n": 5
   },
   {
-   "nome": "Alerrando",
-   "time": "1936",
-   "escudo": "internacional",
+   "nome": "Gabriel Barbosa",
+   "time": "2674",
+   "escudo": "santos",
    "n": 5
   },
   {
-   "nome": "José Luis Rodríguez",
-   "time": "3454",
-   "escudo": "vasco",
+   "nome": "Alerrando",
+   "time": "1936",
+   "escudo": "internacional",
    "n": 5
   },
   {
@@ -439,6 +445,18 @@
    "nome": "Henry Mosquera",
    "time": "6079",
    "escudo": "bragantino",
+   "n": 5
+  },
+  {
+   "nome": "Éverton Ribeiro",
+   "time": "9967",
+   "escudo": "bahia",
+   "n": 5
+  },
+  {
+   "nome": "Vitinho",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 5
   },
   {
@@ -502,27 +520,21 @@
    "n": 4
   },
   {
-   "nome": "Jean Lucas",
-   "time": "9967",
-   "escudo": "bahia",
-   "n": 4
-  },
-  {
    "nome": "Francis Amuzu",
    "time": "6273",
    "escudo": "gremio",
    "n": 4
   },
   {
-   "nome": "Jorginho",
-   "time": "819",
-   "escudo": "flamengo",
+   "nome": "Jean Lucas",
+   "time": "9967",
+   "escudo": "bahia",
    "n": 4
   },
   {
-   "nome": "Gabriel Barbosa",
-   "time": "2674",
-   "escudo": "santos",
+   "nome": "Jorginho",
+   "time": "819",
+   "escudo": "flamengo",
    "n": 4
   },
   {
@@ -550,12 +562,6 @@
    "n": 4
   },
   {
-   "nome": "Éverton Ribeiro",
-   "time": "9967",
-   "escudo": "bahia",
-   "n": 4
-  },
-  {
    "nome": "Damián Bobadilla",
    "time": "2026",
    "escudo": "sp",
@@ -569,6 +575,12 @@
   },
   {
    "nome": "Fagner",
+   "time": "2022",
+   "escudo": "cruzeiro",
+   "n": 4
+  },
+  {
+   "nome": "Bruno Rodrigues",
    "time": "2022",
    "escudo": "cruzeiro",
    "n": 4
@@ -590,18 +602,6 @@
    "time": "2029",
    "escudo": "palmeiras",
    "n": 4
-  },
-  {
-   "nome": "Vitinho",
-   "time": "874",
-   "escudo": "corinthians",
-   "n": 4
-  },
-  {
-   "nome": "Lucas Barbosa",
-   "time": "6079",
-   "escudo": "bragantino",
-   "n": 3
   }
  ],
  "gols_por_jogador": [
@@ -627,7 +627,7 @@
    "nome": "Kaio Jorge",
    "time": "2022",
    "escudo": "cruzeiro",
-   "n": 15
+   "n": 16
   },
   {
    "nome": "Samuel Lino",
@@ -666,6 +666,12 @@
    "n": 11
   },
   {
+   "nome": "Breno",
+   "time": "3456",
+   "escudo": "coritiba",
+   "n": 10
+  },
+  {
    "nome": "Danilo Santos",
    "time": "6086",
    "escudo": "botafogo",
@@ -696,15 +702,15 @@
    "n": 10
   },
   {
-   "nome": "Breno",
-   "time": "3456",
-   "escudo": "coritiba",
-   "n": 9
-  },
-  {
    "nome": "John Kennedy",
    "time": "3445",
    "escudo": "fluminense",
+   "n": 9
+  },
+  {
+   "nome": "Kaio",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 9
   },
   {
@@ -726,9 +732,15 @@
    "n": 8
   },
   {
-   "nome": "Kaio",
-   "time": "874",
-   "escudo": "corinthians",
+   "nome": "Johan Carbonero",
+   "time": "1936",
+   "escudo": "internacional",
+   "n": 8
+  },
+  {
+   "nome": "Lucas Barbosa",
+   "time": "6079",
+   "escudo": "bragantino",
    "n": 8
   },
   {
@@ -750,18 +762,6 @@
    "n": 7
   },
   {
-   "nome": "Johan Carbonero",
-   "time": "1936",
-   "escudo": "internacional",
-   "n": 7
-  },
-  {
-   "nome": "Lucas Barbosa",
-   "time": "6079",
-   "escudo": "bragantino",
-   "n": 7
-  },
-  {
    "nome": "Lucas Paquetá",
    "time": "819",
    "escudo": "flamengo",
@@ -771,6 +771,12 @@
    "nome": "Stiven Mendoza",
    "time": "3458",
    "escudo": "athletico",
+   "n": 7
+  },
+  {
+   "nome": "Thiago Mendes",
+   "time": "3454",
+   "escudo": "vasco",
    "n": 7
   },
   {
@@ -798,6 +804,12 @@
    "n": 6
   },
   {
+   "nome": "Hércules",
+   "time": "3445",
+   "escudo": "fluminense",
+   "n": 6
+  },
+  {
    "nome": "Leozinho",
    "time": "3458",
    "escudo": "athletico",
@@ -810,15 +822,15 @@
    "n": 6
   },
   {
-   "nome": "Rodrigo Castillo",
-   "time": "3445",
-   "escudo": "fluminense",
+   "nome": "Matheus Bidu",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 6
   },
   {
-   "nome": "Thiago Mendes",
-   "time": "3454",
-   "escudo": "vasco",
+   "nome": "Rodrigo Castillo",
+   "time": "3445",
+   "escudo": "fluminense",
    "n": 6
   },
   {
@@ -834,9 +846,21 @@
    "n": 6
   },
   {
+   "nome": "Alerrando",
+   "time": "1936",
+   "escudo": "internacional",
+   "n": 6
+  },
+  {
    "nome": "Renato Kayzer",
    "time": "3457",
    "escudo": "vitoria",
+   "n": 6
+  },
+  {
+   "nome": "Yuri Alberto",
+   "time": "874",
+   "escudo": "corinthians",
    "n": 6
   },
   {
@@ -876,12 +900,6 @@
    "n": 5
   },
   {
-   "nome": "Hércules",
-   "time": "3445",
-   "escudo": "fluminense",
-   "n": 5
-  },
-  {
    "nome": "Isidro Pitta",
    "time": "6079",
    "escudo": "bragantino",
@@ -894,15 +912,15 @@
    "n": 5
   },
   {
-   "nome": "Marcinho",
-   "time": "9318",
-   "escudo": "chapecoense",
+   "nome": "Kerwin Vargas",
+   "time": "3458",
+   "escudo": "athletico",
    "n": 5
   },
   {
-   "nome": "Matheus Bidu",
-   "time": "874",
-   "escudo": "corinthians",
+   "nome": "Marcinho",
+   "time": "9318",
+   "escudo": "chapecoense",
    "n": 5
   },
   {
@@ -924,9 +942,9 @@
    "n": 5
   },
   {
-   "nome": "Alerrando",
-   "time": "1936",
-   "escudo": "internacional",
+   "nome": "Alan Lescano",
+   "time": "3454",
+   "escudo": "vasco",
    "n": 5
   },
   {
@@ -936,9 +954,9 @@
    "n": 5
   },
   {
-   "nome": "Yuri Alberto",
-   "time": "874",
-   "escudo": "corinthians",
+   "nome": "Benjamín Rollheiser",
+   "time": "2674",
+   "escudo": "santos",
    "n": 5
   },
   {
@@ -1008,6 +1026,12 @@
    "n": 4
   },
   {
+   "nome": "Everton",
+   "time": "2674",
+   "escudo": "santos",
+   "n": 4
+  },
+  {
    "nome": "Facundo Colidio",
    "time": "3454",
    "escudo": "vasco",
@@ -1056,6 +1080,12 @@
    "n": 4
   },
   {
+   "nome": "Gustavo Martins",
+   "time": "6273",
+   "escudo": "gremio",
+   "n": 4
+  },
+  {
    "nome": "Igor Marques",
    "time": "9169",
    "escudo": "mirassol",
@@ -1068,15 +1098,15 @@
    "n": 4
   },
   {
-   "nome": "Keny Arroyo",
-   "time": "2022",
-   "escudo": "cruzeiro",
+   "nome": "Juninho Capixaba",
+   "time": "6079",
+   "escudo": "bragantino",
    "n": 4
   },
   {
-   "nome": "Kerwin Vargas",
-   "time": "3458",
-   "escudo": "athletico",
+   "nome": "Keny Arroyo",
+   "time": "2022",
+   "escudo": "cruzeiro",
    "n": 4
   },
   {
@@ -1116,12 +1146,6 @@
    "n": 4
   },
   {
-   "nome": "Alan Lescano",
-   "time": "3454",
-   "escudo": "vasco",
-   "n": 4
-  },
-  {
    "nome": "Alejo Veliz",
    "time": "9967",
    "escudo": "bahia",
@@ -1137,12 +1161,6 @@
    "nome": "Vitor Bueno",
    "time": "4936",
    "escudo": "remo",
-   "n": 4
-  },
-  {
-   "nome": "Benjamín Rollheiser",
-   "time": "2674",
-   "escudo": "santos",
    "n": 4
   },
   {
@@ -1212,21 +1230,9 @@
    "n": 3
   },
   {
-   "nome": "Gustavo Martins",
-   "time": "6273",
-   "escudo": "gremio",
-   "n": 3
-  },
-  {
    "nome": "Ignácio",
    "time": "3445",
    "escudo": "fluminense",
-   "n": 3
-  },
-  {
-   "nome": "Juninho Capixaba",
-   "time": "6079",
-   "escudo": "bragantino",
    "n": 3
   },
   {
@@ -1239,6 +1245,12 @@
    "nome": "Mateo Casierra",
    "time": "7632",
    "escudo": "atleticomg",
+   "n": 3
+  },
+  {
+   "nome": "Mateo Sanabria",
+   "time": "9967",
+   "escudo": "bahia",
    "n": 3
   },
   {
@@ -1293,6 +1305,12 @@
    "nome": "Wallace Yan",
    "time": "6079",
    "escudo": "bragantino",
+   "n": 3
+  },
+  {
+   "nome": "Wesley Ribeiro",
+   "time": "2022",
+   "escudo": "cruzeiro",
    "n": 3
   },
   {
@@ -1548,12 +1566,6 @@
    "n": 2
   },
   {
-   "nome": "Mateo Sanabria",
-   "time": "9967",
-   "escudo": "bahia",
-   "n": 2
-  },
-  {
    "nome": "Mateus Tetê",
    "time": "6273",
    "escudo": "gremio",
@@ -1638,6 +1650,12 @@
    "n": 2
   },
   {
+   "nome": "Renan Lodi",
+   "time": "7632",
+   "escudo": "atleticomg",
+   "n": 2
+  },
+  {
    "nome": "Rodriguinho",
    "time": "6079",
    "escudo": "bragantino",
@@ -1698,12 +1716,6 @@
    "n": 2
   },
   {
-   "nome": "Wesley Ribeiro",
-   "time": "2022",
-   "escudo": "cruzeiro",
-   "n": 2
-  },
-  {
    "nome": "Willian Arão",
    "time": "2674",
    "escudo": "santos",
@@ -1719,6 +1731,12 @@
    "nome": "Zé Lucas",
    "time": "2022",
    "escudo": "cruzeiro",
+   "n": 2
+  },
+  {
+   "nome": "Andreas Pereira",
+   "time": "2029",
+   "escudo": "palmeiras",
    "n": 2
   },
   {
@@ -1773,12 +1791,6 @@
    "nome": "Adonis Frias",
    "time": "2674",
    "escudo": "santos",
-   "n": 1
-  },
-  {
-   "nome": "Andreas Pereira",
-   "time": "2029",
-   "escudo": "palmeiras",
    "n": 1
   },
   {
@@ -1920,12 +1932,6 @@
    "n": 1
   },
   {
-   "nome": "Everton",
-   "time": "819",
-   "escudo": "flamengo",
-   "n": 1
-  },
-  {
    "nome": "Fabinho",
    "time": "3456",
    "escudo": "coritiba",
@@ -1995,6 +2001,12 @@
    "nome": "Gabriel Poveda",
    "time": "4936",
    "escudo": "remo",
+   "n": 1
+  },
+  {
+   "nome": "Gabriel Rojas",
+   "time": "2022",
+   "escudo": "cruzeiro",
    "n": 1
   },
   {
@@ -2178,6 +2190,12 @@
    "n": 1
   },
   {
+   "nome": "Kanu",
+   "time": "9967",
+   "escudo": "bahia",
+   "n": 1
+  },
+  {
    "nome": "Lautaro Díaz",
    "time": "2674",
    "escudo": "santos",
@@ -2346,12 +2364,6 @@
    "n": 1
   },
   {
-   "nome": "Renan Lodi",
-   "time": "7632",
-   "escudo": "atleticomg",
-   "n": 1
-  },
-  {
    "nome": "Riquelme",
    "time": "3445",
    "escudo": "fluminense",
@@ -2397,6 +2409,12 @@
    "nome": "Sabino",
    "time": "2026",
    "escudo": "sp",
+   "n": 1
+  },
+  {
+   "nome": "Santiago Sosa",
+   "time": "3454",
+   "escudo": "vasco",
    "n": 1
   },
   {
@@ -2507,12 +2525,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Matheus Pereira",
@@ -2532,12 +2545,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Camilo",
@@ -2545,15 +2553,9 @@
     "escudo": "chapecoense",
     "amarelos": 12,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Alix Vinicius",
@@ -2561,15 +2563,9 @@
     "escudo": "bragantino",
     "amarelos": 9,
     "vermelhos": 1,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Erick Pulgar",
@@ -2589,12 +2585,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Rodrigo Garro",
@@ -2604,12 +2595,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Thiago Santos",
@@ -2619,12 +2605,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Álvaro Barreal",
@@ -2644,12 +2625,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Andrés Gómez",
@@ -2669,12 +2645,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Agustín Canobbio",
@@ -2714,12 +2685,7 @@
     "vermelhos": 2,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gabriel Barbosa",
@@ -2737,15 +2703,9 @@
     "escudo": "santos",
     "amarelos": 9,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Gustavo Henrique",
@@ -2765,12 +2725,17 @@
     "vermelhos": 2,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Jádson",
+    "time": "3458",
+    "escudo": "athletico",
+    "amarelos": 9,
+    "vermelhos": 0,
+    "ciclo": 0,
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Léo Pereira",
@@ -2803,6 +2768,26 @@
     "pendurado": false
    },
    {
+    "nome": "Ruan",
+    "time": "7632",
+    "escudo": "atleticomg",
+    "amarelos": 9,
+    "vermelhos": 0,
+    "ciclo": 0,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Vitinho",
+    "time": "1936",
+    "escudo": "internacional",
+    "amarelos": 9,
+    "vermelhos": 0,
+    "ciclo": 0,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
     "nome": "Agustín Giay",
     "time": "2029",
     "escudo": "palmeiras",
@@ -2810,12 +2795,17 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Alan Franco",
+    "time": "7632",
+    "escudo": "atleticomg",
+    "amarelos": 8,
+    "vermelhos": 0,
+    "ciclo": 2,
+    "suspenso": false,
+    "pendurado": true
    },
    {
     "nome": "Arthur Dias",
@@ -2825,12 +2815,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Bruno Melo",
@@ -2838,15 +2823,9 @@
     "escudo": "coritiba",
     "amarelos": 6,
     "vermelhos": 1,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Cacá",
@@ -2869,6 +2848,16 @@
     "pendurado": false
    },
    {
+    "nome": "Erick Noriega",
+    "time": "6273",
+    "escudo": "gremio",
+    "amarelos": 8,
+    "vermelhos": 0,
+    "ciclo": 2,
+    "suspenso": false,
+    "pendurado": true
+   },
+   {
     "nome": "Fabrício Bruno",
     "time": "2022",
     "escudo": "cruzeiro",
@@ -2876,12 +2865,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Jonathan Jesus",
@@ -2889,15 +2873,9 @@
     "escudo": "cruzeiro",
     "amarelos": 6,
     "vermelhos": 1,
-    "motivo": "vermelho",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "José Aldo",
@@ -2907,27 +2885,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
-   },
-   {
-    "nome": "Jádson",
-    "time": "3458",
-    "escudo": "athletico",
-    "amarelos": 8,
-    "vermelhos": 0,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Kevin Viveros",
@@ -2947,12 +2905,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Paulinho",
@@ -2962,12 +2915,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Raniele",
@@ -2977,27 +2925,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
-   },
-   {
-    "nome": "Ruan",
-    "time": "7632",
-    "escudo": "atleticomg",
-    "amarelos": 8,
-    "vermelhos": 0,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Thiago Mendes",
@@ -3007,12 +2935,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vitória",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Victor Gabriel",
@@ -3025,19 +2948,14 @@
     "pendurado": false
    },
    {
-    "nome": "Vitinho",
-    "time": "1936",
-    "escudo": "internacional",
-    "amarelos": 8,
-    "vermelhos": 0,
-    "ciclo": 2,
+    "nome": "Zé Ricardo",
+    "time": "4936",
+    "escudo": "remo",
+    "amarelos": 6,
+    "vermelhos": 1,
+    "ciclo": 0,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": false
    },
    {
     "nome": "Agustín Sant'Anna",
@@ -3047,22 +2965,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
-   },
-   {
-    "nome": "Alan Franco",
-    "time": "7632",
-    "escudo": "atleticomg",
-    "amarelos": 7,
-    "vermelhos": 0,
-    "ciclo": 1,
-    "suspenso": false,
-    "pendurado": false
+    "pendurado": true
    },
    {
     "nome": "Bruno Zapelli",
@@ -3072,12 +2975,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Cristian Medina",
@@ -3087,12 +2985,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Cristian Pavón",
@@ -3118,16 +3011,6 @@
     "nome": "Enzo Díaz",
     "time": "2026",
     "escudo": "sp",
-    "amarelos": 7,
-    "vermelhos": 0,
-    "ciclo": 1,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
-    "nome": "Erick Noriega",
-    "time": "6273",
-    "escudo": "gremio",
     "amarelos": 7,
     "vermelhos": 0,
     "ciclo": 1,
@@ -3202,12 +3085,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Luan Peres",
@@ -3217,12 +3095,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Barbosa",
@@ -3262,12 +3135,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Matheus Bahia",
@@ -3277,12 +3145,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Pedro Gabriel",
@@ -3302,12 +3165,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Robert",
@@ -3317,12 +3175,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vitória",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Samuel Xavier",
@@ -3330,15 +3183,9 @@
     "escudo": "fluminense",
     "amarelos": 5,
     "vermelhos": 1,
-    "motivo": "vermelho",
     "ciclo": 2,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "suspenso": false,
+    "pendurado": true
    },
    {
     "nome": "Tiago",
@@ -3348,12 +3195,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Wendell",
@@ -3363,12 +3205,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Wálter Kannemann",
@@ -3378,12 +3215,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Mirassol",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Zé Ivaldo",
@@ -3394,21 +3226,6 @@
     "ciclo": 1,
     "suspenso": false,
     "pendurado": false
-   },
-   {
-    "nome": "Zé Ricardo",
-    "time": "4936",
-    "escudo": "remo",
-    "amarelos": 5,
-    "vermelhos": 1,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
    },
    {
     "nome": "Alex Sandro",
@@ -3458,12 +3275,7 @@
     "vermelhos": 2,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "André Carrillo",
@@ -3471,15 +3283,9 @@
     "escudo": "corinthians",
     "amarelos": 6,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "André Ramalho",
@@ -3488,6 +3294,16 @@
     "amarelos": 6,
     "vermelhos": 0,
     "ciclo": 0,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Arthur Cabral",
+    "time": "6086",
+    "escudo": "botafogo",
+    "amarelos": 4,
+    "vermelhos": 1,
+    "ciclo": 1,
     "suspenso": false,
     "pendurado": false
    },
@@ -3507,15 +3323,9 @@
     "escudo": "internacional",
     "amarelos": 6,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Bruno Pacheco",
@@ -3523,15 +3333,9 @@
     "escudo": "chapecoense",
     "amarelos": 6,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Carlos Vinícius",
@@ -3550,6 +3354,16 @@
     "amarelos": 4,
     "vermelhos": 1,
     "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Djhordney Ferreira",
+    "time": "2026",
+    "escudo": "sp",
+    "amarelos": 6,
+    "vermelhos": 0,
+    "ciclo": 0,
     "suspenso": false,
     "pendurado": false
    },
@@ -3709,15 +3523,9 @@
     "escudo": "coritiba",
     "amarelos": 6,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Tomás Pérez",
@@ -3755,15 +3563,9 @@
     "escudo": "vitoria",
     "amarelos": 6,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Álvaro Montoro",
@@ -3783,12 +3585,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Allan",
@@ -3818,22 +3615,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
-   },
-   {
-    "nome": "Arthur Cabral",
-    "time": "6086",
-    "escudo": "botafogo",
-    "amarelos": 3,
-    "vermelhos": 1,
-    "ciclo": 0,
-    "suspenso": false,
-    "pendurado": false
+    "pendurado": true
    },
    {
     "nome": "Breno Bidon",
@@ -3843,12 +3625,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Bruno Henrique",
@@ -3858,12 +3635,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Caique",
@@ -3873,12 +3645,17 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Carlos Eduardo",
+    "time": "9169",
+    "escudo": "mirassol",
+    "amarelos": 3,
+    "vermelhos": 1,
+    "ciclo": 0,
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "David Duarte",
@@ -3888,27 +3665,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
-   },
-   {
-    "nome": "Djhordney Ferreira",
-    "time": "2026",
-    "escudo": "sp",
-    "amarelos": 5,
-    "vermelhos": 0,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Edson Fernando",
@@ -3916,15 +3673,9 @@
     "escudo": "remo",
     "amarelos": 3,
     "vermelhos": 1,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Erick Pulga",
@@ -3934,12 +3685,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Fabinho",
@@ -3959,12 +3705,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gabriel Bontempo",
@@ -3974,12 +3715,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gabriel Brazão",
@@ -3989,12 +3725,17 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Guilherme Arana",
+    "time": "3445",
+    "escudo": "fluminense",
+    "amarelos": 5,
+    "vermelhos": 0,
+    "ciclo": 2,
+    "suspenso": false,
+    "pendurado": true
    },
    {
     "nome": "Henry Mosquera",
@@ -4004,12 +3745,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Jajá",
@@ -4029,12 +3765,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Joaquín Lavega",
@@ -4044,12 +3775,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Johan Carbonero",
@@ -4059,12 +3785,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "José Herrera",
@@ -4074,12 +3795,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "João Victor",
@@ -4099,12 +3815,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Juan Portilla",
@@ -4114,12 +3825,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Kaio",
@@ -4129,12 +3835,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Luan Cândido",
@@ -4154,12 +3855,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Verissimo",
@@ -4169,12 +3865,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Luiz Gustavo",
@@ -4184,12 +3875,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Marcelinho",
@@ -4199,12 +3885,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Martinelli",
@@ -4214,12 +3895,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Matheus",
@@ -4229,12 +3905,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Matheus Bidu",
@@ -4244,12 +3915,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Matheus Henrique",
@@ -4259,12 +3925,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Mathías Villasanti",
@@ -4274,12 +3935,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Mirassol",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Memphis Depay",
@@ -4289,12 +3945,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Murilo",
@@ -4314,12 +3965,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Ramón Sosa",
@@ -4329,12 +3975,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Reinaldo",
@@ -4344,12 +3985,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Renato Kayzer",
@@ -4359,12 +3995,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Samuel Lino",
@@ -4374,12 +4005,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Wallace",
@@ -4387,15 +4013,9 @@
     "escudo": "gremio",
     "amarelos": 3,
     "vermelhos": 1,
-    "motivo": "vermelho",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Mirassol",
-     "jogo": "401841347"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Wallison Luiz",
@@ -4425,12 +4045,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Alan Saldivia",
@@ -4480,12 +4095,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Brian Aguirre",
@@ -4496,21 +4106,6 @@
     "ciclo": 1,
     "suspenso": false,
     "pendurado": false
-   },
-   {
-    "nome": "Carlos Eduardo",
-    "time": "9169",
-    "escudo": "mirassol",
-    "amarelos": 2,
-    "vermelhos": 1,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
    },
    {
     "nome": "Carlos Miguel",
@@ -4570,17 +4165,42 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Emanuel Britez",
+    "time": "3457",
+    "escudo": "vitoria",
+    "amarelos": 4,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Fabrizio Angileri",
     "time": "874",
     "escudo": "corinthians",
+    "amarelos": 4,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Felipe Morais",
+    "time": "2022",
+    "escudo": "cruzeiro",
+    "amarelos": 4,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Ferreira",
+    "time": "2026",
+    "escudo": "sp",
     "amarelos": 4,
     "vermelhos": 0,
     "ciclo": 1,
@@ -4608,9 +4228,9 @@
     "pendurado": false
    },
    {
-    "nome": "Guilherme Arana",
-    "time": "3445",
-    "escudo": "fluminense",
+    "nome": "Gilberto",
+    "time": "3458",
+    "escudo": "athletico",
     "amarelos": 4,
     "vermelhos": 0,
     "ciclo": 1,
@@ -4625,12 +4245,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Guillermo Varela",
@@ -4656,6 +4271,16 @@
     "nome": "Gustavo Henrique",
     "time": "874",
     "escudo": "corinthians",
+    "amarelos": 4,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Gustavo Marques",
+    "time": "6079",
+    "escudo": "bragantino",
     "amarelos": 4,
     "vermelhos": 0,
     "ciclo": 1,
@@ -4690,12 +4315,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "João Marcelo",
@@ -4738,6 +4358,16 @@
     "pendurado": false
    },
    {
+    "nome": "Leonel Picco",
+    "time": "4936",
+    "escudo": "remo",
+    "amarelos": 4,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
     "nome": "Lucas Esquivel",
     "time": "3458",
     "escudo": "athletico",
@@ -4745,12 +4375,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Paquetá",
@@ -4780,12 +4405,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lyanco",
@@ -4795,12 +4415,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Mateo Ponte",
@@ -4820,12 +4435,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Natanael",
@@ -4835,17 +4445,22 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Negueba",
     "time": "9169",
     "escudo": "mirassol",
+    "amarelos": 4,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Nicolás Fonseca",
+    "time": "3456",
+    "escudo": "coritiba",
     "amarelos": 4,
     "vermelhos": 0,
     "ciclo": 1,
@@ -4890,12 +4505,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Rodrigo Nestor",
@@ -4915,12 +4525,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Walter",
@@ -4943,6 +4548,16 @@
     "pendurado": false
    },
    {
+    "nome": "Yago Felipe",
+    "time": "9318",
+    "escudo": "chapecoense",
+    "amarelos": 4,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
     "nome": "Yago Pikachu",
     "time": "4936",
     "escudo": "remo",
@@ -4950,12 +4565,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Yannick Bolasie",
@@ -4975,12 +4585,7 @@
     "vermelhos": 1,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Ángelo Preciado",
@@ -5073,6 +4678,16 @@
     "pendurado": false
    },
    {
+    "nome": "Caio Alexandre",
+    "time": "9967",
+    "escudo": "bahia",
+    "amarelos": 3,
+    "vermelhos": 0,
+    "ciclo": 0,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
     "nome": "Carlos Cuesta",
     "time": "3454",
     "escudo": "vasco",
@@ -5108,38 +4723,12 @@
     "escudo": "remo",
     "amarelos": 3,
     "vermelhos": 0,
-    "motivo": "amarelos",
-    "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
-   },
-   {
-    "nome": "Emanuel Britez",
-    "time": "3457",
-    "escudo": "vitoria",
-    "amarelos": 3,
-    "vermelhos": 0,
     "ciclo": 0,
     "suspenso": false,
     "pendurado": false
    },
    {
     "nome": "Fagner",
-    "time": "2022",
-    "escudo": "cruzeiro",
-    "amarelos": 3,
-    "vermelhos": 0,
-    "ciclo": 0,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
-    "nome": "Felipe Morais",
     "time": "2022",
     "escudo": "cruzeiro",
     "amarelos": 3,
@@ -5159,9 +4748,9 @@
     "pendurado": false
    },
    {
-    "nome": "Ferreira",
-    "time": "2026",
-    "escudo": "sp",
+    "nome": "Fred",
+    "time": "7632",
+    "escudo": "atleticomg",
     "amarelos": 3,
     "vermelhos": 0,
     "ciclo": 0,
@@ -5189,9 +4778,9 @@
     "pendurado": false
    },
    {
-    "nome": "Gilberto",
-    "time": "3458",
-    "escudo": "athletico",
+    "nome": "Gabriel Pereira",
+    "time": "3454",
+    "escudo": "vasco",
     "amarelos": 3,
     "vermelhos": 0,
     "ciclo": 0,
@@ -5229,16 +4818,6 @@
     "pendurado": false
    },
    {
-    "nome": "Gustavo Marques",
-    "time": "6079",
-    "escudo": "bragantino",
-    "amarelos": 3,
-    "vermelhos": 0,
-    "ciclo": 0,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
     "nome": "Hércules",
     "time": "3445",
     "escudo": "fluminense",
@@ -5264,15 +4843,9 @@
     "escudo": "mirassol",
     "amarelos": 3,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Iván Román",
@@ -5445,16 +5018,6 @@
     "pendurado": false
    },
    {
-    "nome": "Leonel Picco",
-    "time": "4936",
-    "escudo": "remo",
-    "amarelos": 3,
-    "vermelhos": 0,
-    "ciclo": 0,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
     "nome": "Leonel Pérez",
     "time": "6273",
     "escudo": "gremio",
@@ -5470,15 +5033,9 @@
     "escudo": "mirassol",
     "amarelos": 3,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Lucas Ramon",
@@ -5611,16 +5168,6 @@
     "pendurado": false
    },
    {
-    "nome": "Nicolás Fonseca",
-    "time": "3456",
-    "escudo": "coritiba",
-    "amarelos": 3,
-    "vermelhos": 0,
-    "ciclo": 0,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
     "nome": "Nicolás de la Cruz",
     "time": "819",
     "escudo": "flamengo",
@@ -5646,15 +5193,9 @@
     "escudo": "cruzeiro",
     "amarelos": 3,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Rafael Tolói",
@@ -5692,15 +5233,9 @@
     "escudo": "fluminense",
     "amarelos": 3,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Rodrigo Castillo",
@@ -5708,15 +5243,9 @@
     "escudo": "fluminense",
     "amarelos": 3,
     "vermelhos": 0,
-    "motivo": "amarelos",
     "ciclo": 0,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Rodriguinho",
@@ -5824,15 +5353,9 @@
     "escudo": "bragantino",
     "amarelos": 1,
     "vermelhos": 1,
-    "motivo": "vermelho",
     "ciclo": 1,
-    "suspenso": true,
-    "pendurado": false,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "suspenso": false,
+    "pendurado": false
    },
    {
     "nome": "Victor Caetano",
@@ -5905,16 +5428,6 @@
     "pendurado": false
    },
    {
-    "nome": "Yago Felipe",
-    "time": "9318",
-    "escudo": "chapecoense",
-    "amarelos": 3,
-    "vermelhos": 0,
-    "ciclo": 0,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
     "nome": "Zé Guilherme",
     "time": "9967",
     "escudo": "bahia",
@@ -5932,12 +5445,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Alexsander",
@@ -5947,12 +5455,17 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Arthur Chaves",
+    "time": "6086",
+    "escudo": "botafogo",
+    "amarelos": 2,
+    "vermelhos": 0,
+    "ciclo": 2,
+    "suspenso": false,
+    "pendurado": true
    },
    {
     "nome": "Artur",
@@ -5962,12 +5475,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Benjamín Rollheiser",
@@ -5977,12 +5485,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Brenner",
@@ -5992,12 +5495,17 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vitória",
-     "jogo": "401841342"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Bruno Fuchs",
+    "time": "2029",
+    "escudo": "palmeiras",
+    "amarelos": 2,
+    "vermelhos": 0,
+    "ciclo": 2,
+    "suspenso": false,
+    "pendurado": true
    },
    {
     "nome": "Bruno Henrique",
@@ -6007,12 +5515,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Bruno Santos",
@@ -6025,21 +5528,6 @@
     "pendurado": false
    },
    {
-    "nome": "Caio Alexandre",
-    "time": "9967",
-    "escudo": "bahia",
-    "amarelos": 2,
-    "vermelhos": 0,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
-   },
-   {
     "nome": "Caio Paulista",
     "time": "6273",
     "escudo": "gremio",
@@ -6047,12 +5535,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Mirassol",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Carlos Eduardo",
@@ -6062,12 +5545,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Christian Oliva",
@@ -6077,12 +5555,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Danilo",
@@ -6102,12 +5575,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "David Francisco",
@@ -6117,12 +5585,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Dell",
@@ -6142,12 +5605,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Mirassol",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Edenilson",
@@ -6157,12 +5615,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Eduardo Sasha",
@@ -6172,12 +5625,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Erick",
@@ -6187,12 +5635,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Everaldo",
@@ -6202,12 +5645,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Everton",
@@ -6217,12 +5655,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Everton",
@@ -6232,12 +5665,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Facundo Bernal",
@@ -6247,12 +5675,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Facundo Colidio",
@@ -6262,12 +5685,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vitória",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Fernando",
@@ -6277,12 +5695,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Filipinho",
@@ -6292,27 +5705,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
-   },
-   {
-    "nome": "Fred",
-    "time": "7632",
-    "escudo": "atleticomg",
-    "amarelos": 2,
-    "vermelhos": 0,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gabriel",
@@ -6322,12 +5715,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gabriel Menino",
@@ -6337,27 +5725,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
-   },
-   {
-    "nome": "Gabriel Pereira",
-    "time": "3454",
-    "escudo": "vasco",
-    "amarelos": 2,
-    "vermelhos": 0,
-    "ciclo": 2,
-    "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vitória",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gabriel Poveda",
@@ -6377,12 +5745,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gabriel Xavier",
@@ -6392,12 +5755,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Ganso",
@@ -6407,12 +5765,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Giorgian de Arrascaeta",
@@ -6422,12 +5775,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gustavinho",
@@ -6437,12 +5785,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gustavo Cazonatti",
@@ -6452,12 +5795,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Gustavo Santana",
@@ -6467,12 +5805,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Guzmán Rodríguez",
@@ -6482,12 +5815,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Hugo Souza",
@@ -6497,12 +5825,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Igor Gomes",
@@ -6512,12 +5835,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Isidro Pitta",
@@ -6527,12 +5845,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Jamerson",
@@ -6542,12 +5855,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Jean",
@@ -6557,12 +5865,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "John Kennedy",
@@ -6582,12 +5885,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "José Hurtado",
@@ -6597,12 +5895,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Fluminense",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "José Manuel López",
@@ -6612,12 +5905,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "João Alencar",
@@ -6627,12 +5915,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "João Pedro",
@@ -6642,12 +5925,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "João Pedro Chermont",
@@ -6657,12 +5935,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Juan Nardoni",
@@ -6672,12 +5945,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Mirassol",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Julimar",
@@ -6687,12 +5955,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Júnior Alonso",
@@ -6702,12 +5965,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Júnior Santos",
@@ -6717,12 +5975,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Kauã Pascini",
@@ -6732,12 +5985,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Kauê Camargo",
@@ -6747,12 +5995,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Kevin Castaño",
@@ -6762,12 +6005,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Leozinho",
@@ -6777,12 +6015,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas",
@@ -6792,12 +6025,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vasco da Gama",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Evangelista",
@@ -6807,12 +6035,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Freitas",
@@ -6822,12 +6045,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vitória",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Monzón",
@@ -6837,12 +6055,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Villalba",
@@ -6852,12 +6065,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Lucas Villalba",
@@ -6867,12 +6075,17 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "pendurado": true
+   },
+   {
+    "nome": "Lucca Marques",
+    "time": "2026",
+    "escudo": "sp",
+    "amarelos": 2,
+    "vermelhos": 0,
+    "ciclo": 2,
+    "suspenso": false,
+    "pendurado": true
    },
    {
     "nome": "Luighi Hanri",
@@ -6882,12 +6095,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Luis Felipe",
@@ -6897,12 +6105,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Luiz Araújo",
@@ -6912,12 +6115,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Maicon",
@@ -6937,12 +6135,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Bahia",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Marcos Antonio",
@@ -6952,12 +6145,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Marcos Vinicius",
@@ -6967,12 +6155,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Marino Hinestroza",
@@ -6982,12 +6165,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Vitória",
-     "jogo": "401841342"
-    }
+    "pendurado": true
    },
    {
     "nome": "Mateo Sanabria",
@@ -6997,12 +6175,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Matheus Martins",
@@ -7012,12 +6185,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Maurício",
@@ -7027,12 +6195,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Mycael",
@@ -7042,12 +6205,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Nathan Fogaça",
@@ -7057,12 +6215,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Neto",
@@ -7082,12 +6235,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Santos",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Newton",
@@ -7097,12 +6245,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Otávio",
@@ -7112,12 +6255,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Paulo Roberto",
@@ -7127,12 +6265,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Pedro",
@@ -7142,12 +6275,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Pedro Lima",
@@ -7157,12 +6285,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Pedro Milans",
@@ -7172,12 +6295,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Remo",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Rafael",
@@ -7187,12 +6305,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Athletico Paranaense",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Rafael Borré",
@@ -7202,12 +6315,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Rafael Cavalheira",
@@ -7217,12 +6325,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Renato Marques",
@@ -7242,12 +6345,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Red Bull Bragantino",
-     "jogo": "401841344"
-    }
+    "pendurado": true
    },
    {
     "nome": "Riquelme Freitas",
@@ -7267,12 +6365,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Ronaldo",
@@ -7282,12 +6375,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Cruzeiro",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Ronaldo",
@@ -7297,12 +6385,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Rubens Tadeu Hartmann Ricoldi",
@@ -7312,12 +6395,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Shaylon",
@@ -7327,12 +6405,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Stiven Mendoza",
@@ -7342,12 +6415,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "São Paulo",
-     "jogo": "401841338"
-    }
+    "pendurado": true
    },
    {
     "nome": "Thaciano",
@@ -7357,12 +6425,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Botafogo",
-     "jogo": "401841346"
-    }
+    "pendurado": true
    },
    {
     "nome": "Thiago Stallbaum",
@@ -7382,12 +6445,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Palmeiras",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Victor Luis",
@@ -7397,12 +6455,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Grêmio",
-     "jogo": "401841347"
-    }
+    "pendurado": true
    },
    {
     "nome": "Vitor Bueno",
@@ -7412,12 +6465,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Corinthians",
-     "jogo": "401841345"
-    }
+    "pendurado": true
    },
    {
     "nome": "Vitor Roque",
@@ -7427,12 +6475,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Coritiba",
-     "jogo": "401841343"
-    }
+    "pendurado": true
    },
    {
     "nome": "Vitão",
@@ -7442,12 +6485,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Chapecoense",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Wesley Ribeiro",
@@ -7457,12 +6495,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Internacional",
-     "jogo": "401841340"
-    }
+    "pendurado": true
    },
    {
     "nome": "Yuri",
@@ -7482,12 +6515,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Atlético-MG",
-     "jogo": "401841339"
-    }
+    "pendurado": true
    },
    {
     "nome": "Ênio",
@@ -7497,12 +6525,7 @@
     "vermelhos": 0,
     "ciclo": 2,
     "suspenso": false,
-    "pendurado": true,
-    "proximo": {
-     "data": "2026-12-03T00:30Z",
-     "contra": "Flamengo",
-     "jogo": "401841341"
-    }
+    "pendurado": true
    },
    {
     "nome": "Adson",
@@ -7625,16 +6648,6 @@
     "pendurado": false
    },
    {
-    "nome": "Arthur Chaves",
-    "time": "6086",
-    "escudo": "botafogo",
-    "amarelos": 1,
-    "vermelhos": 0,
-    "ciclo": 1,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
     "nome": "Bastos",
     "time": "6086",
     "escudo": "botafogo",
@@ -7678,16 +6691,6 @@
     "nome": "Bruno Duarte",
     "time": "3454",
     "escudo": "vasco",
-    "amarelos": 1,
-    "vermelhos": 0,
-    "ciclo": 1,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
-    "nome": "Bruno Fuchs",
-    "time": "2029",
-    "escudo": "palmeiras",
     "amarelos": 1,
     "vermelhos": 0,
     "ciclo": 1,
@@ -8135,6 +7138,16 @@
     "pendurado": false
    },
    {
+    "nome": "Joao Victor",
+    "time": "2026",
+    "escudo": "sp",
+    "amarelos": 1,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
     "nome": "Joaquin Freitas",
     "time": "819",
     "escudo": "flamengo",
@@ -8358,16 +7371,6 @@
     "nome": "Lucas Taverna",
     "time": "3456",
     "escudo": "coritiba",
-    "amarelos": 1,
-    "vermelhos": 0,
-    "ciclo": 1,
-    "suspenso": false,
-    "pendurado": false
-   },
-   {
-    "nome": "Lucca Marques",
-    "time": "2026",
-    "escudo": "sp",
     "amarelos": 1,
     "vermelhos": 0,
     "ciclo": 1,
@@ -8715,6 +7718,16 @@
     "pendurado": false
    },
    {
+    "nome": "Santiago Sosa",
+    "time": "3454",
+    "escudo": "vasco",
+    "amarelos": 1,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
     "nome": "Saúl Ñíguez",
     "time": "819",
     "escudo": "flamengo",
@@ -8778,6 +7791,16 @@
     "nome": "Tiquinho Soares",
     "time": "9169",
     "escudo": "mirassol",
+    "amarelos": 1,
+    "vermelhos": 0,
+    "ciclo": 1,
+    "suspenso": false,
+    "pendurado": false
+   },
+   {
+    "nome": "Tiquinho Soares",
+    "time": "6086",
+    "escudo": "botafogo",
     "amarelos": 1,
     "vermelhos": 0,
     "ciclo": 1,
