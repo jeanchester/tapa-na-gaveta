@@ -1262,23 +1262,26 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 
 /* ===================================================================== Série A 2027: palpite de posições (#/palpite) */
 .pp-recebido { margin: 14px 0 0; padding: 10px 12px; border-radius: var(--r); background: var(--gold-soft); color: var(--ink); font-size: 14px; font-weight: 600; }
-.pp-barra { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 16px 0 4px; }
-.pp-dica { margin: 6px 2px 0; font-size: 13.5px; color: var(--ink-3); }
-.pp-lista { list-style: none; margin: 8px 0 12px; padding: 0; max-width: 560px; display: grid; gap: 3px; -webkit-user-select: none; user-select: none; }
-.pp-time { position: relative; display: grid; grid-template-columns: 30px 28px 1fr 44px; align-items: center; gap: 10px; min-height: 52px; padding: 0 2px 0 10px;
-  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--zc, transparent); border-radius: var(--r); cursor: pointer;
+.pp-dica { margin: 14px 2px 0; font-size: 13.5px; color: var(--ink-3); }
+/* o quadro: 5 colunas, 1º a 5º na primeira linha, 16º a 20º na última */
+.pp-quadro { list-style: none; margin: 10px 0 0; padding: 0; max-width: 620px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+  -webkit-user-select: none; user-select: none; }
+.pp-casa { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 8px; min-height: 92px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--zc, transparent); border-radius: var(--r); cursor: grab; touch-action: none;
   transition: background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out); }
-.pp-time[data-zona] { margin-top: 26px; }
-.pp-time[data-zona]::before { content: attr(data-zona); position: absolute; left: 2px; top: -23px; font-size: 13px; font-weight: 800; color: var(--zc); color: color-mix(in srgb, var(--zc) 72%, var(--ink)); }
-.pp-time:first-child[data-zona] { margin-top: 22px; }
-.pp-pos { font: 900 18px/1 var(--f-num); text-align: right; }
-.pp-nome { min-width: 0; display: flex; flex-direction: column; }
-.pp-nome b { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pp-nome small { font-size: 12px; color: var(--ink-3); font-weight: 600; }
-.pp-time .crest { width: 28px; height: 28px; }
-.pp-time.sel { background: var(--gold-soft); border-color: var(--gold) var(--gold) var(--gold) var(--zc, transparent); }
-.pp-time.arrastando { z-index: 5; border-color: var(--brand) var(--brand) var(--brand) var(--zc, transparent); transition: none; cursor: grabbing; }
-.pp-puxar { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink-3); touch-action: none; cursor: grab; border-radius: var(--r-sm); }
-.pp-puxar svg { width: 22px; height: 22px; }
-.pp-puxar:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
-@media (hover: hover) and (pointer: fine) { .pp-time:hover { border-color: var(--line-2); } .pp-puxar:hover { color: var(--ink); } }
+.pp-casa.com-zona { background: color-mix(in srgb, var(--zc) 9%, var(--surface)); }
+.pp-pos { align-self: flex-start; padding-left: 5px; font: 900 13px/1 var(--f-num); color: var(--ink-3); }
+.pp-casa.com-zona .pp-pos { color: color-mix(in srgb, var(--zc) 70%, var(--ink)); }
+.pp-escudo { width: 40px; height: 40px; object-fit: contain; pointer-events: none; }
+.pp-escudo.disco { display: grid; place-items: center; font-size: 11px; }
+.pp-sigla { font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.pp-casa.sel { background: var(--gold-soft); border-color: var(--gold) var(--gold) var(--gold); border-top-color: var(--zc, var(--gold)); }
+.pp-casa.arrastando { z-index: 5; border-color: var(--brand); border-top-color: var(--zc, var(--brand)); transition: none; cursor: grabbing; }
+.pp-casa:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+@media (min-width: 560px) { .pp-quadro { gap: 10px; } .pp-casa { min-height: 118px; padding-top: 8px; } .pp-escudo { width: 56px; height: 56px; } .pp-sigla { font-size: 14px; } }
+@media (hover: hover) and (pointer: fine) { .pp-casa:hover { border-color: var(--line-2); border-top-color: var(--zc, var(--line-2)); } }
+.pp-legenda { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.pp-legenda li { display: flex; align-items: center; gap: 6px; }
+.pp-legenda i { width: 12px; height: 12px; border-radius: var(--r-sm); background: var(--zc); }
+.pp-legenda span { color: var(--ink-3); }
+.pp-barra { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 18px 0 4px; }
