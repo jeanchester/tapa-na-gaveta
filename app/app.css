@@ -1279,7 +1279,7 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 .pp-esc { position: relative; display: block; aspect-ratio: 1; pointer-events: none; }
 .pp-esc img { position: absolute; width: calc(var(--k, 1) * 100%); height: calc(var(--k, 1) * 100%); left: calc(50% - var(--k, 1) * 50%);
   top: calc(50% - var(--cy, .5) * var(--k, 1) * 100%); object-fit: contain; max-width: none; }
-.pp-vaga .pp-esc { position: absolute; width: 62%; left: 19%; bottom: 9%; }
+.pp-vaga .pp-esc { position: absolute; width: 62%; left: 19%; bottom: 6%; }
 .pp-vaga.alvo { border-style: solid; border-color: var(--brand); border-top-color: var(--zc, var(--brand)); background: color-mix(in srgb, var(--brand) 10%, var(--surface)); }
 .pp-vaga.sel, .pp-ficha.sel { border-style: solid; border-color: var(--gold); background: var(--gold-soft); }
 .pp-vaga.sel { border-top-color: var(--zc, var(--gold)); }
