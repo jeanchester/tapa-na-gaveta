@@ -183,21 +183,27 @@
       return Promise.all([S.fontes()].concat(times.map((t) => S.imagem('midia/escudos/hd/' + t.slug + '.webp')))).then((res) => {
         const escudos = res.slice(1), W = 1080, H = 1350, c = S.canvas(W, H), ctx = c.getContext('2d');
         S.moldura(ctx, W, H, 'Minha Série A 2027', 'Onde cada time termina, no meu palpite', 'Faça a sua em');
-        const x0 = 64, gap = 14, cw = (W - 2 * x0 - (COLS - 1) * gap) / COLS, ch = 186, y0 = 326;
+        const x0 = 64, gap = 14, cw = (W - 2 * x0 - (COLS - 1) * gap) / COLS, ch = 196, y0 = 316;
         const caixa = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
         times.forEach((t, k) => {
           const pos = k + 1, z = zonaDe(pos), x = x0 + (k % COLS) * (cw + gap), y = y0 + Math.floor(k / COLS) * (ch + gap);
           caixa(x, y, cw, ch, 14);
-          ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fill();
-          if (z) { ctx.save(); ctx.clip(); ctx.fillStyle = S.COR.zonas[z.id]; ctx.fillRect(x, y, cw, 10); ctx.globalAlpha = 0.14; ctx.fillRect(x, y, cw, ch); ctx.restore(); }
+          ctx.fillStyle = '#22336e'; ctx.fill();   // azul mais claro que o fundo: escudo escuro (Vasco, Santos, Galo) não some
+          if (z) { ctx.save(); ctx.clip(); ctx.fillStyle = S.COR.zonas[z.id]; ctx.fillRect(x, y, cw, 10); ctx.globalAlpha = 0.12; ctx.fillRect(x, y, cw, ch); ctx.restore(); }
           ctx.textAlign = 'left'; ctx.fillStyle = z ? S.COR.zonas[z.id] : 'rgba(244,246,251,.7)'; ctx.font = '900 30px "Archivo Largo"';
           ctx.fillText(pos + 'º', x + 16, y + 46);
-          S.escudoPlaca(ctx, escudos[k], x + cw / 2 - 35, y + 58, 70);
+          // escudo grande, sem placa branca; um brilho claro bem suave em volta separa os escudos pretos do azul
+          if (escudos[k]) {
+            const e = 100, im = escudos[k], r = Math.min(e / im.width, e / im.height), w = im.width * r, h = im.height * r;
+            ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.35)'; ctx.shadowBlur = 16;
+            ctx.drawImage(im, x + (cw - w) / 2, y + 50 + (e - h) / 2, w, h);
+            ctx.restore();
+          }
           ctx.textAlign = 'center'; ctx.fillStyle = '#f4f6fb';
           S.textoCabe(ctx, t.nome, x + cw / 2, y + ch - 14, cw - 20, '700', 24, 17);
         });
         // a legenda das vagas embaixo do quadro, em duas linhas, na cor de cada faixa
-        const yl = y0 + 4 * ch + 3 * gap + 46;
+        const yl = y0 + 4 * ch + 3 * gap + 40;
         ctx.textAlign = 'left';
         ZONAS.forEach((z, k) => {
           const xl = x0 + (k % 2) * 476, y = yl + Math.floor(k / 2) * 40;
