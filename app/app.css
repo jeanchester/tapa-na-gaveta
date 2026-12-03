@@ -1263,23 +1263,51 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 /* ===================================================================== Série A 2027: palpite de posições (#/palpite) */
 .pp-recebido { margin: 14px 0 0; padding: 10px 12px; border-radius: var(--r); background: var(--gold-soft); color: var(--ink); font-size: 14px; font-weight: 600; }
 .pp-dica { margin: 14px 2px 0; font-size: 13.5px; color: var(--ink-3); }
-/* o quadro: 5 colunas, 1º a 5º na primeira linha, 16º a 20º na última */
+/* o quadro: 5 colunas, 1º a 5º na primeira linha, 16º a 20º na última; começa vazio */
 .pp-quadro { list-style: none; margin: 10px 0 0; padding: 0; max-width: 620px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
   -webkit-user-select: none; user-select: none; }
-.pp-casa { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 8px; min-height: 92px;
-  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--zc, transparent); border-radius: var(--r); cursor: grab; touch-action: none;
+.pp-vaga { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1.08; padding: 14px 4px 4px;
+  background: var(--surface); border: 1.5px dashed var(--line-2); border-top: 4px solid var(--zc, var(--line-2)); border-radius: var(--r);
   transition: background-color var(--t-ui) var(--ease-out), border-color var(--t-ui) var(--ease-out); }
-.pp-casa.com-zona { background: color-mix(in srgb, var(--zc) 9%, var(--surface)); }
-.pp-pos { align-self: flex-start; padding-left: 5px; font: 900 13px/1 var(--f-num); color: var(--ink-3); }
-.pp-casa.com-zona .pp-pos { color: color-mix(in srgb, var(--zc) 70%, var(--ink)); }
-.pp-escudo { width: 40px; height: 40px; object-fit: contain; pointer-events: none; }
-.pp-escudo.disco { display: grid; place-items: center; font-size: 11px; }
-.pp-sigla { font-size: 13px; font-weight: 800; letter-spacing: .02em; }
-.pp-casa.sel { background: var(--gold-soft); border-color: var(--gold) var(--gold) var(--gold); border-top-color: var(--zc, var(--gold)); }
-.pp-casa.arrastando { z-index: 5; border-color: var(--brand); border-top-color: var(--zc, var(--brand)); transition: none; cursor: grabbing; }
-.pp-casa:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
-@media (min-width: 560px) { .pp-quadro { gap: 10px; } .pp-casa { min-height: 118px; padding-top: 8px; } .pp-escudo { width: 56px; height: 56px; } .pp-sigla { font-size: 14px; } }
-@media (hover: hover) and (pointer: fine) { .pp-casa:hover { border-color: var(--line-2); border-top-color: var(--zc, var(--line-2)); } }
+.pp-vaga.com-zona { background: color-mix(in srgb, var(--zc) 7%, var(--surface)); }
+.pp-vaga.cheia { border-style: solid; border-color: var(--line); border-top-color: var(--zc, var(--line)); cursor: grab; touch-action: none; }
+.pp-vaga.cheia.com-zona { background: color-mix(in srgb, var(--zc) 11%, var(--surface)); }
+.pp-pos { position: absolute; left: 6px; top: 4px; font: 900 12.5px/1 var(--f-num); color: var(--ink-3); }
+.pp-vaga.com-zona .pp-pos { color: color-mix(in srgb, var(--zc) 70%, var(--ink)); }
+.pp-vaga .pp-escudo { width: 86%; max-width: 92px; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+.pp-vaga.alvo { border-style: solid; border-color: var(--brand); border-top-color: var(--zc, var(--brand)); background: color-mix(in srgb, var(--brand) 10%, var(--surface)); }
+.pp-vaga.sel, .pp-ficha.sel { border-style: solid; border-color: var(--gold); background: var(--gold-soft); }
+.pp-vaga.sel { border-top-color: var(--zc, var(--gold)); }
+.pp-vaga:focus-visible, .pp-ficha:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.levantado .pp-escudo { opacity: .25; }
+/* o banco: preso no rodapé da tela enquanto faltar time; os escudos rolam de lado e sobem arrastados */
+.pp-bandeja { position: sticky; bottom: 0; z-index: 8; margin: 18px calc(-1 * var(--pad, 16px)) 0; padding: 8px var(--pad, 16px) calc(10px + var(--safe-bottom, 0px));
+  background: var(--surface-2); border-top: 1px solid var(--line-2); outline: 2px dashed transparent; outline-offset: -4px; transition: outline-color var(--t-ui) var(--ease-out); }
+.pp-bandeja.alvo { outline-color: var(--brand); }
+.pp-bandeja.cheia { display: none; }
+.pp-banco-topo { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.pp-banco-topo b { font-size: 14px; }
+.pp-banco-topo .link-btn { min-height: 36px; }
+.pp-banco { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 0 2px; }
+.pp-banco::-webkit-scrollbar { display: none; }
+.pp-ficha { flex: 0 0 58px; display: grid; place-items: center; height: 58px; padding: 6px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); cursor: grab; touch-action: pan-x; }
+.pp-ficha .pp-escudo { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+/* o escudo na mão: segue o dedo por transform, fora do fluxo da página */
+.pp-fantasma { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; will-change: transform; }
+.pp-fantasma img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(11,22,64,.28)); animation: pp-pega var(--t-toque) var(--ease-out) both; }
+@keyframes pp-pega { from { transform: scale(.85); } to { transform: scale(1); } }
+@media (min-width: 560px) { .pp-quadro { gap: 10px; } .pp-ficha { flex-basis: 68px; height: 68px; } .pp-pos { font-size: 14px; left: 8px; top: 6px; } }
+@media (hover: hover) and (pointer: fine) { .pp-vaga.cheia:hover, .pp-ficha:hover { border-color: var(--line-2); } }
+/* computador: quadro de até 520 px e o banco numa coluna ao lado, presa no topo, com os escudos em grade */
+@media (min-width: 900px) {
+  .pp-area { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 360px); gap: 32px; align-items: start; }
+  .pp-quadro { max-width: 520px; }
+  .pp-bandeja { position: sticky; top: 16px; margin: 10px 0 0; padding: 12px; border: 1px solid var(--line-2); border-radius: var(--r-lg); }
+  .pp-bandeja.cheia { display: block; }
+  .pp-bandeja.cheia .pp-banco-topo .link-btn { display: none; }
+  .pp-banco { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; gap: 8px; }
+  .pp-ficha { width: auto; height: auto; aspect-ratio: 1; touch-action: none; }
+}
 .pp-legenda { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
 .pp-legenda li { display: flex; align-items: center; gap: 6px; }
 .pp-legenda i { width: 12px; height: 12px; border-radius: var(--r-sm); background: var(--zc); }
