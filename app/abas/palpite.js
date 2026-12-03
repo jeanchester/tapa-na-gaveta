@@ -53,9 +53,23 @@
   const faltam = () => st.vagas.filter((k) => k < 0).length;
   const noBanco = () => BANCO.filter((k) => st.vagas.indexOf(k) < 0);
 
+  // Tamanho igual para todos: o "corpo" do escudo (sem as estrelas e o nome em cima) foi medido em
+  // cada midia/escudos/hd/<slug>.webp; [k, cy] = quanto ampliar a imagem para o corpo caber numa caixa
+  // quadrada (no máximo 1,35x) e a altura do meio do corpo (fração da imagem). Sem isso, escudo alto
+  // (Flamengo) encostava no número e escudo com estrela (Coritiba, Galo, Fortaleza) ficava miúdo.
+  const CORPO = {
+    flamengo: [1.066, 0.469], palmeiras: [1.0, 0.5], cruzeiro: [1.0, 0.5], fluminense: [1.159, 0.506],
+    bahia: [1.094, 0.523], athletico: [1.242, 0.528], santos: [1.094, 0.537], bragantino: [1.0, 0.484],
+    vasco: [1.085, 0.473], atleticomg: [1.35, 0.606], sp: [1.0, 0.406], corinthians: [1.248, 0.522],
+    coritiba: [1.267, 0.604], vitoria: [1.164, 0.524], gremio: [1.119, 0.533], mirassol: [1.076, 0.515],
+    novorizontino: [1.0, 0.485], juventude: [1.153, 0.572], vilanova: [1.143, 0.497], fortaleza: [1.326, 0.523],
+  };
   // escudo em alta (os de 128 px perdem o nome no escudo de alguns clubes); sem ele, cai para o PNG
-  const escudo = (t, cls) => '<img class="' + cls + '" src="midia/escudos/hd/' + t.slug + '.webp" alt="" draggable="false" data-k="' + t.k + '"' +
-    ' onerror="if(!this.dataset.png){this.dataset.png=1;this.src=\'midia/escudos/' + t.slug + '.png\'}">';
+  const escudo = (t, cls) => {
+    const c = CORPO[t.slug] || [1, 0.5];
+    return '<span class="pp-esc" style="--k:' + c[0] + ';--cy:' + c[1] + '"><img class="' + cls + '" src="midia/escudos/hd/' + t.slug + '.webp" alt="" draggable="false" data-k="' + t.k + '"' +
+      ' onerror="if(!this.dataset.png){this.dataset.png=1;this.src=\'midia/escudos/' + t.slug + '.png\'}"></span>';
+  };
   const PARTILHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 
   function salvar() { saveJson(CHAVE, { vagas: st.vagas }); }
@@ -172,7 +186,7 @@
       arr.ativo = true;
       try { arr.el.setPointerCapture(arr.id); } catch (e) { /* ok */ }
       const im = arr.el.querySelector('.pp-escudo'), r = im.getBoundingClientRect();
-      const tam = Math.max(64, r.width * 1.15);
+      const tam = Math.max(64, r.width * 1.1);
       arr.tam = tam;
       arr.fant = document.createElement('div');
       arr.fant.className = 'pp-fantasma';
@@ -238,10 +252,11 @@
           ctx.textAlign = 'left'; ctx.fillStyle = z ? S.COR.zonas[z.id] : 'rgba(244,246,251,.7)'; ctx.font = '900 30px "Archivo Largo"';
           ctx.fillText(pos + 'º', x + 16, y + 46);
           // só o escudo, grande; um brilho claro bem suave em volta separa os escudos pretos do azul
+          // o corpo de todos os escudos com o mesmo tamanho (CORPO); estrelas e nomes sobram por cima
           if (escudos[k]) {
-            const e = 128, im = escudos[k], r = Math.min(e / im.width, e / im.height), w = im.width * r, h = im.height * r;
+            const c = CORPO[t.slug] || [1, 0.5], e = 112, tam = e * c[0], cx = x + cw / 2, cyCaixa = y + 60 + e / 2;
             ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.35)'; ctx.shadowBlur = 16;
-            ctx.drawImage(im, x + (cw - w) / 2, y + 56 + (e - h) / 2, w, h);
+            ctx.drawImage(escudos[k], cx - tam / 2, cyCaixa - c[1] * tam, tam, tam);
             ctx.restore();
           }
         });
