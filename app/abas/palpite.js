@@ -54,15 +54,17 @@
   const noBanco = () => BANCO.filter((k) => st.vagas.indexOf(k) < 0);
 
   // Tamanho igual para todos: o "corpo" do escudo (sem as estrelas e o nome em cima) foi medido em
-  // cada midia/escudos/hd/<slug>.webp; [k, cy] = quanto ampliar a imagem para o corpo caber numa caixa
-  // quadrada (no máximo 1,35x) e a altura do meio do corpo (fração da imagem). Sem isso, escudo alto
-  // (Flamengo) encostava no número e escudo com estrela (Coritiba, Galo, Fortaleza) ficava miúdo.
+  // cada midia/escudos/hd/<slug>.webp; [k, cy, base] = quanto ampliar a imagem, a altura do meio e a
+  // do pé do corpo (frações da imagem). Referência (pedido do Jean): Flamengo, Corinthians e Atlético-MG. Regra: o
+  // corpo ocupa a altura da caixa; os redondos (Palmeiras, Cruzeiro, Grêmio, Coritiba, Juventude,
+  // Bahia, Mirassol) ganham 12% e os estreitos 6%, porque parecem menores com a mesma altura; os
+  // largos podem passar até 28% da caixa para os lados; no máximo 1,4x. Estrelas sobram por cima.
   const CORPO = {
-    flamengo: [1.066, 0.469], palmeiras: [1.0, 0.5], cruzeiro: [1.0, 0.5], fluminense: [1.159, 0.506],
-    bahia: [1.094, 0.523], athletico: [1.242, 0.528], santos: [1.094, 0.537], bragantino: [1.0, 0.484],
-    vasco: [1.085, 0.473], atleticomg: [1.35, 0.606], sp: [1.0, 0.406], corinthians: [1.248, 0.522],
-    coritiba: [1.267, 0.604], vitoria: [1.164, 0.524], gremio: [1.119, 0.533], mirassol: [1.076, 0.515],
-    novorizontino: [1.0, 0.485], juventude: [1.153, 0.572], vilanova: [1.143, 0.497], fortaleza: [1.326, 0.523],
+    flamengo: [1.066, 0.469, 0.938], palmeiras: [1.174, 0.5, 0.977], cruzeiro: [1.174, 0.5, 0.977], fluminense: [1.285, 0.506, 0.895],
+    bahia: [1.225, 0.523, 0.98], athletico: [1.242, 0.528, 0.93], santos: [1.285, 0.537, 0.926], bragantino: [1.2, 0.484, 0.875],
+    vasco: [1.085, 0.473, 0.934], atleticomg: [1.4, 0.606, 0.918], sp: [1.2, 0.406, 0.812], corinthians: [1.248, 0.522, 0.922],
+    coritiba: [1.4, 0.604, 0.98], vitoria: [1.255, 0.524, 0.922], gremio: [1.253, 0.533, 0.98], mirassol: [1.206, 0.515, 0.98],
+    novorizontino: [1.153, 0.485, 0.918], juventude: [1.373, 0.572, 0.98], vilanova: [1.211, 0.497, 0.934], fortaleza: [1.4, 0.523, 0.832],
   };
   // escudo em alta (os de 128 px perdem o nome no escudo de alguns clubes); sem ele, cai para o PNG
   const escudo = (t, cls) => {
@@ -249,12 +251,17 @@
           caixa(x, y, cw, ch, 14);
           ctx.fillStyle = '#22336e'; ctx.fill();   // azul mais claro que o fundo: escudo escuro (Vasco, Santos, Galo) não some
           if (z) { ctx.save(); ctx.clip(); ctx.fillStyle = S.COR.zonas[z.id]; ctx.fillRect(x, y, cw, 10); ctx.globalAlpha = 0.12; ctx.fillRect(x, y, cw, ch); ctx.restore(); }
-          ctx.textAlign = 'left'; ctx.fillStyle = z ? S.COR.zonas[z.id] : 'rgba(244,246,251,.7)'; ctx.font = '900 30px "Archivo Largo"';
-          ctx.fillText(pos + 'º', x + 16, y + 46);
+          ctx.textAlign = 'left'; ctx.fillStyle = z ? S.COR.zonas[z.id] : 'rgba(244,246,251,.7)'; ctx.font = '900 26px "Archivo Largo"';
+          ctx.fillText(pos + 'º', x + 14, y + 40);
           // só o escudo, grande; um brilho claro bem suave em volta separa os escudos pretos do azul
           // o corpo de todos os escudos com o mesmo tamanho (CORPO); estrelas e nomes sobram por cima
           if (escudos[k]) {
-            const c = CORPO[t.slug] || [1, 0.5], e = 112, tam = e * c[0], cx = x + cw / 2, cyCaixa = y + 60 + e / 2;
+            const c = CORPO[t.slug] || [1, 0.5], e = 108, tam = e * c[0], cx = x + cw / 2;
+            // o topo da imagem (estrelas) não invade a faixa do número: desce o escudo o quanto precisar,
+            // até no máximo 14 px
+            let cyCaixa = y + 62 + e / 2;
+            const folgaBaixo = (y + ch - 10) - (cyCaixa + ((c[2] || 1) - c[1]) * tam);   // o pé do escudo não encosta na borda
+            cyCaixa += Math.max(0, Math.min(14, folgaBaixo, y + 50 - (cyCaixa - c[1] * tam)));
             ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.35)'; ctx.shadowBlur = 16;
             ctx.drawImage(escudos[k], cx - tam / 2, cyCaixa - c[1] * tam, tam, tam);
             ctx.restore();
