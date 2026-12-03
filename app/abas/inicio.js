@@ -6,6 +6,7 @@
   const { esc } = T;
   const SETA = '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SECOES = [
+    { id: 'palpite', n: '00', t: 'Série A 2027', p: 'Coloque os 20 times na posição em que você acha que cada um termina e mande a tabela pro grupo.' },
     { id: 'simulador', n: '01', t: 'Simulador', p: 'Chute os placares que faltam, veja a tabela mudar na hora e revele a classificação final time a time.' },
     { id: 'escalacao', n: '02', t: 'Escalação', p: 'Comece pela escalação do último jogo, mexa no time, crie jogadores e mande a imagem pro grupo.' },
     { id: 'estatisticas', n: '03', t: 'Estatísticas', p: 'Artilheiros, ataques e defesas, casa e fora e quem chega embalado na reta final.' },
