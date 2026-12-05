@@ -290,7 +290,10 @@ grupo('elencos: cruzamento com a ESPN', () => {
 
 grupo('playoff da Série B: ida e volta, sem pênalti', () => {
   const ligaB = retrato('serie-b-2026.json');
-  const regB = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/regras-serie-b-2026.json'), 'utf8'));
+  const regFim = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/regras-serie-b-2026.json'), 'utf8'));
+  // as contas de antes dos jogos usam as regras sem os placares reais que entraram depois
+  const regB = JSON.parse(JSON.stringify(regFim));
+  regB.playoff.resultados = {};
   const LB = C.preparar(ligaB, regB), MB = C.modelo(LB, C.PARAMS_PADRAO);
   const po = C.playoff(LB, regB, MB, {}, {});
   ok(po.length === 2, 'dois confrontos');
@@ -315,6 +318,25 @@ grupo('playoff da Série B: ida e volta, sem pênalti', () => {
   const r = {}; r[c0.ida.chave] = [0, 3];
   const f = C.playoff(LB, regB, MB, so, r)[0];
   ok(f.ida.feito && f.saldoIda === 3, 'placar real da ida substitui o palpite');
+  // playoff encerrado: os placares reais ficam nas regras, para a reserva não mostrar jogo em aberto
+  const fim = C.playoff(LB, regFim, MB, {}, {});
+  ok(fim.every((c) => c.ida.feito && c.volta.feito && c.decidido), 'os quatro jogos do playoff têm placar real');
+  ok(fim.map((c) => LB.times[c.sobeMelhor >= c.sobePior ? c.melhor : c.pior].slug).join() === 'vilanova,fortaleza', 'subiram Vila Nova e Fortaleza');
+  ok(fim[0].agregado.join() === '3,1' && fim[1].agregado.join() === '2,1', 'agregados 3 a 1 e 2 a 1');
+});
+
+grupo('campeonato encerrado: empate que depende de cartões segue a classificação oficial', () => {
+  const nomes = ['A', 'B', 'C', 'D'];
+  const times = nomes.map((n) => ({ id: n, nome: n, escudo: n.toLowerCase() }));
+  const js = (feito) => [['A', 'C'], ['B', 'D']].map((p, k) => ({ id: String(k), data: '2026-01-1' + k + 'T20:00Z', status: feito || !k ? 'STATUS_FULL_TIME' : 'STATUS_SCHEDULED', mandante: p[0], visitante: p[1], gols_mandante: feito || !k ? 1 : null, gols_visitante: feito || !k ? 0 : null }));
+  // A e B idênticos e sem confronto direto: a ESPN põe o B na frente
+  const cl = [['B', 1, 3], ['A', 2, 3], ['C', 3, 0], ['D', 4, 0]].map(([time, pos, pts]) => ({ time, pos, pts, j: 1 }));
+  const ordem = (L, s) => C.tabela(L, {}, s).map((x) => L.times[x.i].nome).join('');
+  const LF = C.preparar({ times, jogos: js(true), classificacao: cl }, regras);
+  ok(ordem(LF) === 'BACD', 'ordem oficial no empate: ' + ordem(LF));
+  ok(ordem(LF, [0.1, 0.9, 0.2, 0.8]) === 'BACD', 'o sorteio das simulações não muda a tabela encerrada');
+  ok(!C.preparar({ times, jogos: js(false), classificacao: cl }, regras).oficial, 'com jogo em aberto não vale');
+  ok(!C.preparar({ times, jogos: js(true), classificacao: cl.map((c) => Object.assign({}, c, { j: 0 })) }, regras).oficial, 'classificação atrasada não vale');
 });
 
 grupo('Champions: fase de liga, desempates da UEFA e força pelo Elo', () => {

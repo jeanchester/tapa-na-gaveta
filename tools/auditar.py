@@ -212,6 +212,14 @@ def simulador(pg, comp, larg, times):
         ruim(onde, 'sem título (h1)')
     layout(pg, onde, larg)
     playoff = pg.evaluate("!!document.querySelector('.po-lista')")
+    if playoff and pg.evaluate("![...document.querySelectorAll('.po .placar input')].some(i => !i.disabled)"):
+        passos.append(f'{onde}: playoff encerrado')
+        playoff_encerrado(pg, base, onde, larg, times)
+        return
+    if not playoff and pg.evaluate("!!window.TNG_SIM && TNG_SIM.L.jogos.every(j => j.feito)"):
+        passos.append(f'{onde}: campeonato encerrado')
+        encerrado(pg, base, onde, larg, times)
+        return
     if playoff:
         passos.append(f'{onde}: modo playoff')
         # os palpites do playoff entram na conta e mudam as chances
@@ -331,6 +339,71 @@ def simulador(pg, comp, larg, times):
             if not pg.evaluate("!!document.querySelector('.meu-heroi')"):
                 ruim(o2, 'sem o cartão do time')
             layout(pg, o2, larg)
+
+
+def playoff_encerrado(pg, base, onde, larg, times):
+    """Com todos os placares reais, nada de palpite, sorteio ou "na sua simulação"."""
+    sobra = pg.evaluate("""(() => { const t = document.querySelector('#conteudo').innerText;
+        return [document.querySelector('[data-a="simular"]') && 'botão Sortear', /na sua simulação/i.test(t) && '"na sua simulação"',
+          /já subiram/i.test(t) && '"já subiram"'].filter(Boolean); })()""")
+    if sobra:
+        ruim(onde, f'playoff encerrado ainda mostra {sobra}')
+    clicar(pg, '[data-a="partilhar"]')
+    pg.wait_for_selector('[data-j="img-po"]')
+    pg.click('[data-j="img-po"]')
+    pg.wait_for_timeout(2500)
+    if not imagem_ok(pg):
+        ruim(onde, 'imagem do playoff saiu em branco')
+    pg.keyboard.press('Escape')
+    for t in times:
+        if abrir(pg, f'{base}/{t}', f'{onde} time {t}'):
+            layout(pg, f'{onde} time {t}', larg)
+
+
+def encerrado(pg, base, onde, larg, times):
+    """Pontos corridos sem jogo a fazer: nada de preencher, sortear ou "0 de 0", a tabela à vista,
+    a revelação e a imagem funcionando e cada time com a mesma faixa que pinta a tabela."""
+    def sobras(o):
+        s = pg.evaluate("""(() => { const v = (q) => [...document.querySelectorAll(q)].some((e) => e.offsetParent);
+            const t = document.querySelector('#conteudo').innerText;
+            return [v('[data-a="simular"]') && 'botão de simular', v('[data-a="esconder"]') && 'esconder até o fim',
+              /\b0 de 0\b/.test(t) && '"0 de 0"', /Líder hoje/i.test(t) && '"Líder hoje"', /o que .* precisa/i.test(t) && '"o que precisa"'].filter(Boolean); })()""")
+        if s:
+            ruim(o, f'campeonato encerrado ainda mostra {s}')
+    sobras(onde)
+    if not pg.evaluate("[...document.querySelectorAll('#painel-tabela .tbl tbody tr')].some((e) => e.offsetParent)"):
+        ruim(onde, 'campeonato encerrado: a tabela final não está à vista')
+    if not clicar(pg, '#painel-tabela [data-a="revelar"]'):
+        ruim(onde, 'campeonato encerrado: sem o botão de revelar a tabela final')
+    else:
+        pg.wait_for_timeout(1200)
+        if not pg.query_selector('.revela'):
+            ruim(onde, 'a revelação da tabela final não abriu')
+        pg.keyboard.press('Escape')
+        pg.wait_for_timeout(300)
+    clicar(pg, '[data-a="partilhar"]')
+    pg.wait_for_selector('[data-j="img-tabela"]')
+    pg.click('[data-j="img-tabela"]')
+    pg.wait_for_timeout(2500)
+    if not imagem_ok(pg):
+        ruim(onde, 'imagem da tabela final saiu em branco')
+    pg.keyboard.press('Escape')
+    for t in times:
+        o2 = f'{onde} time {t}'
+        if not abrir(pg, f'{base}/{t}', o2):
+            continue
+        sobras(o2)
+        layout(pg, o2, larg)
+        clicar(pg, 'button[data-aba="chances"]')
+        pg.wait_for_timeout(300)
+        sobras(f'{o2} aba do fim')
+        dif = pg.evaluate("""(() => { const S = TNG_SIM, tab = TNGCore.tabela(S.L, {}), x = tab.find((q) => q.i === S.meu.i);
+            const z = TNGCore.zonasTab(S.L, tab)[x.pos - 1], el = document.querySelector('#painel-chances .garante');
+            if (!el) return 'sem a frase de como terminou';
+            const nome = z && z !== 'rb' && (x.pos > 1 || S.regras.primeiro) ? S.regras.zonas.find((q) => q.id === z).nome : null;
+            return nome && !el.textContent.includes('Faixa: ' + nome + '.') ? el.textContent + ' (a tabela diz ' + nome + ')' : null; })()""")
+        if dif:
+            ruim(o2, dif)
 
 
 def imagem_ok(pg):

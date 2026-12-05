@@ -37,7 +37,10 @@ function gerar(o) {
   const resta = new Array(L.n).fill(0);
   L.jogos.forEach((j) => { if (!j.feito) { resta[j.h]++; resta[j.a]++; } });
   const faltam = L.jogos.filter((j) => !j.feito).length;
-  const zona = (pos) => regras.zonas.find((z) => pos >= z.de && pos <= z.ate);
+  // a faixa de cada posição é a que pinta a tabela do simulador: finalista da Copa do Brasil e campeões
+  // continentais descontados (zonasTab)
+  const zsT = C.zonasTab(L, tab);
+  const zona = (pos) => regras.zonas.find((z) => z.id === zsT[pos - 1]);
   const Z = {}; regras.zonas.forEach((z) => { Z[z.id] = z; });
   const ultLib = Z.lib.ate, ultPre = Z.pre ? Z.pre.ate : Z.lib.ate, ultSula = Z.sula ? Z.sula.ate : ultPre, primRb = Z.rb.de;
 
@@ -72,15 +75,23 @@ function gerar(o) {
         const z = zona(k + 1);
         return '<tr class="' + (z ? 'z-' + z.id : '') + (x.i === destacar ? ' eu' : '') + '"><td>' + (k + 1) + '</td><td class="esq">' + escudoRel(x.i, 20, volta) + linkTime(x.i, volta) + '</td><td><b>' + x.pts + '</b></td><td>' + x.j + '</td><td>' + x.v + '</td><td>' + x.e + '</td><td>' + x.d + '</td><td>' + x.gp + '</td><td>' + x.gc + '</td><td>' + (x.gp - x.gc > 0 ? '+' : '') + (x.gp - x.gc) + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
-      '<p class="legenda">' + regras.zonas.map((z) => '<span class="z-' + z.id + '">' + esc(z.nome) + ': ' + (z.de === z.ate ? ordinal(z.de) : ordinal(z.de) + ' ao ' + ordinal(z.ate)) + '</span>').join('') + '</p>';
+      '<p class="legenda">' + regras.zonas.map((z) => '<span class="z-' + z.id + '">' + esc(z.nome) + (!faltam ? '' : ': ' + (z.de === z.ate ? ordinal(z.de) : ordinal(z.de) + ' ao ' + ordinal(z.ate))) + '</span>').join('') + '</p>';
   }
   function escudoRel(i, tam, volta) {
     return L.times[i].escudo ? '<img class="crest" src="' + volta + 'midia/escudos/' + esc(L.times[i].escudo) + '.png" alt="" width="' + tam + '" height="' + tam + '" loading="lazy">' : '';
   }
 
   const paginas = [];
-  const nota = '<p class="nota-dados">Dados da ESPN (não oficiais) de ' + esc(dataDados) + '. As chances são calculadas pelo Tapa na Gaveta, simulando ' + num(N_SIM) +
-    ' vezes o que falta do campeonato, e mudam a cada rodada. Não são palpites de aposta.</p>';
+  const nota = '<p class="nota-dados">Dados da ESPN (não oficiais) de ' + esc(dataDados) + '.' + (faltam ? ' As chances são calculadas pelo Tapa na Gaveta, simulando ' + num(N_SIM) +
+    ' vezes o que falta do campeonato, e mudam a cada rodada. Não são palpites de aposta.' : '') + '</p>';
+  // campeonato encerrado: onde o time ficou, em uma frase
+  const terminou = (pos, o) => {
+    const z = zona(pos);
+    return pos === 1 ? 'foi campeã' + (o === 'o' ? 'o' : '') : !z ? 'ficou fora das vagas continentais e da zona de rebaixamento'
+      : z.id === 'rb' ? 'foi rebaixad' + o + ' para a Série B' : 'ficou na faixa da ' + (z.id === 'lib' ? 'Libertadores' : z.id === 'pre' ? 'pré-Libertadores' : 'Sul-Americana');
+  };
+  const emFrase = (s) => s.charAt(0).toUpperCase() + s.slice(1) + '.';
+  const vagasNota = (volta) => (regras.copa ? '<p>' + esc(emFrase(regras.copa.nota)) + ' Veja os <a href="' + volta + 'criterios-de-desempate/">critérios e as vagas</a>.</p>' : '');
 
   // ================================================================ uma página por time
   L.times.forEach((t) => {
@@ -92,7 +103,10 @@ function gerar(o) {
 
     // --- lead
     let lead;
-    if (pos === 1) {
+    if (!faltam) {
+      lead = nm.O + ' ' + esc(nm.nome) + (pos === 1 ? ' é ' + nm.o + ' campe' + (nm.o === 'a' ? 'ã' : 'ão') + ' do Brasileirão 2026, com ' + pts(x.pts) + ' em ' + jogosTxt(x.j) + ', ' + (x.pts > ptsEm(2) ? pts(x.pts - ptsEm(2)) + ' à frente ' + T[seg].do + ' ' + esc(T[seg].nome) : 'à frente ' + T[seg].do + ' ' + esc(T[seg].nome) + ' nos critérios de desempate')
+        : ' terminou o Brasileirão 2026 em ' + ordinal(pos) + ' lugar, com ' + pts(x.pts) + ' em ' + jogosTxt(x.j) + (x.pts === ptsEm(1) ? ', empatad' + nm.o + ' em pontos com ' + T[lider].o + ' campeão, ' + esc(T[lider].nome) : ', ' + pts(ptsEm(1) - x.pts) + ' atrás ' + T[lider].do + ' campe' + (T[lider].o === 'a' ? 'ã, ' : 'ão, ') + esc(T[lider].nome))) + '.';
+    } else if (pos === 1) {
       const dif = x.pts - ptsEm(2);
       lead = nm.O + ' ' + esc(nm.nome) + ' lidera o Brasileirão 2026 com ' + pts(x.pts) + ' em ' + jogosTxt(x.j) + ', ' +
         (dif ? pts(dif) + ' à frente ' + T[seg].do + ' ' + esc(T[seg].nome) : 'empatado em pontos com ' + T[seg].o + ' ' + esc(T[seg].nome) + ' e à frente nos critérios de desempate') + '.';
@@ -100,7 +114,7 @@ function gerar(o) {
       lead = nm.O + ' ' + esc(nm.nome) + ' é ' + nm.o + ' ' + ordinal(pos) + ' colocad' + nm.o + ' do Brasileirão 2026, com ' + pts(x.pts) + ' em ' + jogosTxt(x.j) + ', ' +
         (x.pts === ptsEm(1) ? 'empatado em pontos com ' + T[lider].o + ' líder, ' + esc(T[lider].nome) : pts(ptsEm(1) - x.pts) + ' atrás do líder, ' + T[lider].o + ' ' + esc(T[lider].nome)) + '.';
     }
-    lead += resta[i] ? ' Ainda tem ' + jogosTxt(resta[i]) + ' pela frente e pode chegar a ' + pts(max) + '.' : ' Já fez todos os jogos.';
+    if (faltam) lead += resta[i] ? ' Ainda tem ' + jogosTxt(resta[i]) + ' pela frente e pode chegar a ' + pts(max) + '.' : ' Já fez todos os jogos.';
 
     // --- situação na tabela
     const z = zona(pos);
@@ -178,7 +192,7 @@ function gerar(o) {
     const tipo = (j) => { const gp = j.h === i ? j.gh : j.ga, gc = j.h === i ? j.ga : j.gh; return gp > gc ? 'v' : gp === gc ? 'e' : 'd'; };
     if (feitos.length) { const r0 = tipo(feitos[feitos.length - 1]); for (let k = feitos.length - 1; k >= 0 && tipo(feitos[k]) === r0; k--) seq++; }
     const r0 = feitos.length ? tipo(feitos[feitos.length - 1]) : null;
-    const seqTxt = seq >= 3 ? ' Vem de ' + seq + (r0 === 'v' ? ' vitórias' : r0 === 'e' ? ' empates' : ' derrotas') + ' seguidas.' : semPerder >= 4 ? ' Está há ' + semPerder + ' jogos sem perder.' : '';
+    const seqTxt = seq >= 3 ? (faltam ? ' Vem de ' : ' Fechou o campeonato com ') + seq + (r0 === 'v' ? ' vitórias seguidas.' : r0 === 'e' ? ' empates seguidos.' : ' derrotas seguidas.') : semPerder >= 4 ? (faltam ? ' Está há ' + semPerder + ' jogos sem perder.' : ' Fechou o campeonato há ' + semPerder + ' jogos sem perder.') : '';
     const advDe = (j) => (j.h === i ? j.a : j.h);
     const campanhaHtml = '<p>Em ' + jogosTxt(x.j) + ', foram ' + descr({ v: x.v, e: x.e, d: x.d }) + ', com ' + x.gp + ' gols marcados e ' + x.gc + ' sofridos (saldo de ' + (x.gp - x.gc > 0 ? '+' : '') + (x.gp - x.gc) + '). O aproveitamento é de ' + aprov({ v: x.v, e: x.e, d: x.d }) + ' dos pontos disputados.</p>' +
       '<p>Em casa: ' + descr(casa) + ' (' + aprov(casa) + ' de aproveitamento). Fora: ' + descr(fora) + ' (' + aprov(fora) + ').' +
@@ -188,25 +202,31 @@ function gerar(o) {
         (pior && pior.s < 0 ? '; a maior derrota, ' + pior.gp + ' x ' + pior.gc + ' para ' + T[advDe(pior.j)].o + ' ' + esc(T[advDe(pior.j)].nome) : '') + '.</p>' : '');
 
     const outros = L.times.filter((u) => u.escudo && u.i !== i).sort((a, b) => posDe[a.i] - posDe[b.i]);
-    const corpo = '' +
-      '<h1 class="h1-time">' + escudoRel(i, 48, volta) + '<span>' + esc(nm.nome) + ' no Brasileirão 2026</span></h1>' +
+    const topo = '<h1 class="h1-time">' + escudoRel(i, 48, volta) + '<span>' + esc(nm.nome) + ' no Brasileirão 2026</span></h1>' +
       '<p class="lead">' + lead + '</p>' +
-      '<p class="cta"><a class="btn primario" href="' + volta + '#/simulador/' + t.slug + '">Simular os jogos ' + nm.do + ' ' + esc(nm.nome) + '</a></p>' +
-      '<h2>Situação na tabela</h2>' + situacaoHtml +
+      '<p class="cta"><a class="btn primario" href="' + volta + '#/simulador/' + t.slug + '">' + (faltam ? 'Simular os jogos ' + nm.do + ' ' + esc(nm.nome) : 'Ver a tabela final') + '</a></p>';
+    // encerrado: sem chances nem jogos que faltam; fica onde terminou, a campanha e a tabela
+    const miolo = faltam ? '<h2>Situação na tabela</h2>' + situacaoHtml +
       '<h2>As chances até o fim</h2>' + chancesHtml +
       '<h2>' + (meus.length === 1 ? 'O jogo que falta' : 'Os ' + meus.length + ' jogos que faltam') + '</h2>' + jogosHtml +
       '<h2>A campanha até aqui</h2>' + campanhaHtml +
       '<h2>Classificação completa</h2>' + tabelaClassif(volta, i) +
-      '<h2>Como ler estes números</h2><p>As probabilidades de cada jogo vêm de um modelo que olha a força de ataque e de defesa de cada time em casa e fora, a campanha e a forma recente. Ele foi calibrado com os jogos já disputados do campeonato. Os detalhes estão em <a href="' + volta + 'como-funciona/">como funciona o simulador</a>; os desempates, em <a href="' + volta + 'criterios-de-desempate/">critérios de desempate</a>. O panorama de todos os times está em <a href="' + volta + 'brasileirao-2026/">Brasileirão 2026: tabela e chances</a>.</p>' +
+      '<h2>Como ler estes números</h2><p>As probabilidades de cada jogo vêm de um modelo que olha a força de ataque e de defesa de cada time em casa e fora, a campanha e a forma recente. Ele foi calibrado com os jogos já disputados do campeonato. Os detalhes estão em <a href="' + volta + 'como-funciona/">como funciona o simulador</a>; os desempates, em <a href="' + volta + 'criterios-de-desempate/">critérios de desempate</a>. O panorama de todos os times está em <a href="' + volta + 'brasileirao-2026/">Brasileirão 2026: tabela e chances</a>.</p>'
+      : '<h2>Como terminou</h2><p>' + nm.O + ' ' + esc(nm.nome) + ' ' + terminou(pos, nm.o) + '. Quem ficou por perto: ' + vizinhos.filter((v) => v.i !== i).map((v) => linkTime(v.i, volta) + ' (' + ordinal(posDe[v.i]) + ', ' + pts(v.pts) + ')').join(', ') + '.</p>' + vagasNota(volta) +
+      '<h2>A campanha</h2>' + campanhaHtml +
+      '<h2>Classificação final</h2>' + tabelaClassif(volta, i) +
+      '<p>O panorama do campeonato está em <a href="' + volta + 'brasileirao-2026/">Brasileirão 2026: tabela final</a>.</p>';
+    const corpo = topo + miolo +
       nota +
       '<h2>Os outros times</h2><ul class="times-lista">' + outros.map((u) => '<li>' + escudoRel(u.i, 20, volta) + linkTime(u.i, volta) + '</li>').join('') + '</ul>';
-    const p = { caminho: 'simulador/' + t.slug + '/', og: 'simulador-' + t.slug, titulo: nm.nome + ' no Brasileirão 2026: chances e jogos que faltam',
-      descricao: (sTit === 'garantido' ? nm.O + ' ' + nm.nome + ' é campeão. ' : '') + 'Chances ' + nm.do + ' ' + nm.nome + ' de título, Libertadores e rebaixamento, os jogos que faltam com as probabilidades e a campanha no Brasileirão 2026.' };
+    const p = { caminho: 'simulador/' + t.slug + '/', og: 'simulador-' + t.slug, titulo: nm.nome + ' no Brasileirão 2026: ' + (faltam ? 'chances e jogos que faltam' : 'como terminou'),
+      descricao: faltam ? (sTit === 'garantido' ? nm.O + ' ' + nm.nome + ' é campeão. ' : '') + 'Chances ' + nm.do + ' ' + nm.nome + ' de título, Libertadores e rebaixamento, os jogos que faltam com as probabilidades e a campanha no Brasileirão 2026.'
+        : nm.O + ' ' + nm.nome + ' ' + terminou(pos, nm.o) + ' no Brasileirão 2026. A posição final, a campanha em casa e fora e a classificação completa.' };
     // 25/11/2026: fora do Google e dos anúncios. O AdSense recusou o site por "conteúdo de baixo valor" e
     // vinte páginas do mesmo molde pesam contra ("muitas páginas semelhantes... consolide-as"). Continuam no
     // ar para quem chega pelo simulador ou por link; para voltar ao Google, apague a linha abaixo.
     p.semIndice = true;
-    gravar(p.caminho + 'index.html', casca(p, corpo, volta, { href: volta + '#/simulador/' + t.slug, rotulo: 'Simular', redirecionarComParametros: '#/simulador/' + t.slug }));
+    gravar(p.caminho + 'index.html', casca(p, corpo, volta, { href: volta + '#/simulador/' + t.slug, rotulo: faltam ? 'Simular' : 'Tabela', redirecionarComParametros: '#/simulador/' + t.slug }));
     paginas.push(p);
   });
 
@@ -235,7 +255,14 @@ function gerar(o) {
     const chancesHtml = '<div class="tabela-rola"><table class="tab"><thead><tr><th>#</th><th class="esq">Time</th><th>Título</th><th>Libertadores</th><th>Sul-Americana</th><th>Rebaixamento</th></tr></thead><tbody>' +
       tab.map((x, k) => { const c = ch[x.i]; return '<tr><td>' + (k + 1) + '</td><td class="esq">' + escudoRel(x.i, 20, volta) + linkTime(x.i, volta) + '</td><td>' + pctCurto(c.titulo) + '</td><td>' + pctCurto(c.lib + (c.pre || 0)) + '</td><td>' + pctCurto(c.sula || 0) + '</td><td>' + pctCurto(c.rb) + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="legenda">Libertadores inclui a vaga da fase preliminar (até o ' + ordinal(ultPre) + '). Sul-Americana: terminar entre o ' + ordinal(Z.sula ? Z.sula.de : 0) + ' e o ' + ordinal(ultSula) + '.</p>';
-    const corpo = '<h1>Brasileirão 2026: tabela, jogos que faltam e chances</h1>' +
+    const naFaixa = (id) => tab.filter((x, k) => zsT[k] === id).map((x) => linkTime(x.i, volta)).join(', ').replace(/, ([^,]*)$/, ' e $1');
+    const corpo = !faltam ? '<h1>Brasileirão 2026: tabela final, vagas e rebaixados</h1>' +
+      '<p class="lead">O Brasileirão 2026 terminou. ' + T[lider.i].O + ' ' + linkTime(lider.i, volta) + ' é ' + T[lider.i].o + ' campe' + (T[lider.i].o === 'a' ? 'ã' : 'ão') + ', com ' + pts(lider.pts) +
+      (lider.pts - tab[1].pts ? ', ' + pts(lider.pts - tab[1].pts) + ' à frente ' + T[tab[1].i].do + ' ' + linkTime(tab[1].i, volta) : '') + '.</p>' +
+      '<p class="cta"><a class="btn primario" href="' + volta + '#/simulador">Ver a tabela final</a></p>' +
+      '<h2>Vagas e rebaixamento</h2><ul>' + regras.zonas.filter((z) => naFaixa(z.id)).map((z) => '<li><b>' + esc(z.nome) + ':</b> ' + naFaixa(z.id) + '.</li>').join('') + '</ul>' + vagasNota(volta) +
+      '<h2>Classificação final</h2>' + tabelaClassif(volta, -1) + nota
+      : '<h1>Brasileirão 2026: tabela, jogos que faltam e chances</h1>' +
       '<p class="lead">Faltam ' + jogosTxt(faltam) + ' para o fim do Brasileirão 2026. ' + T[lider.i].O + ' ' + linkTime(lider.i, volta) + ' lidera com ' + pts(lider.pts) + ', ' +
       (lider.pts - tab[1].pts ? pts(lider.pts - tab[1].pts) + ' à frente ' + T[tab[1].i].do + ' ' + linkTime(tab[1].i, volta) : 'empatado em pontos com ' + T[tab[1].i].o + ' ' + linkTime(tab[1].i, volta)) + '.</p>' +
       '<p class="cta"><a class="btn primario" href="' + volta + '#/simulador">Simular o que falta</a></p>' +
@@ -245,9 +272,10 @@ function gerar(o) {
       '<h2>Chances de cada time</h2><p>Resultado de ' + num(N_SIM) + ' simulações do que falta, cada placar sorteado pelas probabilidades do jogo e a tabela final montada com os <a href="' + volta + 'criterios-de-desempate/">critérios de desempate</a> do campeonato.</p>' + chancesHtml +
       '<h2>Os jogos que faltam</h2><p>Probabilidade de vitória do mandante, de empate e de vitória do visitante em cada partida, segundo o modelo explicado em <a href="' + volta + 'como-funciona/">como funciona</a>.</p>' + jogosHtml +
       nota;
-    const p = { caminho: 'brasileirao-2026/', og: 'simulador', titulo: 'Brasileirão 2026: tabela, jogos que faltam e chances de cada time',
-      descricao: 'Classificação do Brasileirão 2026, os jogos que faltam com as probabilidades e as chances de título, Libertadores, Sul-Americana e rebaixamento de cada time.' };
-    gravar(p.caminho + 'index.html', casca(p, corpo, volta, { href: volta + '#/simulador', rotulo: 'Simular' }));
+    const p = { caminho: 'brasileirao-2026/', og: 'simulador', titulo: faltam ? 'Brasileirão 2026: tabela, jogos que faltam e chances de cada time' : 'Brasileirão 2026: tabela final, campeão, vagas e rebaixados',
+      descricao: faltam ? 'Classificação do Brasileirão 2026, os jogos que faltam com as probabilidades e as chances de título, Libertadores, Sul-Americana e rebaixamento de cada time.'
+        : 'A classificação final do Brasileirão 2026: o campeão, quem ficou nas faixas da Libertadores e da Sul-Americana e quem foi rebaixado.' };
+    gravar(p.caminho + 'index.html', casca(p, corpo, volta, { href: volta + '#/simulador', rotulo: faltam ? 'Simular' : 'Tabela' }));
     paginas.push(p);
   }
 
