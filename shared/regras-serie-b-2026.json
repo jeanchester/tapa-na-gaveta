@@ -112,6 +112,22 @@
       }
     },
     "obs": "Ida na casa do pior colocado, volta na casa do melhor. Sem pênalti: agregado empatado, sobe a melhor campanha. 'resultados' aceita placares reais à mão ({\"po-mandante-visitante\": [gols, gols]}) quando a ESPN não trouxer.",
-    "resultados": {}
+    "resultados": {
+      "po-atleticogo-vilanova": [1, 1],
+      "po-vilanova-atleticogo": [2, 0],
+      "po-criciuma-fortaleza": [1, 0],
+      "po-fortaleza-criciuma": [2, 0]
+    },
+    "datas_jogos": {
+      "po-atleticogo-vilanova": { "data": "2026-11-22T15:00:00Z", "horario": false },
+      "po-vilanova-atleticogo": { "data": "2026-11-27T15:00:00Z", "horario": false },
+      "po-criciuma-fortaleza": { "data": "2026-11-22T15:00:00Z", "horario": false },
+      "po-fortaleza-criciuma": { "data": "2026-11-28T15:00:00Z", "horario": false }
+    },
+    "resultados_fontes": [
+      "https://tribunadejundiai.com.br/mais/esportes/serie-b-nos-playoffs-criciuma-sai-na-frente-e-classico-goiano-empata-veja-os-resultados/",
+      "https://francesnews.com.br/post/2026/11/29/47716-fortaleza-vence-o-criciuma-volta-a-serie-a-e-fecha-a-lista-dos-quatro-clubes-que-sobem-em-2027",
+      "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_B"
+    ]
   }
 }

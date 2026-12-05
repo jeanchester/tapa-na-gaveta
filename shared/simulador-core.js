@@ -53,7 +53,23 @@
     const elo = times.map((t) => { const o = liga.times.find((x) => String(x.id) === t.id); return o && o.elo ? +o.elo : null; });
     const L = { times, idx, jogos, regras, n, temporada: liga.temporada, baixado: liga.baixado_em, adversarios, elo: elo.some((e) => e) ? elo : null };
     deduzirRodadas(L);
+    L.oficial = ordemOficial(L, liga.classificacao);
     return L;
+  }
+
+  // Campeonato encerrado: quem empata até onde o simulador sabe desempatar (os cartões a ESPN não
+  // manda por jogo) fica na ordem da classificação oficial, e não num sorteio. Só vale com todos os
+  // jogos disputados e com a classificação batendo com eles; senão, null.
+  function ordemOficial(L, classificacao) {
+    if (!L.jogos.length || !L.jogos.every((j) => j.feito) || !classificacao || classificacao.length !== L.n) return null;
+    const s = estatisticas(L, {}), ordem = new Array(L.n);
+    const bate = classificacao.every((c) => {
+      const i = L.idx[String(c.time)];
+      if (i == null || s[i].j !== c.j || s[i].pts !== c.pts) return false;
+      ordem[i] = c.pos;
+      return true;
+    });
+    return bate && ordem.every((p) => p != null) ? ordem : null;
   }
 
   // A ESPN não informa a rodada. Cada time joga uma vez por rodada: o k-ésimo jogo restante de um
@@ -149,7 +165,7 @@
     const ehBrasil = lista.slice(0, 5).join() === BRASIL.join() && !(L.regras && L.regras.confronto_so_dois === false);
     if (!ehBrasil) return ordenarGeral(L, s, placares, sorteio, lista);
     const base = (x, y) => (y.pts - x.pts) || (y.v - x.v) || ((y.gp - y.gc) - (x.gp - x.gc)) || (y.gp - x.gp);
-    const sorteioDe = (x) => (sorteio ? sorteio[x.i] : x.i);
+    const sorteioDe = (x) => (L.oficial ? L.oficial[x.i] : sorteio ? sorteio[x.i] : x.i);
     const out = s.slice().sort((x, y) => base(x, y) || (sorteioDe(x) - sorteioDe(y)));
     // confronto direto: só quando exatamente DOIS clubes empatam em tudo acima
     for (let k = 0; k < out.length;) {
@@ -180,7 +196,7 @@
       return t;
     };
     const soDois = !!(L.regras && L.regras.confronto_so_dois);
-    const sorteioDe = (x) => (sorteio ? sorteio[x.i] : x.i);
+    const sorteioDe = (x) => (L.oficial ? L.oficial[x.i] : sorteio ? sorteio[x.i] : x.i);
     const cmpVet = (a, b) => (b[0] - a[0]) || (b[1] - a[1]) || (b[2] - a[2]);
     function grupo(xs, k) {
       if (xs.length <= 1) return xs;
@@ -524,7 +540,7 @@
       const b = tab[par[0] - 1].i, w = tab[par[1] - 1].i;
       const perna = (h, a, qual) => {
         const chave = 'po-' + L.times[h].slug + '-' + L.times[a].slug, r = fixos[chave];
-        const d = datas[qual] || null;
+        const d = (po.datas_jogos && po.datas_jogos[chave]) || datas[qual] || null;
         return { chave, h, a, perna: qual, id: 'po' + k + qual, data: d && d.data, horario: !!(d && d.horario), feito: !!r,
           gh: r ? +r[0] : null, ga: r ? +r[1] : null, status: r ? 'STATUS_FULL_TIME' : 'STATUS_SCHEDULED' };
       };

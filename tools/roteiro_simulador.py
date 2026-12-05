@@ -1,17 +1,28 @@
 """Roteiro do simulador: usa a aba como uma pessoa usaria, com capturas a cada passo.
 Chamado por: python tools/capturas.py simulador (com o serve.py no ar)."""
 import base64
+import json
 import os
 
 from capturas import BASE, TEMAS, esperar_imagens
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ATUAL = os.path.join(RAIZ, 'dados', 'brasileirao-2026.json')
+RETRATO = os.path.join(RAIZ, 'tools', 'retratos', 'brasileirao-2026.json')
 
 
 def simulador(pagina, saida, inteira):
     erros = []
     navegador = pagina.context.browser
+    with open(ATUAL, encoding='utf-8') as f:
+        encerrada = all('FULL_TIME' in j['status'] or 'FINAL' in j['status'] for j in json.load(f)['jogos'])
+    if encerrada:
+        print('Série A encerrada: usando o retrato de tools/retratos/ para o roteiro de palpites')
 
     def nova(w, h, tema):
         ctx = navegador.new_context(device_scale_factor=2, viewport={'width': w, 'height': h})
+        if encerrada:                      # sem jogo a fazer, o roteiro de palpites roda no retrato de 18/11
+            ctx.route('**/dados/brasileirao-2026.json*', lambda rota: rota.fulfill(path=RETRATO, content_type='application/json'))
         pg = ctx.new_page()
         pg.on('console', lambda m: m.type == 'error' and erros.append(f'{w}px {tema}: ' + m.text))
         pg.on('pageerror', lambda e: erros.append(f'{w}px {tema}: ' + str(e)))

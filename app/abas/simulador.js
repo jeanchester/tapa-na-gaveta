@@ -79,7 +79,8 @@
     if (st.prefs.visualV !== 2) { if (st.prefs.visual === 'lista') st.prefs.visual = 'lado'; st.prefs.visualV = 2; }
   }
   // lado a lado: jogos e tabela juntos também no celular; lista: uma coluna com abas; cartões: o formato grande
-  const ladoALado = () => st.prefs.visual === 'lado';
+  // (campeonato encerrado: não há jogos para pôr ao lado, e a tabela fica com a largura toda)
+  const ladoALado = () => st.prefs.visual === 'lado' && !acabou();
   function salvarPrefs() { saveJson(KEY.prefs, st.prefs); }
   function salvarPlacares() {
     if (st.compartilhado) return;            // olhando um cenário de outra pessoa: não grava por cima do seu
@@ -186,6 +187,9 @@
 
   // ================================================================== ajudantes
   const restantes = () => st.L.jogos.filter((j) => !j.feito);
+  // pontos corridos encerrados (sem playoff): a tela vira o resumo da temporada, sem nada a preencher
+  const acabou = () => !!(st.L && !restantes().length && !modoPO());
+  const escondida = () => st.prefs.esconder && !acabou();
   const placares = () => st.compartilhado || st.p;
   const alvoPlacares = () => st.compartilhado || st.p;
   const placarDe = (j) => window.TNGCore.placarDe(j, placares());
@@ -246,6 +250,8 @@
     if (modoPO()) { montarPO(); return; }
     const meu = st.meu;
     const faltam = restantes().length;
+    const fim = acabou();
+    if (fim && st.aba === 'jogos' && !st.abaTocada) st.aba = 'tabela';      // o que há para ver é a tabela
     const opcoes = st.L.times.slice().sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR')).map((t) =>
       '<option value="' + esc(t.slug) + '"' + (meu && meu.i === t.i ? ' selected' : '') + '>' + esc(nome(t)) + '</option>').join('');
     v.innerHTML =
@@ -262,22 +268,23 @@
       '<button type="button" class="btn quad so-cel" data-a="mais" aria-expanded="false" aria-controls="sim-mais" aria-label="Mais opções">' + ICON.mais + '</button>' +
       '<div class="sim-mais" id="sim-mais">' +
       '<button class="link-btn mais-pc" data-a="partilhar">' + ICON.partilha + 'Compartilhar</button>' +
-      '<button class="link-btn" data-a="salvar-cen">' + ICON.salvar + 'Salvar cenário</button>' +
-      '<button class="link-btn" data-a="cenarios">' + ICON.pasta + 'Cenários</button>' +
+      (fim ? '' : '<button class="link-btn" data-a="salvar-cen">' + ICON.salvar + 'Salvar cenário</button>' +
+        '<button class="link-btn" data-a="cenarios">' + ICON.pasta + 'Cenários</button>') +
       '<a class="link-btn so-cel" href="#/estatisticas">' + ICON.revela + 'Estatísticas</a>' +
-      '<div class="vis-sel" role="group" aria-label="Como ver os jogos"><span>Ver</span>' +
-      [['lado', 'Jogos + tabela'], ['lista', 'Lista'], ['cartoes', 'Cartões']].map(([k, n]) =>
-        '<button type="button" data-vis="' + k + '" aria-pressed="' + (st.prefs.visual === k) + '">' + n + '</button>').join('') + '</div>' +
+      (fim ? '' : '<div class="vis-sel" role="group" aria-label="Como ver os jogos"><span>Ver</span>' +
+        [['lado', 'Jogos + tabela'], ['lista', 'Lista'], ['cartoes', 'Cartões']].map(([k, n]) =>
+          '<button type="button" data-vis="' + k + '" aria-pressed="' + (st.prefs.visual === k) + '">' + n + '</button>').join('') + '</div>') +
       '</div></div>' +
       '<div class="seg seg-cel" role="tablist" aria-label="Partes do simulador">' +
-      (!ladoALado() ? [['jogos', 'Jogos'], ['tabela', 'Tabela'], ['chances', meu ? 'Precisa' : 'Chances']]
+      (fim ? [['tabela', 'Tabela'], ['jogos', 'Jogos'], ['chances', meu ? 'Como terminou' : 'Chances']]
+        : !ladoALado() ? [['jogos', 'Jogos'], ['tabela', 'Tabela'], ['chances', meu ? 'Precisa' : 'Chances']]
         : [['jogos', 'Jogos e tabela'], ['chances', meu ? 'O que precisa' : 'Chances']]).map(([k, n]) =>
         '<button role="tab" data-aba="' + k + '" aria-selected="' + (st.aba === k || (k === 'jogos' && st.aba === 'tabela' && ladoALado())) + '">' + n + '</button>').join('') + '</div>' +
       '<div id="meu-topo"></div>' +
       '<div class="sim-cols' + (st.prefs.visual === 'cartoes' ? '' : ' compacto') + (ladoALado() ? ' lado' : '') + '" data-aba="' + st.aba + '">' +
-      '<section class="col-jogos" aria-label="Jogos que faltam" id="col-jogos"></section>' +
+      '<section class="col-jogos" aria-label="' + (fim ? 'Jogos disputados' : 'Jogos que faltam') + '" id="col-jogos"></section>' +
       '<section class="col-lado" id="col-lado"><div class="seg seg-lado" role="tablist" aria-label="Tabela ou chances">' +
-      [['tabela', 'Classificação'], ['chances', meu ? 'O que ' + o_(meu) + ' precisa' : 'Chances']].map(([k, n]) =>
+      [['tabela', 'Classificação'], ['chances', !meu ? 'Chances' : fim ? 'Como ' + o_(meu) + ' terminou' : 'O que ' + o_(meu) + ' precisa']].map(([k, n]) =>
         '<button role="tab" data-aba="' + k + '" aria-selected="' + (st.aba === k || (k === 'tabela' && st.aba === 'jogos')) + '">' + esc(n) + '</button>').join('') +
       '</div><div id="painel-tabela"></div><div id="painel-chances"></div></section></div>' +
       '<div class="barra-revelar" id="barra-revelar" hidden><button class="btn primario" data-a="revelar">' + ICON.revela + 'Revelar a tabela final</button></div>';
@@ -313,7 +320,7 @@
     const el = st.view && st.view.querySelector('#resumo'), frase = st.view && st.view.querySelector('#sim-frase');
     if (!el) return;
     const tot = restantes().length, feitos = restantes().filter((j) => placarDe(j)).length;
-    if (st.prefs.esconder) {
+    if (escondida()) {
       el.innerHTML = '<div class="rs-oculto"><b>?</b><span>Tabela escondida. Sem espiar.</span></div>';
       if (frase) frase.innerHTML = feitos < tot ? 'Faltam <b class="num">' + (tot - feitos) + '</b> placares. Preencha tudo e revele a tabela, time a time.' : 'Tudo preenchido. Hora da revelação!';
       resumoAntes = '';
@@ -321,7 +328,9 @@
     }
     const tab = tabelaAtual(), lider = st.L.times[tab[0].i], fim = !tot || feitos === tot;
     const lib = st.regras.zonas.find((z) => z.id === 'lib'), rb = st.regras.zonas.find((z) => z.id === 'rb');
-    const g = tab.slice(1, lib ? lib.ate : 4), z = rb ? tab.slice(rb.de - 1, rb.ate) : [];
+    // as faixas da própria tabela (vagas que descem com os campeões das copas), não só a faixa fixa
+    const zsR = window.TNGCore.zonasTab(st.L, tab);
+    const g = lib ? tab.slice(1).filter((x) => zsR[x.pos - 1] === 'lib') : tab.slice(1, 4), z = rb ? tab.slice(rb.de - 1, rb.ate) : [];
     // muitos eliminados (Champions: 12): mostra os 6 mais perto do corte e o resto num "+6"
     const zMostra = z.length > 6 ? z.slice(0, 6) : z;
     const placa = (x) => '<span class="rs-placa" title="' + esc(nome(st.L.times[x.i])) + '">' + crest(st.L.times[x.i]) + '</span>';
@@ -331,10 +340,10 @@
           : feitos ? 'Com os seus palpites, <b>' + esc(o_(lider)) + '</b> lidera. Faltam <b class="num">' + (tot - feitos) + '</b> placares.'
             : 'Faltam <b class="num">' + tot + '</b> jogos. Chute os placares e veja como termina a tabela.';
     }
-    el.innerHTML = '<div class="rs-lider"><small>' + (fim && tot ? campeaoCurto(lider) + ' na sua simulação' : feitos ? 'Líder com os seus palpites' : 'Líder hoje') + '</small>' +
+    el.innerHTML = '<div class="rs-lider"><small>' + (!tot ? campeaoCurto(lider) : fim ? campeaoCurto(lider) + ' na sua simulação' : feitos ? 'Líder com os seus palpites' : 'Líder hoje') + '</small>' +
       '<div class="rs-time"><span class="rs-placa g">' + crestHD(lider) + '</span><div><b>' + esc(nome(lider)) + '</b><span class="num">' + tab[0].pts + ' pontos</span></div></div></div>' +
       '<div class="rs-grupos"><div><small><i style="background:var(--z-lib)"></i>' + esc(st.regras.rotulo_grupo || 'Também na Libertadores') + '</small><div class="rs-crs">' + g.map(placa).join('') + '</div></div>' +
-      '<div><small><i style="background:var(--z-rb)"></i>' + quedaRot(fim && tot ? 1 : 0) + '</small><div class="rs-crs">' + zMostra.map(placa).join('') + (z.length > zMostra.length ? '<span class="rs-mais">+' + (z.length - zMostra.length) + '</span>' : '') + '</div></div></div>';
+      '<div><small><i style="background:var(--z-rb)"></i>' + quedaRot(fim ? 1 : 0) + '</small><div class="rs-crs">' + zMostra.map(placa).join('') + (z.length > zMostra.length ? '<span class="rs-mais">+' + (z.length - zMostra.length) + '</span>' : '') + '</div></div></div>';
     const chave = [tab[0].i].concat(g.map((x) => x.i), z.map((x) => x.i)).join();
     if (resumoAntes && chave !== resumoAntes && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && el.animate) {
       el.querySelectorAll('.rs-placa').forEach((c, k) => c.animate([{ transform: 'scale(.9)', opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: k * 25, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
@@ -361,8 +370,8 @@
     if (meu && st.soMeus) lista = lista.filter((j) => j.h === meu.i || j.a === meu.i);
     const feitos = restantes().filter((j) => placarDe(j)).length;
     const gs = grupos(lista);
-    let html = '<div class="progresso"><div class="prog-txt"><b class="num">' + feitos + '</b> de <span class="num">' + total + '</span> ' + (total === 1 ? 'jogo' : 'jogos') + ' com placar</div>' +
-      '<div class="prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + feitos + '" aria-label="Jogos preenchidos"><i style="width:' + (total ? (100 * feitos / total) : 100) + '%"></i></div>' + '<button class="reiniciar" data-a="limpar"' + (feitos ? '' : ' hidden') + '>' + ICON.lixo + 'Reiniciar placares</button>' + '</div>';
+    let html = !total ? '' : '<div class="progresso"><div class="prog-txt"><b class="num">' + feitos + '</b> de <span class="num">' + total + '</span> ' + (total === 1 ? 'jogo' : 'jogos') + ' com placar</div>' +
+      '<div class="prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + feitos + '" aria-label="Jogos preenchidos"><i style="width:' + (100 * feitos / total) + '%"></i></div>' + '<button class="reiniciar" data-a="limpar"' + (feitos ? '' : ' hidden') + '>' + ICON.lixo + 'Reiniciar placares</button>' + '</div>';
     let heroi = '';
     if (meu) {
       // cartão do time na cor do clube, com a situação real de hoje
@@ -371,8 +380,8 @@
       const f5 = window.TNGCore.forma(st.L, {}, meu.i, 5);
       const NOME_F = { V: 'vitória', E: 'empate', D: 'derrota' };
       heroi += '<div class="meu-heroi" style="--clube:' + corDo(meu) + '"><span class="rs-placa g">' + crestHD(meu) + '</span><div class="mh-txt"><b>' + esc(nome(meu)) + '</b>' +
-        '<dl><div><dt>Hoje</dt><dd class="num">' + real.pos + 'º</dd></div><div><dt>Pontos</dt><dd class="num">' + real.pts + '</dd></div>' +
-        '<div><dt>Faltam</dt><dd class="num">' + jogosMeu + '<span class="mh-u">' + (jogosMeu === 1 ? ' jogo' : ' jogos') + '</span></dd></div><div><dt>Em disputa</dt><dd class="num">' + (3 * jogosMeu) + ' pts</dd></div>' +
+        '<dl><div><dt>' + (acabou() ? 'Terminou' : 'Hoje') + '</dt><dd class="num">' + real.pos + 'º</dd></div><div><dt>Pontos</dt><dd class="num">' + real.pts + '</dd></div>' +
+        (acabou() ? '' : '<div><dt>Faltam</dt><dd class="num">' + jogosMeu + '<span class="mh-u">' + (jogosMeu === 1 ? ' jogo' : ' jogos') + '</span></dd></div><div><dt>Em disputa</dt><dd class="num">' + (3 * jogosMeu) + ' pts</dd></div>') +
         '<div><dt>Últimos 5</dt><dd><span class="forma" role="img" aria-label="' + f5.map((r) => NOME_F[r]).join(', ') + '">' + f5.map((r) => '<i class="' + r + '"></i>').join('') + '</span></dd></div></dl>' +
         '<span id="meu-resumo"></span></div>' +
         '<div class="meu-acoes">' +
@@ -536,7 +545,8 @@
     const tab = tabelaAtual(), x = tab.find((q) => q.i === st.meu.i);
     const jogos = restantes().filter((j) => j.h === st.meu.i || j.a === st.meu.i);
     const meus = jogos.filter((j) => placarDe(j)).length;
-    el.textContent = (st.prefs.esconder || !meus ? '' : 'Com os seus palpites: ' + x.pos + 'º lugar, ' + x.pts + ' pontos, ') + meus + ' de ' + jogos.length + (jogos.length === 1 ? ' jogo preenchido' : ' jogos preenchidos');
+    if (!jogos.length) { el.textContent = ''; return; }
+    el.textContent = (escondida() || !meus ? '' : 'Com os seus palpites: ' + x.pos + 'º lugar, ' + x.pts + ' pontos, ') + meus + ' de ' + jogos.length + (jogos.length === 1 ? ' jogo preenchido' : ' jogos preenchidos');
   }
 
   // ---------------------------------------------------------------- tabela
@@ -544,13 +554,13 @@
     const el = st.view.querySelector('#painel-tabela');
     const faltam = restantes().filter((j) => !placarDe(j)).length;
     const X = xgDaTabela(), porXg = !!X && st.prefs.tabela === 'xg';
-    let html = '<div class="sec-title"><h2>Classificação</h2>' + (porXg ? '' : '<button class="link-btn" data-a="esconder" aria-pressed="' + st.prefs.esconder + '">' +
+    let html = '<div class="sec-title"><h2>Classificação</h2>' + (porXg || acabou() ? '' : '<button class="link-btn" data-a="esconder" aria-pressed="' + st.prefs.esconder + '">' +
       (st.prefs.esconder ? ICON.olho + 'Mostrar' : ICON.olhoX + 'Esconder até o fim') + '</button>') + '</div>';
     if (X) html += '<div class="vis-sel tab-modo" role="group" aria-label="Ordenar a classificação"><span>Por</span>' +
       [['pts', 'Pontos'], ['xg', 'xG']].map(([k, n]) => '<button type="button" data-a="tab-modo" data-m="' + k + '" aria-pressed="' + ((k === 'xg') === porXg) + '">' + n + '</button>').join('') + '</div>';
     if (porXg) {
       html += xgTabelaHtml(X);
-    } else if (st.prefs.esconder) {
+    } else if (escondida()) {
       // escondida, "Simular o que falta" continua aqui: sorteia os placares sem mostrar a tabela,
       // e a revelação fica para quando o torcedor quiser (sem spoiler)
       html += '<div class="capa"><div class="capa-in"><b>A tabela está escondida</b><span>' +
@@ -560,7 +570,8 @@
           : '<button class="btn primario" data-a="revelar">' + ICON.revela + 'Revelar a tabela final</button>') + '</div></div>';
     } else {
       // "Simular" fica em cima da tabela (que acompanha a rolagem), com ou sem time escolhido
-      html += '<button class="btn primario sim-outros" data-a="simular">' + ICON.play + 'Simular o que falta</button>';
+      html += acabou() ? '<button class="btn primario sim-outros" data-a="revelar">' + ICON.revela + 'Revelar a tabela final</button>'
+        : '<button class="btn primario sim-outros" data-a="simular">' + ICON.play + 'Simular o que falta</button>';
       html += tabelaHtml(tabelaAtual(), { destaque: st.meu && st.meu.i, delta: true });
     }
     // as linhas que mudam de lugar deslizam até o novo lugar, e os pontos contam (FLIP)
@@ -641,14 +652,15 @@
         '<td class="hide-s">' + x.gp + '</td><td class="hide-s">' + x.gc + '</td><td class="sg">' + (x.sg > 0 ? '+' : '') + x.sg + '</td>' +
         '<td class="hide-s ult"><span class="forma" role="img" aria-label="Últimos jogos: ' + fm.map((r) => NOME_FORMA[r]).join(', ') + '">' + fm.map((r) => '<i class="' + r + '"></i>').join('') + '</span></td></tr>';
     }).join('');
-    return '<div class="tbl-box"><table class="tbl"><caption class="sr">Classificação com os seus placares</caption><thead><tr>' +
+    return '<div class="tbl-box"><table class="tbl"><caption class="sr">' + (restantes().length ? 'Classificação com os seus placares' : 'Classificação final') + '</caption><thead><tr>' +
       '<th class="t" colspan="2" scope="col">Time</th><th scope="col"><abbr title="Pontos">P</abbr></th><th scope="col"><abbr title="Jogos">J</abbr></th>' +
       '<th class="hide-s" scope="col"><abbr title="Vitórias">V</abbr></th><th class="hide-s" scope="col"><abbr title="Empates">E</abbr></th><th class="hide-s" scope="col"><abbr title="Derrotas">D</abbr></th>' +
       '<th class="hide-s" scope="col"><abbr title="Gols pró">GP</abbr></th><th class="hide-s" scope="col"><abbr title="Gols contra">GC</abbr></th>' +
       '<th scope="col"><abbr title="Saldo de gols">SG</abbr></th><th class="hide-s" scope="col">Últimos</th></tr></thead><tbody>' + linhas + '</tbody></table></div>' +
       '<div class="legenda">' + st.regras.zonas.map((z) => '<span style="--zc:var(--z-' + z.id + ')"><i></i>' + esc(z.nome) + '</span>').join('') +
       (st.regras.copa ? '<span><em>' + esc(st.regras.copa.nota) + '</em></span>' : st.regras.zonas_provisorias ? '<span><em>as vagas podem mudar com os campeões das copas</em></span>' : '') + '</div>' +
-      '<p class="nota">Desempate: vitórias, saldo, gols pró e confronto direto. A ESPN não informa cartões; depois do confronto direto, vale o sorteio. ▲▼: mudança em relação à tabela atual.</p>';
+      '<p class="nota">Desempate: vitórias, saldo, gols pró e confronto direto. ' + (st.L.oficial ? 'Quem empata em tudo isso fica na ordem da classificação final da ESPN (cartões).' : 'A ESPN não informa cartões; depois do confronto direto, vale o sorteio.') +
+      (restantes().length ? ' ▲▼: mudança em relação à tabela atual.' : '') + '</p>';
   }
 
   function atualizarBarraRevelar() {
@@ -763,7 +775,7 @@
     clearTimeout(tChances);
     tChances = setTimeout(() => {
       if (!st.view) return;
-      if (st.meu) { pedirPrecisa(); return; }
+      if (st.meu) { if (acabou()) desenharChances(); else pedirPrecisa(); return; }
       if (st.chancesVersao === st.versao) return;
       const versao = st.versao;
       mostrarProgresso(0);
@@ -783,10 +795,11 @@
   function desenharChances() {
     const el = st.view && st.view.querySelector('#painel-chances');
     if (!el) return;
-    if (st.meu) { desenharPrecisa(el); return; }
+    if (st.meu) { if (acabou()) desenharFim(el); else desenharPrecisa(el); return; }
     const N = st.prefs.N;
     const sel = '<select data-a="n" aria-label="Número de simulações">' + [1000, 10000, 50000].map((n) => '<option value="' + n + '"' + (n === N ? ' selected' : '') + '>' + n.toLocaleString('pt-BR') + '</option>').join('') + '</select>';
-    let html = '<div class="sec-title"><h2>Chances</h2><small>em ' + sel + ' simulações</small></div>' +
+    const fim = acabou();
+    let html = '<div class="sec-title"><h2>Chances</h2><small>' + (fim ? 'campeonato encerrado' : 'em ' + sel + ' simulações') + '</small></div>' +
       '<div class="prog-fina" id="chances-prog"' + (st.chancesVersao === st.versao ? ' hidden' : '') + '><i></i></div>';
     if (!st.chances) {
       html += '<p class="nota">Calculando…</p>';
@@ -799,7 +812,7 @@
           return '<tr data-t="' + c.i + '" tabindex="0" aria-expanded="false"><th scope="row" class="t"><div>' + crest(t) + '<span>' + esc(nome(t)) + '</span></div></th>' +
             '<td>' + pct(c.titulo) + '</td>' + colunas().map((k) => '<td' + (k.zonas.indexOf('rb') >= 0 ? ' class="queda"' : '') + '>' + pct(k.zonas.reduce((s, z) => s + (c[z] || 0), 0)) + '</td>').join('') + '</tr>';
         }).join('') + '</tbody></table></div>' +
-        '<p class="nota">Cada simulação sorteia os placares que faltam pelas probabilidades, respeitando os que você preencheu. Toque num time para ver em que posições ele costuma terminar.</p>';
+        '<p class="nota">' + (fim ? 'Não falta jogo: 100% marca onde cada time ficou, pelas faixas de hoje.' : 'Cada simulação sorteia os placares que faltam pelas probabilidades, respeitando os que você preencheu. Toque num time para ver em que posições ele costuma terminar.') + '</p>';
     }
     el.innerHTML = html;
   }
@@ -878,6 +891,21 @@
     });
     html += '<p class="nota">As condições valem para quaisquer resultados dos outros jogos (vitória, empate ou derrota em cada um). Os números grandes são a chance em 8.000 simulações.</p>';
     el.innerHTML = html;
+  }
+
+  // campeonato encerrado: no lugar do "o que precisa", onde o time ficou. A faixa é a mesma que pinta
+  // a tabela (zonasTab: campeões das copas e finalista da Copa do Brasil já descontados)
+  function desenharFim(el) {
+    const t = st.meu, tab = tabelaReal(), x = tab.find((q) => q.i === t.i);
+    const z = window.TNGCore.zonasTab(st.L, tab)[x.pos - 1], zona = z && st.regras.zonas.find((q) => q.id === z);
+    const campeao = x.pos === 1 && !prim();
+    const txt = campeao ? campeaoCurto(t) + '.'
+      : z === 'rb' ? (st.regras.rotulo_queda ? quedaRot(2) : art(t) === 'a' ? 'Rebaixada' : 'Rebaixado') + '.'
+        : zona ? 'Faixa: ' + zona.nome + '.' : 'Ficou fora das faixas de vaga e de queda.';
+    el.innerHTML = '<div class="sec-title"><h2>Como ' + esc(o_(t)) + ' terminou</h2><small>campeonato encerrado</small></div>' +
+      '<p class="garante ' + (z === 'rb' ? 'nao' : 'sim') + '"><b>' + x.pos + 'º lugar, ' + x.pts + (x.pts === 1 ? ' ponto' : ' pontos') + '.</b> ' + esc(txt) + '</p>' +
+      '<p class="nota">' + x.v + (x.v === 1 ? ' vitória, ' : ' vitórias, ') + x.e + (x.e === 1 ? ' empate e ' : ' empates e ') + x.d + (x.d === 1 ? ' derrota' : ' derrotas') + ', saldo de ' + (x.sg > 0 ? '+' : '') + x.sg + '.' +
+      (st.regras.copa ? ' ' + esc(Cap(st.regras.copa.nota)) + '.' : '') + '</p>';
   }
 
   // só os jogos que podem mexer na fronteira daquele objetivo: os do time e os de rivais que podem
@@ -1200,6 +1228,7 @@
   function textoPartilha() {
     if (modoPO()) return textoPO();
     const tab = tabelaAtual(), camp = st.L.times[tab[0].i];
+    if (acabou()) return 'A tabela final ' + (ehSerieA() ? 'do Brasileirão 2026' : 'da competição ' + st.comp.rotulo) + ': ' + o_(camp) + ' ' + campeaoFrase(camp) + '. Veja:';
     return 'Na minha simulação ' + (ehSerieA() ? 'do Brasileirão 2026' : 'da competição ' + st.comp.rotulo) + ', ' + o_(camp) + ' ' + campeaoFrase(camp) + '. Faça a sua:';
   }
 
@@ -1207,16 +1236,17 @@
     if (modoPO()) { abrirCompartilharPO(); return; }
     const url = linkCenario();
     const n = Object.keys(placares()).length;
-    const corpo = T.janela('Compartilhar', '<p class="nota">' + (n ? 'O link leva os seus ' + n + ' placares: quem abrir vê exatamente este cenário, e pode revelar a tabela.' : 'Você ainda não preencheu nenhum placar. O link abre o simulador do começo.') + '</p>' +
+    const fim = acabou();
+    const corpo = T.janela('Compartilhar', '<p class="nota">' + (n ? 'O link leva os seus ' + n + ' placares: quem abrir vê exatamente este cenário, e pode revelar a tabela.' : fim ? 'O campeonato terminou: o link abre a tabela final.' : 'Você ainda não preencheu nenhum placar. O link abre o simulador do começo.') + '</p>' +
       '<div class="link-linha"><input readonly value="' + esc(url) + '" aria-label="Link do cenário"><button class="btn" data-j="copiar">Copiar</button></div>' +
       '<div class="j-acoes"><a class="btn" href="https://wa.me/?text=' + encodeURIComponent(textoPartilha() + '\n' + url) + '" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>' +
       (T.ARTIFACT && n ? '<p class="nota">Nesta prévia, o link abre o simulador, mas não leva os seus placares. Para mostrar o seu cenário, mande a imagem.</p>' : '') +
       '<h3 class="j-sub">Imagens prontas</h3>' +
       (n ? '<div class="j-acoes"><button class="btn primario" data-j="img-todas">' + ICON.partilha + 'Enviar as duas imagens</button></div>' : '') +
-      '<div class="j-acoes"><button class="btn' + (n ? '' : ' primario') + '" data-j="img-tabela">Tabela final (feed)</button><button class="btn" data-j="img-jogos"' + (n ? '' : ' disabled') + '>Os meus placares (stories)</button></div>' +
+      '<div class="j-acoes"><button class="btn' + (n ? '' : ' primario') + '" data-j="img-tabela">Tabela final (feed)</button>' + (fim ? '' : '<button class="btn" data-j="img-jogos"' + (n ? '' : ' disabled') + '>Os meus placares (stories)</button>') + '</div>' +
       '<div class="j-acoes"><button class="btn" data-j="gif">GIF da tabela batendo</button></div>' +
       '<div class="previa" id="previa"></div>' +
-      (T.criador() ? '<h3 class="j-sub">Vídeo (modo criador)</h3><p class="nota">A tabela mudando placar a placar. Em 2x fica com cerca de ' + Math.round((1.6 + 4.2 + n * Math.min(1.5, Math.max(0.6, 34 / Math.max(1, n)))) / 2) + ' segundos.</p>' +
+      (T.criador() && !fim ? '<h3 class="j-sub">Vídeo (modo criador)</h3><p class="nota">A tabela mudando placar a placar. Em 2x fica com cerca de ' + Math.round((1.6 + 4.2 + n * Math.min(1.5, Math.max(0.6, 34 / Math.max(1, n)))) / 2) + ' segundos.</p>' +
         '<div class="j-acoes"><button class="btn primario" data-j="video2"' + (n ? '' : ' disabled') + '>Vídeo 2x</button><button class="btn" data-j="video"' + (n ? '' : ' disabled') + '>Vídeo 1x</button></div>' : ''));
     corpo.addEventListener('click', (e) => {
       const b = e.target.closest('[data-j]');
@@ -1241,7 +1271,8 @@
       return Promise.all([S.fontes()].concat(ts.map((t) => S.imagem('midia/escudos/hd/' + t.escudo + '.webp')))).then((res) => {
         const esc_ = res.slice(1), W = 1080, H = 1350, c = S.canvas(W, H), ctx = c.getContext('2d');
         const algum = cs.some((q) => placarDe(q.ida) || placarDe(q.volta));
-        S.moldura(ctx, W, H, 'Playoff do acesso', st.comp.rotulo + (algum ? ', na minha simulação' : ', chances de subir'));
+        const fim = poEncerrado(cs);
+        S.moldura(ctx, W, H, 'Playoff do acesso', st.comp.rotulo + (fim ? ', resultado' : algum ? ', na minha simulação' : ', chances de subir'));
         const rot = (t, x, y, tam, cor, al) => { ctx.textAlign = al || 'left'; ctx.fillStyle = cor; ctx.font = t[1]; ctx.fillText(t[0], x, y); };
         cs.forEach((q, k) => {
           const y0 = 340 + k * 450, B = st.L.times[q.melhor], W2 = st.L.times[q.pior];
@@ -1255,7 +1286,7 @@
             S.escudoPlaca(ctx, img, 64, y + 6, 36);
             ctx.textAlign = 'left'; ctx.fillStyle = '#f4f6fb'; ctx.font = '800 36px "Archivo Largo"';
             ctx.fillText(nome(t), 150, y + 40, 400);
-            if (m) { ctx.font = '700 22px Archivo'; ctx.fillStyle = S.COR.giz; ctx.fillText('joga pelo empate', 150, y + 70); }
+            if (m && !fim) { ctx.font = '700 22px Archivo'; ctx.fillStyle = S.COR.giz; ctx.fillText('joga pelo empate', 150, y + 70); }
             const txt = q.decidido ? (sobe >= 1 ? 'sobe' : '–') : pctPO(sobe);
             ctx.textAlign = 'right'; ctx.font = '900 54px "Archivo Largo"';
             if (q.decidido && sobe >= 1) { ctx.fillStyle = S.COR.giz; ctx.fillRect(W - 250 - ctx.measureText(txt).width - 14, y + 2, ctx.measureText(txt).width + 28, 70); ctx.fillStyle = S.COR.fundo; }
@@ -1276,7 +1307,8 @@
             ctx.restore(); x += w;
           });
           ctx.textAlign = 'left'; ctx.font = '600 24px Archivo'; ctx.fillStyle = 'rgba(244,246,251,.85)';
-          ctx.fillText(pctPO(q.venceAgregado) + ' ' + nome(B) + ' vence, ' + pctPO(q.empateAgregado) + ' empate no agregado (sobe ' + nome(B) + '), ' + pctPO(q.perdeAgregado) + ' ' + nome(W2), bx, by + 66, bw);
+          ctx.fillText(fim ? 'Agregado: ' + nome(B) + ' ' + q.agregado[0] + ' × ' + q.agregado[1] + ' ' + nome(W2)
+            : pctPO(q.venceAgregado) + ' ' + nome(B) + ' vence, ' + pctPO(q.empateAgregado) + ' empate no agregado (sobe ' + nome(B) + '), ' + pctPO(q.perdeAgregado) + ' ' + nome(W2), bx, by + 66, bw);
         });
         return entregar(c, 'playoff-' + st.comp.id + '.png', previa);
       });
@@ -1378,7 +1410,7 @@
         const escudos = res.slice(1);
         const W = 1080, H = 1350, c = S.canvas(W, H), ctx = c.getContext('2d');
         const n = Object.keys(placares()).length;
-        S.moldura(ctx, W, H, 'Minha tabela final', st.comp.rotulo + (n ? ', ' + n + (n === 1 ? ' placar simulado' : ' placares simulados') : ''));
+        S.moldura(ctx, W, H, acabou() ? 'Tabela final' : 'Minha tabela final', st.comp.rotulo + (n ? ', ' + n + (n === 1 ? ' placar simulado' : ' placares simulados') : ''));
         linhasTabela(ctx, W, tab, escudos);
         return entregar(c, 'tabela-final-' + st.comp.id + '.png', previa);
       });
@@ -1582,7 +1614,7 @@
       const ir = e.target.closest('[data-ir]');
       if (ir) { e.preventDefault(); const alvo = v.querySelector('#g-' + ir.dataset.ir); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const aba = e.target.closest('button[data-aba]');   // (o contêiner .sim-cols também tem data-aba)
-      if (aba) { trocarAba(aba.dataset.aba); return; }
+      if (aba) { st.abaTocada = true; trocarAba(aba.dataset.aba); return; }
       const vis = e.target.closest('[data-vis]');
       if (vis) {
         st.prefs.visual = vis.dataset.vis; salvarPrefs();
@@ -1735,34 +1767,38 @@
     return st.L.jogos.find((x) => x.chave === chave) || (/^po-/.test(chave) ? pernasPO().find((x) => x.chave === chave) : null) || null;
   }
   const doMeu = (c) => !!(st.meu && (c.melhor === st.meu.i || c.pior === st.meu.i));
+  const poEncerrado = (cs) => cs.every((c) => c.ida.feito && c.volta.feito);   // placares de verdade, não palpites
+  const quemSobe = (c) => st.L.times[c.sobeMelhor >= c.sobePior ? c.melhor : c.pior];
 
   function montarPO() {
     const v = st.view, cs = calcPO(), tab = tabelaReal(), meu = st.meu, po = st.regras.playoff;
     const subiram = tab.slice(0, 2).map((x) => st.L.times[x.i]);
     const ordem = cs.slice().sort((a, b) => doMeu(b) - doMeu(a));      // o confronto do meu time primeiro
     const fora = meu && !cs.some(doMeu) ? tab.find((x) => x.i === meu.i) : null;
+    const fim = poEncerrado(cs);
     const opcoes = st.L.times.slice().sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR')).map((t) =>
       '<option value="' + esc(t.slug) + '"' + (meu && meu.i === t.i ? ' selected' : '') + '>' + esc(nome(t)) + '</option>').join('');
     v.innerHTML =
       '<div class="sim-topo"><div class="page-head">' + seletorComp() +
       '<h1>' + esc(po.nome || 'Playoff') + '</h1>' +
-      '<p id="sim-frase">' + esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' já subiram. As outras duas vagas saem em ida e volta, sem pênalti: <b>empatou no agregado, sobe a melhor campanha</b>.</p>' +
+      '<p id="sim-frase">' + (fim ? esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' subiram direto. <b>' + esc(nome(quemSobe(cs[0]))) + ' e ' + esc(nome(quemSobe(cs[1]))) + '</b> ficaram com as outras duas vagas no playoff.'
+        : esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' já subiram. As outras duas vagas saem em ida e volta, sem pênalti: <b>empatou no agregado, sobe a melhor campanha</b>.') + '</p>' +
       '<div class="carimbo" id="carimbo" hidden></div></div><div class="resumo" id="resumo" aria-live="polite"></div></div>' +
       (st.compartilhado ? '<div class="faixa"><div><b>Você está vendo o cenário de outra pessoa.</b><span>Os seus placares continuam guardados.</span></div>' +
         '<div class="faixa-acoes"><button class="btn primario" data-a="usar-comp">Usar e editar</button><button class="link-btn" data-a="sair-comp">Voltar ao meu</button></div></div>' : '') +
       '<div class="acoes sim-acoes so-time"><label class="btn sel-time">' + (meu ? crest(meu, 'crest sel-crest') : ICON.escudo) +
       '<select data-a="meu" aria-label="Escolher o meu time"><option value="" disabled hidden' + (meu ? '' : ' selected') + '>Escolher time</option><option value="-">Nenhum</option>' + opcoes + '</select></label>' +
-      '<button class="btn primario" data-a="simular">' + ICON.dado + 'Sortear</button></div>' +
+      (fim ? '' : '<button class="btn primario" data-a="simular">' + ICON.dado + 'Sortear</button>') + '</div>' +
       '<div class="ferr"><button class="link-btn" data-a="partilhar">' + ICON.partilha + 'Compartilhar</button>' +
-      '<button class="link-btn" data-a="limpar">' + ICON.lixo + 'Reiniciar placares</button>' +
+      (fim ? '' : '<button class="link-btn" data-a="limpar">' + ICON.lixo + 'Reiniciar placares</button>') +
       '<a class="link-btn so-estreito" href="#/estatisticas">' + ICON.revela + 'Estatísticas</a></div>' +
-      (fora ? '<p class="nota po-fora">' + esc(Cap(o_(meu))) + ' terminou em ' + fora.pos + 'º e ficou fora do playoff.</p>' : '') +
+      (fora ? '<p class="nota po-fora">' + esc(Cap(o_(meu))) + ' terminou em ' + fora.pos + (fora.pos <= 2 ? 'º e subiu direto.</p>' : 'º e ficou fora do playoff.</p>') : '') +
       '<div class="po-lista">' + ordem.map((c) => confrontoHtml(c, tab)).join('') + '</div>' +
       quedaHtml(tab) +
       '<details class="como"><summary>Tabela final dos pontos corridos</summary>' + tabelaHtml(tab, { destaque: meu && meu.i }) + '</details>' +
-      '<details class="como"><summary>Como as chances são calculadas</summary>' +
-      '<p>Cada jogo tem gols esperados para os dois lados, a partir do ataque e da defesa de cada time no campeonato (em casa e fora), da campanha e da forma recente, como no resto do simulador. A conta cruza todos os placares possíveis da ida com todos os da volta, sem sorteio: sobe quem faz mais gols no agregado e, se empatar, quem terminou na frente na tabela.</p>' +
-      '<p>Os placares que você preenche entram na conta. Preencha a ida para ver o que cada time precisa na volta.</p></details>';
+      (fim ? '' : '<details class="como"><summary>Como as chances são calculadas</summary>' +
+        '<p>Cada jogo tem gols esperados para os dois lados, a partir do ataque e da defesa de cada time no campeonato (em casa e fora), da campanha e da forma recente, como no resto do simulador. A conta cruza todos os placares possíveis da ida com todos os da volta, sem sorteio: sobe quem faz mais gols no agregado e, se empatar, quem terminou na frente na tabela.</p>' +
+        '<p>Os placares que você preenche entram na conta. Preencha a ida para ver o que cada time precisa na volta.</p></details>');
     pintarPO();
   }
 
@@ -1784,7 +1820,7 @@
       return '<div class="po-time' + (st.meu && st.meu.i === t.i ? ' meu' : '') + '" data-lado="' + (melhor ? 'm' : 'p') + '">' +
         '<span class="po-crest">' + crest(t) + '</span>' +
         '<div class="po-nome"><b>' + esc(nome(t)) + '</b><small class="num">' + x.pos + 'º, ' + x.pts + ' pts</small>' +
-        (melhor ? '<span class="po-vant"><i aria-hidden="true"></i>joga pelo empate</span>' : '') + '</div>' +
+        (melhor && !(c.ida.feito && c.volta.feito) ? '<span class="po-vant"><i aria-hidden="true"></i>joga pelo empate</span>' : '') + '</div>' +
         '<b class="po-sobe num" data-f="sobe-' + (melhor ? 'm' : 'p') + '"></b><b class="po-dois num" data-f="dois-' + (melhor ? 'm' : 'p') + '"></b></div>';
     };
     return '<section class="po' + (doMeu(c) ? ' do-meu' : '') + '" data-po="' + c.k + '" aria-labelledby="po-t' + c.k + '">' +
@@ -1828,7 +1864,7 @@
       let situ;
       if (c.decidido) {
         const ag = c.agregado, vence = c.sobeMelhor >= 1 ? B : W;
-        situ = (c.ida.feito && c.volta.feito ? 'Sobe ' : 'Na sua simulação, sobe ') + '<b>' + esc(o_(vence)) + '</b>: agregado ' + esc(nome(B)) + ' ' + ag[0] + ' × ' + ag[1] + ' ' + esc(nome(W)) + (ag[0] === ag[1] ? ', pela melhor campanha.' : '.');
+        situ = (c.ida.feito && c.volta.feito ? 'Subiu ' : 'Na sua simulação, sobe ') + '<b>' + esc(o_(vence)) + '</b>: agregado ' + esc(nome(B)) + ' ' + ag[0] + ' × ' + ag[1] + ' ' + esc(nome(W)) + (ag[0] === ag[1] ? ', pela melhor campanha.' : '.');
       } else if (c.saldoIda != null) situ = fraseVolta(B, W, c.saldoIda);
       else situ = 'Se o agregado empatar, sobe ' + esc(o_(B)) + ', que terminou na frente. ' + esc(Cap(o_(W))) + ' precisa fazer mais gols nos dois jogos.';
       put('situ', situ);
@@ -1850,13 +1886,12 @@
     const placa = (t) => '<span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span>';
     const algum = cs.some((c) => placarDe(c.ida) || placarDe(c.volta));
     const todos = cs.every((c) => c.decidido);
+    const fim = poEncerrado(cs);
     el.innerHTML = '<div class="rs-grupos">' +
-      '<div><small><i style="background:var(--z-lib)"></i>Já subiram</small><div class="rs-crs">' + tab.slice(0, 2).map((x) => placa(st.L.times[x.i])).join('') + '</div></div>' +
-      '<div><small><i style="background:var(--gold)"></i>' + (todos ? 'Sobem na sua simulação' : algum ? 'Favoritos com os seus palpites' : 'Favoritos no playoff') + '</small><div class="rs-crs">' +
-      cs.map((c) => {
-        const m = c.sobeMelhor >= c.sobePior, t = st.L.times[m ? c.melhor : c.pior];
-        return '<span class="rs-fav">' + placa(t) + '<b class="num">' + pctPO(m ? c.sobeMelhor : c.sobePior) + '</b></span>';
-      }).join('') + '</div></div></div>';
+      '<div><small><i style="background:var(--z-lib)"></i>' + (fim ? 'Subiram direto' : 'Já subiram') + '</small><div class="rs-crs">' + tab.slice(0, 2).map((x) => placa(st.L.times[x.i])).join('') + '</div></div>' +
+      '<div><small><i style="background:var(--gold)"></i>' + (fim ? 'Subiram no playoff' : todos ? 'Sobem na sua simulação' : algum ? 'Favoritos com os seus palpites' : 'Favoritos no playoff') + '</small><div class="rs-crs">' +
+      cs.map((c) => (fim ? placa(quemSobe(c))
+        : '<span class="rs-fav">' + placa(quemSobe(c)) + '<b class="num">' + pctPO(Math.max(c.sobeMelhor, c.sobePior)) + '</b></span>')).join('') + '</div></div></div>';
   }
 
   function simularPO() {
@@ -1895,13 +1930,14 @@
     return out;
   }
   function textoPO() {
-    const cs = calcPO(), quem = (c) => st.L.times[c.sobeMelhor >= c.sobePior ? c.melhor : c.pior];
+    const cs = calcPO(), quem = quemSobe;
+    if (poEncerrado(cs)) return 'Playoff da ' + st.comp.curto + ' encerrado: ' + o_(quem(cs[0])) + ' e ' + o_(quem(cs[1])) + ' subiram. Veja:';
     if (cs.every((c) => c.decidido)) return 'Na minha simulação do playoff da ' + st.comp.curto + ', sobem ' + o_(quem(cs[0])) + ' e ' + o_(quem(cs[1])) + '. Faça a sua:';
     return 'Playoff da ' + st.comp.curto + ' no Tapa na Gaveta: ' + cs.map((c) => o_(quem(c)) + ' sobe em ' + pctPO(Math.max(c.sobeMelhor, c.sobePior))).join(' e ') + ' das simulações. Faça a sua:';
   }
   function abrirCompartilharPO() {
     const url = linkPO(), n = pernasPO().filter((j) => !j.feito && placares()[j.chave]).length;
-    const corpo = T.janela('Compartilhar', '<p class="nota">' + (n ? 'O link leva os seus ' + n + (n === 1 ? ' placar' : ' placares') + ' do playoff: quem abrir vê quem sobe na sua simulação.' : 'O link abre o playoff com as chances de cada time.') + '</p>' +
+    const corpo = T.janela('Compartilhar', '<p class="nota">' + (n ? 'O link leva os seus ' + n + (n === 1 ? ' placar' : ' placares') + ' do playoff: quem abrir vê quem sobe na sua simulação.' : poEncerrado(calcPO()) ? 'O link abre o resultado do playoff.' : 'O link abre o playoff com as chances de cada time.') + '</p>' +
       '<div class="link-linha"><input readonly value="' + esc(url) + '" aria-label="Link do cenário"><button class="btn" data-j="copiar">Copiar</button></div>' +
       '<div class="j-acoes"><a class="btn" href="https://wa.me/?text=' + encodeURIComponent(textoPO() + '\n' + url) + '" target="_blank" rel="noopener">Enviar no WhatsApp</a></div>' +
       '<h3 class="j-sub">Imagem pronta</h3><div class="j-acoes"><button class="btn primario" data-j="img-po">Imagem do playoff (feed)</button></div><div class="previa" id="previa"></div>');
@@ -1967,6 +2003,7 @@
         st.meu = timeSlug ? timePorSlug(timeSlug) : null;
         if (timeSlug && !st.meu) aviso('Não achei esse time; mostrando o campeonato inteiro');
         st.compartilhado = null;
+        st.abaTocada = false;
         if (ctx.po != null && modoPO()) {
           const dec = lerLinkPO(ctx.po);
           if (dec) st.compartilhado = dec; else aviso('Esse link de cenário está incompleto');
