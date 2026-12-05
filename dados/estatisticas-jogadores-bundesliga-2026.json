@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T10:35:18",
+ "atualizado": "2026-12-05T02:49:44",
  "artilheiros": [
   {
    "nome": "Niclas Füllkrug",
@@ -618,6 +618,12 @@
    "n": 10
   },
   {
+   "nome": "Michael Olise",
+   "time": "132",
+   "escudo": "bayern",
+   "n": 7
+  },
+  {
    "nome": "Phillip Tietz",
    "time": "2950",
    "escudo": "mainz",
@@ -651,12 +657,6 @@
    "nome": "Jonathan Burkardt",
    "time": "125",
    "escudo": "eintracht",
-   "n": 6
-  },
-  {
-   "nome": "Michael Olise",
-   "time": "132",
-   "escudo": "bayern",
    "n": 6
   },
   {
@@ -2022,6 +2022,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Josip Stanisic",
+    "time": "132",
+    "escudo": "bayern",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Julian Ryerson",
     "time": "124",
     "escudo": "dortmund",
@@ -2118,6 +2125,13 @@
     "escudo": "hoffenheim",
     "amarelos": 0,
     "vermelhos": 1
+   },
+   {
+    "nome": "Mattes Hansen",
+    "time": "3307",
+    "escudo": "sc_paderborn_07",
+    "amarelos": 2,
+    "vermelhos": 0
    },
    {
     "nome": "Matthias Ginter",
@@ -2617,13 +2631,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Josip Stanisic",
-    "time": "132",
-    "escudo": "bayern",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Kacper Potulski",
     "time": "2950",
     "escudo": "mainz",
@@ -2792,13 +2799,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Mattes Hansen",
-    "time": "3307",
-    "escudo": "sc_paderborn_07",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Maurice Krattenmacher",
     "time": "10388",
     "escudo": "sv_elversberg",
@@ -2830,6 +2830,13 @@
     "nome": "Mert Can Ayhan",
     "time": "133",
     "escudo": "schalke_04",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Michael Olise",
+    "time": "132",
+    "escudo": "bayern",
     "amarelos": 1,
     "vermelhos": 0
    },

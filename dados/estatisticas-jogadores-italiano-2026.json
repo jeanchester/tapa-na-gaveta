@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04T10:35:17",
+ "atualizado": "2026-12-05T02:49:42",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -846,6 +846,12 @@
    "n": 3
   },
   {
+   "nome": "Tommaso Pobega",
+   "time": "107",
+   "escudo": "bologna",
+   "n": 3
+  },
+  {
    "nome": "Vasilije Adzic",
    "time": "3997",
    "escudo": "sassuolo",
@@ -1065,12 +1071,6 @@
    "nome": "Tiago Gabriel",
    "time": "113",
    "escudo": "lecce",
-   "n": 2
-  },
-  {
-   "nome": "Tommaso Pobega",
-   "time": "107",
-   "escudo": "bologna",
    "n": 2
   },
   {
@@ -1726,6 +1726,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Donyell Malen",
+    "time": "104",
+    "escudo": "roma",
+    "amarelos": 2,
+    "vermelhos": 1
+   },
+   {
     "nome": "Enrico Del Prato",
     "time": "115",
     "escudo": "parma",
@@ -1782,6 +1789,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Tommaso Pobega",
+    "time": "107",
+    "escudo": "bologna",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Alessandro Marcandalli",
     "time": "3263",
     "escudo": "genoa",
@@ -1808,13 +1822,6 @@
     "escudo": "frosinone",
     "amarelos": 3,
     "vermelhos": 0
-   },
-   {
-    "nome": "Donyell Malen",
-    "time": "104",
-    "escudo": "roma",
-    "amarelos": 1,
-    "vermelhos": 1
    },
    {
     "nome": "Eddy Kouadio",
@@ -1901,6 +1908,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Leonardo Balerdi",
+    "time": "104",
+    "escudo": "roma",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Leonardo Colombo",
     "time": "4007",
     "escudo": "monza",
@@ -1915,9 +1929,23 @@
     "vermelhos": 0
    },
    {
+    "nome": "Marten de Roon",
+    "time": "104",
+    "escudo": "roma",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Mattia Zaccagni",
     "time": "112",
     "escudo": "lazio",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Matìas Soulè",
+    "time": "104",
+    "escudo": "roma",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -1981,13 +2009,6 @@
     "nome": "Strahinja Pavlovic",
     "time": "103",
     "escudo": "milan",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Tommaso Pobega",
-    "time": "107",
-    "escudo": "bologna",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2237,13 +2258,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Leonardo Balerdi",
-    "time": "104",
-    "escudo": "roma",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Luca Lipani",
     "time": "3997",
     "escudo": "sassuolo",
@@ -2286,13 +2300,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Marten de Roon",
-    "time": "104",
-    "escudo": "roma",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Martin Baturina",
     "time": "2572",
     "escudo": "como",
@@ -2317,13 +2324,6 @@
     "nome": "Matteo Palma",
     "time": "118",
     "escudo": "udinese",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Matìas Soulè",
-    "time": "104",
-    "escudo": "roma",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2828,6 +2828,13 @@
     "nome": "Gianluca Busio",
     "time": "17530",
     "escudo": "venezia",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Gianluca Mancini",
+    "time": "104",
+    "escudo": "roma",
     "amarelos": 1,
     "vermelhos": 0
    },
