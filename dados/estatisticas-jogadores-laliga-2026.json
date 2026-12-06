@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-05T17:51:14",
+ "atualizado": "2026-12-06T02:10:20",
  "artilheiros": [
   {
    "nome": "Raphinha",
@@ -609,7 +609,7 @@
    "nome": "Raphinha",
    "time": "83",
    "escudo": "barcelona",
-   "n": 19
+   "n": 21
   },
   {
    "nome": "Kylian Mbappé",
@@ -672,6 +672,12 @@
    "n": 7
   },
   {
+   "nome": "Luka Sucic",
+   "time": "89",
+   "escudo": "sociedad",
+   "n": 6
+  },
+  {
    "nome": "Álex Baena",
    "time": "1068",
    "escudo": "atletico",
@@ -681,6 +687,12 @@
    "nome": "Fer Niño",
    "time": "3751",
    "escudo": "elche",
+   "n": 6
+  },
+  {
+   "nome": "Georges Mikautadze",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 6
   },
   {
@@ -696,21 +708,9 @@
    "n": 5
   },
   {
-   "nome": "Luka Sucic",
-   "time": "89",
-   "escudo": "sociedad",
-   "n": 5
-  },
-  {
    "nome": "Roger Brugué",
    "time": "1538",
    "escudo": "levante",
-   "n": 5
-  },
-  {
-   "nome": "Georges Mikautadze",
-   "time": "102",
-   "escudo": "villarreal",
    "n": 5
   },
   {
@@ -783,6 +783,12 @@
    "nome": "Abde Ezzalzouli",
    "time": "244",
    "escudo": "betis",
+   "n": 3
+  },
+  {
+   "nome": "Anthony Gordon",
+   "time": "83",
+   "escudo": "barcelona",
    "n": 3
   },
   {
@@ -906,15 +912,15 @@
    "n": 2
   },
   {
-   "nome": "Anthony Gordon",
-   "time": "83",
-   "escudo": "barcelona",
-   "n": 2
-  },
-  {
    "nome": "Antonio Rüdiger",
    "time": "86",
    "escudo": "real_madrid",
+   "n": 2
+  },
+  {
+   "nome": "Ayoze Pérez",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 2
   },
   {
@@ -933,6 +939,12 @@
    "nome": "Carlos Dotor",
    "time": "99",
    "escudo": "malaga",
+   "n": 2
+  },
+  {
+   "nome": "Carlos Romero",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 2
   },
   {
@@ -1134,12 +1146,6 @@
    "n": 1
   },
   {
-   "nome": "Ayoze Pérez",
-   "time": "102",
-   "escudo": "villarreal",
-   "n": 1
-  },
-  {
    "nome": "Beñat Turrientes",
    "time": "89",
    "escudo": "sociedad",
@@ -1161,12 +1167,6 @@
    "nome": "Carl Starfelt",
    "time": "85",
    "escudo": "celta",
-   "n": 1
-  },
-  {
-   "nome": "Carlos Romero",
-   "time": "102",
-   "escudo": "villarreal",
    "n": 1
   },
   {
@@ -1257,6 +1257,12 @@
    "nome": "Federico Valverde",
    "time": "86",
    "escudo": "real_madrid",
+   "n": 1
+  },
+  {
+   "nome": "Gavi",
+   "time": "83",
+   "escudo": "barcelona",
    "n": 1
   },
   {
@@ -1620,6 +1626,12 @@
    "n": 1
   },
   {
+   "nome": "Williot Swedberg",
+   "time": "85",
+   "escudo": "celta",
+   "n": 1
+  },
+  {
    "nome": "Xavi Espart",
    "time": "83",
    "escudo": "barcelona",
@@ -1742,9 +1754,23 @@
     "vermelhos": 1
    },
    {
+    "nome": "Fermín López",
+    "time": "83",
+    "escudo": "barcelona",
+    "amarelos": 4,
+    "vermelhos": 1
+   },
+   {
     "nome": "Lorenzo Amatucci",
     "time": "90",
     "escudo": "deportivo",
+    "amarelos": 4,
+    "vermelhos": 1
+   },
+   {
+    "nome": "Marcos Alonso",
+    "time": "85",
+    "escudo": "celta",
     "amarelos": 4,
     "vermelhos": 1
    },
@@ -1777,13 +1803,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Fermín López",
-    "time": "83",
-    "escudo": "barcelona",
-    "amarelos": 3,
-    "vermelhos": 1
-   },
-   {
     "nome": "Guido Rodríguez",
     "time": "94",
     "escudo": "valencia",
@@ -1794,6 +1813,13 @@
     "nome": "Ibrahima Konaté",
     "time": "86",
     "escudo": "real_madrid",
+    "amarelos": 5,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Igor Zubeldia",
+    "time": "89",
+    "escudo": "sociedad",
     "amarelos": 5,
     "vermelhos": 0
    },
@@ -1845,13 +1871,6 @@
     "escudo": "atletico",
     "amarelos": 5,
     "vermelhos": 0
-   },
-   {
-    "nome": "Marcos Alonso",
-    "time": "85",
-    "escudo": "celta",
-    "amarelos": 3,
-    "vermelhos": 1
    },
    {
     "nome": "Nemanja Gudelj",
@@ -2001,16 +2020,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Igor Zubeldia",
-    "time": "89",
-    "escudo": "sociedad",
+    "nome": "Iñigo Vicente",
+    "time": "87",
+    "escudo": "racing_santander",
     "amarelos": 4,
     "vermelhos": 0
    },
    {
-    "nome": "Iñigo Vicente",
-    "time": "87",
-    "escudo": "racing_santander",
+    "nome": "Javi Rueda",
+    "time": "85",
+    "escudo": "celta",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -2277,13 +2296,6 @@
     "nome": "Iker Luque",
     "time": "87",
     "escudo": "racing_santander",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Javi Rueda",
-    "time": "85",
-    "escudo": "celta",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2694,6 +2706,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Ilaix Moriba",
+    "time": "85",
+    "escudo": "celta",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Iván Martín",
     "time": "87",
     "escudo": "racing_santander",
@@ -2711,6 +2730,13 @@
     "nome": "Iñaki Williams",
     "time": "93",
     "escudo": "athletic",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Javi Galán",
+    "time": "85",
+    "escudo": "celta",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -3408,6 +3434,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Hugo Burcio",
+    "time": "85",
+    "escudo": "celta",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Hugo Rincón",
     "time": "93",
     "escudo": "athletic",
@@ -3425,13 +3458,6 @@
     "nome": "Héctor Fort",
     "time": "89",
     "escudo": "sociedad",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Ilaix Moriba",
-    "time": "85",
-    "escudo": "celta",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3460,13 +3486,6 @@
     "nome": "Iván Balliu",
     "time": "101",
     "escudo": "rayo",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Javi Galán",
-    "time": "85",
-    "escudo": "celta",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3558,6 +3577,13 @@
     "nome": "Julen Agirrezabala",
     "time": "87",
     "escudo": "racing_santander",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Logan Costa",
+    "time": "102",
+    "escudo": "villarreal",
     "amarelos": 1,
     "vermelhos": 0
    },

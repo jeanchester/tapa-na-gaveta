@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-05T17:51:15",
+ "atualizado": "2026-12-06T02:10:22",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -618,21 +618,27 @@
    "n": 12
   },
   {
+   "nome": "Marcus Thuram",
+   "time": "110",
+   "escudo": "inter",
+   "n": 9
+  },
+  {
    "nome": "Antonio Raimondo",
    "time": "4057",
    "escudo": "frosinone",
    "n": 8
   },
   {
-   "nome": "Marcus Thuram",
-   "time": "110",
-   "escudo": "inter",
-   "n": 8
-  },
-  {
    "nome": "Nikola Krstovic",
    "time": "105",
    "escudo": "atalanta",
+   "n": 8
+  },
+  {
+   "nome": "Pio Esposito",
+   "time": "110",
+   "escudo": "inter",
    "n": 8
   },
   {
@@ -657,12 +663,6 @@
    "nome": "Milutin Osmajic",
    "time": "3263",
    "escudo": "genoa",
-   "n": 6
-  },
-  {
-   "nome": "Pio Esposito",
-   "time": "110",
-   "escudo": "inter",
    "n": 6
   },
   {
@@ -747,6 +747,12 @@
    "nome": "Nico Paz",
    "time": "2572",
    "escudo": "como",
+   "n": 4
+  },
+  {
+   "nome": "Tomas Bobcek",
+   "time": "4057",
+   "escudo": "frosinone",
    "n": 4
   },
   {
@@ -837,12 +843,6 @@
    "nome": "Simone Lontani",
    "time": "115",
    "escudo": "parma",
-   "n": 3
-  },
-  {
-   "nome": "Tomas Bobcek",
-   "time": "4057",
-   "escudo": "frosinone",
    "n": 3
   },
   {
@@ -951,6 +951,12 @@
    "nome": "Emanuele Lulli",
    "time": "104",
    "escudo": "roma",
+   "n": 2
+  },
+  {
+   "nome": "Farès Ghedjemis",
+   "time": "4057",
+   "escudo": "frosinone",
    "n": 2
   },
   {
@@ -1158,6 +1164,12 @@
    "n": 1
   },
   {
+   "nome": "Alessio Zerbin",
+   "time": "4057",
+   "escudo": "frosinone",
+   "n": 1
+  },
+  {
    "nome": "Amar Ahmed",
    "time": "113",
    "escudo": "lecce",
@@ -1167,6 +1179,12 @@
    "nome": "Andrea Colpani",
    "time": "4007",
    "escudo": "monza",
+   "n": 1
+  },
+  {
+   "nome": "Anthony Oyono",
+   "time": "4057",
+   "escudo": "frosinone",
    "n": 1
   },
   {
@@ -1251,12 +1269,6 @@
    "nome": "Exequiel Zeballos",
    "time": "4007",
    "escudo": "monza",
-   "n": 1
-  },
-  {
-   "nome": "Farès Ghedjemis",
-   "time": "4057",
-   "escudo": "frosinone",
    "n": 1
   },
   {
@@ -1443,6 +1455,12 @@
    "nome": "Lazar Samardzic",
    "time": "105",
    "escudo": "atalanta",
+   "n": 1
+  },
+  {
+   "nome": "Luis Henrique",
+   "time": "110",
+   "escudo": "inter",
    "n": 1
   },
   {
@@ -1662,6 +1680,12 @@
    "n": 1
   },
   {
+   "nome": "Willem Geubbels",
+   "time": "113",
+   "escudo": "lecce",
+   "n": 1
+  },
+  {
    "nome": "Yann Bisseck",
    "time": "110",
    "escudo": "inter",
@@ -1684,6 +1708,13 @@
   "limite_amarelos": null,
   "jogadores": [
    {
+    "nome": "Kialonda Gaspar",
+    "time": "113",
+    "escudo": "lecce",
+    "amarelos": 4,
+    "vermelhos": 1
+   },
+   {
     "nome": "Danilo Veiga",
     "time": "113",
     "escudo": "lecce",
@@ -1696,13 +1727,6 @@
     "escudo": "frosinone",
     "amarelos": 5,
     "vermelhos": 0
-   },
-   {
-    "nome": "Kialonda Gaspar",
-    "time": "113",
-    "escudo": "lecce",
-    "amarelos": 3,
-    "vermelhos": 1
    },
    {
     "nome": "Lorenzo Lucchesi",
@@ -1743,6 +1767,13 @@
     "nome": "Enrico Del Prato",
     "time": "115",
     "escudo": "parma",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Ilario Monterisi",
+    "time": "4057",
+    "escudo": "frosinone",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -1857,13 +1888,6 @@
     "escudo": "atalanta",
     "amarelos": 1,
     "vermelhos": 1
-   },
-   {
-    "nome": "Ilario Monterisi",
-    "time": "4057",
-    "escudo": "frosinone",
-    "amarelos": 3,
-    "vermelhos": 0
    },
    {
     "nome": "Jacopo Fazzini",
@@ -2394,6 +2418,13 @@
     "nome": "Oussama El Azzouzi",
     "time": "107",
     "escudo": "bologna",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Patrizio Masini",
+    "time": "4057",
+    "escudo": "frosinone",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -3175,9 +3206,9 @@
     "vermelhos": 0
    },
    {
-    "nome": "Patrizio Masini",
-    "time": "4057",
-    "escudo": "frosinone",
+    "nome": "Petar Sucic",
+    "time": "110",
+    "escudo": "inter",
     "amarelos": 1,
     "vermelhos": 0
    },
