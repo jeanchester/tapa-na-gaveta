@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07T02:21:18",
+ "atualizado": "2026-12-07T22:38:06",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -14,6 +14,12 @@
    "n": 12
   },
   {
+   "nome": "Nikola Krstovic",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 9
+  },
+  {
    "nome": "Marcus Thuram",
    "time": "110",
    "escudo": "inter",
@@ -23,12 +29,6 @@
    "nome": "Pio Esposito",
    "time": "110",
    "escudo": "inter",
-   "n": 8
-  },
-  {
-   "nome": "Nikola Krstovic",
-   "time": "105",
-   "escudo": "atalanta",
    "n": 8
   },
   {
@@ -74,13 +74,19 @@
    "n": 5
   },
   {
+   "nome": "Davide Frattesi",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 5
+  },
+  {
    "nome": "Matìas Soulè",
    "time": "104",
    "escudo": "roma",
    "n": 5
   },
   {
-   "nome": "Davide Frattesi",
+   "nome": "Gustav Isaksen",
    "time": "112",
    "escudo": "lazio",
    "n": 5
@@ -92,21 +98,15 @@
    "n": 5
   },
   {
-   "nome": "Gustav Isaksen",
-   "time": "112",
-   "escudo": "lazio",
+   "nome": "Ché Adams",
+   "time": "239",
+   "escudo": "torino",
    "n": 5
   },
   {
    "nome": "Rodrigo Mora",
    "time": "104",
    "escudo": "roma",
-   "n": 5
-  },
-  {
-   "nome": "Ché Adams",
-   "time": "239",
-   "escudo": "torino",
    "n": 5
   },
   {
@@ -158,18 +158,6 @@
    "n": 4
   },
   {
-   "nome": "Jacobo Ramón",
-   "time": "2572",
-   "escudo": "como",
-   "n": 3
-  },
-  {
-   "nome": "Federico Bernardeschi",
-   "time": "107",
-   "escudo": "bologna",
-   "n": 3
-  },
-  {
    "nome": "Bremer",
    "time": "111",
    "escudo": "juventus",
@@ -188,15 +176,33 @@
    "n": 3
   },
   {
-   "nome": "Giorgi Kvernadze",
-   "time": "4057",
-   "escudo": "frosinone",
+   "nome": "Jacobo Ramón",
+   "time": "2572",
+   "escudo": "como",
    "n": 3
   },
   {
    "nome": "Charles De Ketelaere",
    "time": "105",
    "escudo": "atalanta",
+   "n": 3
+  },
+  {
+   "nome": "Federico Bernardeschi",
+   "time": "107",
+   "escudo": "bologna",
+   "n": 3
+  },
+  {
+   "nome": "Junior Messias",
+   "time": "3263",
+   "escudo": "genoa",
+   "n": 3
+  },
+  {
+   "nome": "Giorgi Kvernadze",
+   "time": "4057",
+   "escudo": "frosinone",
    "n": 3
   },
   {
@@ -224,9 +230,21 @@
    "n": 3
   },
   {
+   "nome": "Simone Lontani",
+   "time": "115",
+   "escudo": "parma",
+   "n": 3
+  },
+  {
    "nome": "Niccolò Pisilli",
    "time": "104",
    "escudo": "roma",
+   "n": 3
+  },
+  {
+   "nome": "Mattia Zaccagni",
+   "time": "112",
+   "escudo": "lazio",
    "n": 3
   },
   {
@@ -236,9 +254,15 @@
    "n": 3
   },
   {
-   "nome": "Simone Lontani",
-   "time": "115",
-   "escudo": "parma",
+   "nome": "Eljif Elmas",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 3
+  },
+  {
+   "nome": "Nick Woltemade",
+   "time": "111",
+   "escudo": "juventus",
    "n": 3
   },
   {
@@ -254,12 +278,6 @@
    "n": 3
   },
   {
-   "nome": "Eljif Elmas",
-   "time": "105",
-   "escudo": "atalanta",
-   "n": 3
-  },
-  {
    "nome": "Hakan Çalhanoglu",
    "time": "110",
    "escudo": "inter",
@@ -272,34 +290,16 @@
    "n": 3
   },
   {
+   "nome": "Franck Kessié",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 3
+  },
+  {
    "nome": "Samuel Mbangula",
    "time": "107",
    "escudo": "bologna",
    "n": 3
-  },
-  {
-   "nome": "Ricardo Mangas",
-   "time": "4007",
-   "escudo": "monza",
-   "n": 2
-  },
-  {
-   "nome": "Romano Schmid",
-   "time": "4057",
-   "escudo": "frosinone",
-   "n": 2
-  },
-  {
-   "nome": "Lucas Da Cunha",
-   "time": "2572",
-   "escudo": "como",
-   "n": 2
-  },
-  {
-   "nome": "Matteo Politano",
-   "time": "114",
-   "escudo": "napoli",
-   "n": 2
   }
  ],
  "assistencias": [
@@ -320,6 +320,12 @@
    "time": "103",
    "escudo": "milan",
    "n": 6
+  },
+  {
+   "nome": "Tijjani Noslin",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 5
   },
   {
    "nome": "Wesley",
@@ -370,9 +376,9 @@
    "n": 4
   },
   {
-   "nome": "Tijjani Noslin",
-   "time": "112",
-   "escudo": "lazio",
+   "nome": "Diego Moreira",
+   "time": "103",
+   "escudo": "milan",
    "n": 4
   },
   {
@@ -382,15 +388,15 @@
    "n": 4
   },
   {
-   "nome": "Diego Moreira",
-   "time": "103",
-   "escudo": "milan",
-   "n": 4
-  },
-  {
    "nome": "Ricardo Mangas",
    "time": "4007",
    "escudo": "monza",
+   "n": 3
+  },
+  {
+   "nome": "Charles De Ketelaere",
+   "time": "105",
+   "escudo": "atalanta",
    "n": 3
   },
   {
@@ -415,12 +421,6 @@
    "nome": "Matteo Politano",
    "time": "114",
    "escudo": "napoli",
-   "n": 3
-  },
-  {
-   "nome": "Charles De Ketelaere",
-   "time": "105",
-   "escudo": "atalanta",
    "n": 3
   },
   {
@@ -454,15 +454,15 @@
    "n": 3
   },
   {
-   "nome": "Dany Mota",
-   "time": "4007",
-   "escudo": "monza",
-   "n": 3
-  },
-  {
    "nome": "Rafik Belghali",
    "time": "239",
    "escudo": "torino",
+   "n": 3
+  },
+  {
+   "nome": "Dany Mota",
+   "time": "4007",
+   "escudo": "monza",
    "n": 3
   },
   {
@@ -470,6 +470,30 @@
    "time": "111",
    "escudo": "juventus",
    "n": 3
+  },
+  {
+   "nome": "Gonçalo Ramos",
+   "time": "103",
+   "escudo": "milan",
+   "n": 2
+  },
+  {
+   "nome": "Hassane Kamara",
+   "time": "118",
+   "escudo": "udinese",
+   "n": 2
+  },
+  {
+   "nome": "Nikola Krstovic",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 2
+  },
+  {
+   "nome": "Gustav Isaksen",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 2
   },
   {
    "nome": "Danilo Veiga",
@@ -490,12 +514,6 @@
    "n": 2
   },
   {
-   "nome": "Gonçalo Ramos",
-   "time": "103",
-   "escudo": "milan",
-   "n": 2
-  },
-  {
    "nome": "Samuele Birindelli",
    "time": "4007",
    "escudo": "monza",
@@ -505,12 +523,6 @@
    "nome": "Cher Ndour",
    "time": "109",
    "escudo": "fiorentina",
-   "n": 2
-  },
-  {
-   "nome": "Hassane Kamara",
-   "time": "118",
-   "escudo": "udinese",
    "n": 2
   },
   {
@@ -526,9 +538,9 @@
    "n": 2
   },
   {
-   "nome": "Nikola Krstovic",
-   "time": "105",
-   "escudo": "atalanta",
+   "nome": "Luka Modric",
+   "time": "103",
+   "escudo": "milan",
    "n": 2
   },
   {
@@ -538,7 +550,7 @@
    "n": 2
   },
   {
-   "nome": "Gustav Isaksen",
+   "nome": "Alfonso Pedraza",
    "time": "112",
    "escudo": "lazio",
    "n": 2
@@ -586,21 +598,9 @@
    "n": 2
   },
   {
-   "nome": "Luka Modric",
-   "time": "103",
-   "escudo": "milan",
-   "n": 2
-  },
-  {
    "nome": "Noa Lang",
    "time": "114",
    "escudo": "napoli",
-   "n": 2
-  },
-  {
-   "nome": "Jens Odgaard",
-   "time": "107",
-   "escudo": "bologna",
    "n": 2
   }
  ],
@@ -660,6 +660,12 @@
    "n": 6
   },
   {
+   "nome": "Mateo Pellegrino",
+   "time": "109",
+   "escudo": "fiorentina",
+   "n": 6
+  },
+  {
    "nome": "Milutin Osmajic",
    "time": "3263",
    "escudo": "genoa",
@@ -733,12 +739,6 @@
   },
   {
    "nome": "Franco Mastantuono",
-   "time": "109",
-   "escudo": "fiorentina",
-   "n": 4
-  },
-  {
-   "nome": "Mateo Pellegrino",
    "time": "109",
    "escudo": "fiorentina",
    "n": 4
@@ -912,6 +912,12 @@
    "n": 2
   },
   {
+   "nome": "Andrea Adorante",
+   "time": "17530",
+   "escudo": "venezia",
+   "n": 2
+  },
+  {
    "nome": "Andrea Pinamonti",
    "time": "112",
    "escudo": "lazio",
@@ -1026,6 +1032,12 @@
    "n": 2
   },
   {
+   "nome": "Kieron Bowie",
+   "time": "3997",
+   "escudo": "sassuolo",
+   "n": 2
+  },
+  {
    "nome": "Lassana Coulibaly",
    "time": "113",
    "escudo": "lecce",
@@ -1053,6 +1065,12 @@
    "nome": "Matteo Politano",
    "time": "114",
    "escudo": "napoli",
+   "n": 2
+  },
+  {
+   "nome": "Michel Adopo",
+   "time": "2925",
+   "escudo": "cagliari",
    "n": 2
   },
   {
@@ -1245,6 +1263,12 @@
    "nome": "Cesare Casadei",
    "time": "239",
    "escudo": "torino",
+   "n": 1
+  },
+  {
+   "nome": "Christ Inao Oulaï",
+   "time": "109",
+   "escudo": "fiorentina",
    "n": 1
   },
   {
@@ -1446,12 +1470,6 @@
    "n": 1
   },
   {
-   "nome": "Kieron Bowie",
-   "time": "3997",
-   "escudo": "sassuolo",
-   "n": 1
-  },
-  {
    "nome": "Kingsley Ehizibue",
    "time": "3263",
    "escudo": "genoa",
@@ -1521,12 +1539,6 @@
    "nome": "Medon Berisha",
    "time": "113",
    "escudo": "lecce",
-   "n": 1
-  },
-  {
-   "nome": "Michel Adopo",
-   "time": "2925",
-   "escudo": "cagliari",
    "n": 1
   },
   {
@@ -1733,6 +1745,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Alessandro Deiola",
+    "time": "2925",
+    "escudo": "cagliari",
+    "amarelos": 5,
+    "vermelhos": 0
+   },
+   {
     "nome": "Danilo Veiga",
     "time": "113",
     "escudo": "lecce",
@@ -1752,13 +1771,6 @@
     "escudo": "monza",
     "amarelos": 3,
     "vermelhos": 1
-   },
-   {
-    "nome": "Alessandro Deiola",
-    "time": "2925",
-    "escudo": "cagliari",
-    "amarelos": 4,
-    "vermelhos": 0
    },
    {
     "nome": "Carlos Augusto",
@@ -1785,6 +1797,13 @@
     "nome": "Enrico Del Prato",
     "time": "115",
     "escudo": "parma",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Enrique Perez",
+    "time": "17530",
+    "escudo": "venezia",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -1845,6 +1864,20 @@
     "vermelhos": 0
    },
    {
+    "nome": "Matías Moreno",
+    "time": "17530",
+    "escudo": "venezia",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Simon Sohm",
+    "time": "17530",
+    "escudo": "venezia",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Tommaso Pobega",
     "time": "107",
     "escudo": "bologna",
@@ -1892,13 +1925,6 @@
     "escudo": "atalanta",
     "amarelos": 1,
     "vermelhos": 1
-   },
-   {
-    "nome": "Enrique Perez",
-    "time": "17530",
-    "escudo": "venezia",
-    "amarelos": 3,
-    "vermelhos": 0
    },
    {
     "nome": "Federico Bernardeschi",
@@ -1957,6 +1983,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Kieron Bowie",
+    "time": "3997",
+    "escudo": "sassuolo",
+    "amarelos": 1,
+    "vermelhos": 1
+   },
+   {
     "nome": "Koni De Winter",
     "time": "103",
     "escudo": "milan",
@@ -2006,13 +2039,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Matías Moreno",
-    "time": "17530",
-    "escudo": "venezia",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Niccolò Pisilli",
     "time": "104",
     "escudo": "roma",
@@ -2053,13 +2079,6 @@
     "escudo": "juventus",
     "amarelos": 1,
     "vermelhos": 1
-   },
-   {
-    "nome": "Simon Sohm",
-    "time": "17530",
-    "escudo": "venezia",
-    "amarelos": 3,
-    "vermelhos": 0
    },
    {
     "nome": "Strahinja Pavlovic",
@@ -2146,9 +2165,23 @@
     "vermelhos": 0
    },
    {
+    "nome": "Antoine Hainaut",
+    "time": "17530",
+    "escudo": "venezia",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Antonio Vergara",
     "time": "114",
     "escudo": "napoli",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Armand Laurienté",
+    "time": "3997",
+    "escudo": "sassuolo",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2254,6 +2287,13 @@
     "nome": "Gabriele Calvani",
     "time": "4057",
     "escudo": "frosinone",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Gianluca Busio",
+    "time": "17530",
+    "escudo": "venezia",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2496,6 +2536,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Paul Mendy",
+    "time": "2925",
+    "escudo": "cagliari",
+    "amarelos": 0,
+    "vermelhos": 1
+   },
+   {
     "nome": "Pervis Estupiñán",
     "time": "103",
     "escudo": "milan",
@@ -2629,6 +2676,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Alessandro Romano",
+    "time": "2925",
+    "escudo": "cagliari",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Alexsandro Amorim",
     "time": "3263",
     "escudo": "genoa",
@@ -2674,20 +2728,6 @@
     "nome": "Andrea Pinamonti",
     "time": "112",
     "escudo": "lazio",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Antoine Hainaut",
-    "time": "17530",
-    "escudo": "venezia",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Armand Laurienté",
-    "time": "3997",
-    "escudo": "sassuolo",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2825,6 +2865,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Duje Caleta-Car",
+    "time": "3997",
+    "escudo": "sassuolo",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Edon Zhegrova",
     "time": "111",
     "escudo": "juventus",
@@ -2905,13 +2952,6 @@
     "nome": "Giacomo Calo",
     "time": "4057",
     "escudo": "frosinone",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Gianluca Busio",
-    "time": "17530",
-    "escudo": "venezia",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3073,13 +3113,6 @@
     "nome": "Kevin Carlos",
     "time": "2925",
     "escudo": "cagliari",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Kieron Bowie",
-    "time": "3997",
-    "escudo": "sassuolo",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3262,6 +3295,13 @@
     "nome": "Pasquale Mazzocchi",
     "time": "17530",
     "escudo": "venezia",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Pedro Gonçalves",
+    "time": "109",
+    "escudo": "fiorentina",
     "amarelos": 1,
     "vermelhos": 0
    },

@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07T02:21:15",
+ "atualizado": "2026-12-07T22:38:03",
  "artilheiros": [
   {
    "nome": "Erling Haaland",
@@ -14,10 +14,22 @@
    "n": 7
   },
   {
+   "nome": "Thierno Barry",
+   "time": "368",
+   "escudo": "everton",
+   "n": 7
+  },
+  {
    "nome": "Alexander Isak",
    "time": "364",
    "escudo": "liverpool",
    "n": 7
+  },
+  {
+   "nome": "Harvey Barnes",
+   "time": "361",
+   "escudo": "newcastle",
+   "n": 6
   },
   {
    "nome": "Evanilson",
@@ -32,21 +44,9 @@
    "n": 6
   },
   {
-   "nome": "Harvey Barnes",
-   "time": "361",
-   "escudo": "newcastle",
-   "n": 6
-  },
-  {
    "nome": "Oliver McBurnie",
    "time": "306",
    "escudo": "hull_city",
-   "n": 6
-  },
-  {
-   "nome": "Thierno Barry",
-   "time": "368",
-   "escudo": "everton",
    "n": 6
   },
   {
@@ -86,6 +86,12 @@
    "n": 4
   },
   {
+   "nome": "Kiernan Dewsbury-Hall",
+   "time": "368",
+   "escudo": "everton",
+   "n": 4
+  },
+  {
    "nome": "Keane Lewis-Potter",
    "time": "337",
    "escudo": "brentford",
@@ -104,6 +110,12 @@
    "n": 4
   },
   {
+   "nome": "Kai Havertz",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 4
+  },
+  {
    "nome": "Kevin Schade",
    "time": "337",
    "escudo": "brentford",
@@ -113,12 +125,6 @@
    "nome": "Mohamed Belloumi",
    "time": "306",
    "escudo": "hull_city",
-   "n": 4
-  },
-  {
-   "nome": "Kai Havertz",
-   "time": "359",
-   "escudo": "arsenal",
    "n": 4
   },
   {
@@ -164,6 +170,12 @@
    "n": 3
   },
   {
+   "nome": "Martin Ødegaard",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 3
+  },
+  {
    "nome": "Pedro Neto",
    "time": "363",
    "escudo": "chelsea",
@@ -197,18 +209,6 @@
    "nome": "Vitaly Janelt",
    "time": "337",
    "escudo": "brentford",
-   "n": 3
-  },
-  {
-   "nome": "Kiernan Dewsbury-Hall",
-   "time": "368",
-   "escudo": "everton",
-   "n": 3
-  },
-  {
-   "nome": "Martin Ødegaard",
-   "time": "359",
-   "escudo": "arsenal",
    "n": 3
   },
   {
@@ -272,15 +272,15 @@
    "n": 3
   },
   {
-   "nome": "Brian Brobbey",
-   "time": "366",
-   "escudo": "sunderland",
-   "n": 3
-  },
-  {
    "nome": "James Maddison",
    "time": "367",
    "escudo": "tottenham",
+   "n": 3
+  },
+  {
+   "nome": "Brian Brobbey",
+   "time": "366",
+   "escudo": "sunderland",
    "n": 3
   },
   {
@@ -304,6 +304,12 @@
  ],
  "assistencias": [
   {
+   "nome": "Declan Rice",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 6
+  },
+  {
    "nome": "Evanilson",
    "time": "349",
    "escudo": "bournemouth",
@@ -313,12 +319,6 @@
    "nome": "Florian Wirtz",
    "time": "364",
    "escudo": "liverpool",
-   "n": 5
-  },
-  {
-   "nome": "Declan Rice",
-   "time": "359",
-   "escudo": "arsenal",
    "n": 5
   },
   {
@@ -349,6 +349,12 @@
    "nome": "Bruno Fernandes",
    "time": "360",
    "escudo": "man_united",
+   "n": 4
+  },
+  {
+   "nome": "Andy Robertson",
+   "time": "367",
+   "escudo": "tottenham",
    "n": 4
   },
   {
@@ -424,21 +430,15 @@
    "n": 3
   },
   {
-   "nome": "Iliman Ndiaye",
-   "time": "382",
-   "escudo": "city",
-   "n": 3
-  },
-  {
-   "nome": "Andy Robertson",
-   "time": "367",
-   "escudo": "tottenham",
-   "n": 3
-  },
-  {
    "nome": "Mohammed Kudus",
    "time": "367",
    "escudo": "tottenham",
+   "n": 3
+  },
+  {
+   "nome": "Iliman Ndiaye",
+   "time": "382",
+   "escudo": "city",
    "n": 3
   },
   {
@@ -472,6 +472,12 @@
    "n": 2
   },
   {
+   "nome": "Harvey Barnes",
+   "time": "361",
+   "escudo": "newcastle",
+   "n": 2
+  },
+  {
    "nome": "Morgan Rogers",
    "time": "363",
    "escudo": "chelsea",
@@ -487,6 +493,12 @@
    "nome": "Dominic Calvert-Lewin",
    "time": "357",
    "escudo": "leeds",
+   "n": 2
+  },
+  {
+   "nome": "Thierno Barry",
+   "time": "368",
+   "escudo": "everton",
    "n": 2
   },
   {
@@ -526,15 +538,9 @@
    "n": 2
   },
   {
-   "nome": "Harvey Barnes",
-   "time": "361",
-   "escudo": "newcastle",
-   "n": 2
-  },
-  {
-   "nome": "Thierno Barry",
-   "time": "368",
-   "escudo": "everton",
+   "nome": "Riccardo Calafiori",
+   "time": "359",
+   "escudo": "arsenal",
    "n": 2
   },
   {
@@ -556,9 +562,9 @@
    "n": 2
   },
   {
-   "nome": "Riccardo Calafiori",
-   "time": "359",
-   "escudo": "arsenal",
+   "nome": "Amar Dedic",
+   "time": "361",
+   "escudo": "newcastle",
    "n": 2
   },
   {
@@ -577,12 +583,6 @@
    "nome": "Gabriel Gudmundsson",
    "time": "357",
    "escudo": "leeds",
-   "n": 2
-  },
-  {
-   "nome": "Amar Dedic",
-   "time": "361",
-   "escudo": "newcastle",
    "n": 2
   },
   {
