@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-06T17:44:50",
+ "atualizado": "2026-12-07T02:21:19",
  "artilheiros": [
   {
    "nome": "Patrik Schick",
@@ -678,6 +678,12 @@
    "n": 5
   },
   {
+   "nome": "Maurice Krattenmacher",
+   "time": "10388",
+   "escudo": "sv_elversberg",
+   "n": 5
+  },
+  {
    "nome": "Said El Mala",
    "time": "122",
    "escudo": "koln",
@@ -723,12 +729,6 @@
    "nome": "Marius Bulter",
    "time": "122",
    "escudo": "koln",
-   "n": 4
-  },
-  {
-   "nome": "Maurice Krattenmacher",
-   "time": "10388",
-   "escudo": "sv_elversberg",
    "n": 4
   },
   {
@@ -801,6 +801,12 @@
    "nome": "Miro Muheim",
    "time": "127",
    "escudo": "hamburger",
+   "n": 3
+  },
+  {
+   "nome": "Noel Futkeu",
+   "time": "10388",
+   "escudo": "sv_elversberg",
    "n": 3
   },
   {
@@ -942,6 +948,12 @@
    "n": 2
   },
   {
+   "nome": "Francis-Ikechukwu Onyeka",
+   "time": "10388",
+   "escudo": "sv_elversberg",
+   "n": 2
+  },
+  {
    "nome": "Franck Honorat",
    "time": "268",
    "escudo": "gladbach",
@@ -981,6 +993,12 @@
    "nome": "Justin Njinmah",
    "time": "137",
    "escudo": "bremen",
+   "n": 2
+  },
+  {
+   "nome": "Lasse Günther",
+   "time": "10388",
+   "escudo": "sv_elversberg",
    "n": 2
   },
   {
@@ -1182,9 +1200,21 @@
    "n": 1
   },
   {
+   "nome": "Deniz Undav",
+   "time": "134",
+   "escudo": "stuttgart",
+   "n": 1
+  },
+  {
    "nome": "Deniz Zeitler",
    "time": "3307",
    "escudo": "sc_paderborn_07",
+   "n": 1
+  },
+  {
+   "nome": "Dzenan Pejcinovic",
+   "time": "134",
+   "escudo": "stuttgart",
    "n": 1
   },
   {
@@ -1227,12 +1257,6 @@
    "nome": "Florian Neuhaus",
    "time": "268",
    "escudo": "gladbach",
-   "n": 1
-  },
-  {
-   "nome": "Francis-Ikechukwu Onyeka",
-   "time": "10388",
-   "escudo": "sv_elversberg",
    "n": 1
   },
   {
@@ -1311,12 +1335,6 @@
    "nome": "Konrad Laimer",
    "time": "132",
    "escudo": "bayern",
-   "n": 1
-  },
-  {
-   "nome": "Lasse Günther",
-   "time": "10388",
-   "escudo": "sv_elversberg",
    "n": 1
   },
   {
@@ -1431,12 +1449,6 @@
    "nome": "Nico Schlotterbeck",
    "time": "124",
    "escudo": "dortmund",
-   "n": 1
-  },
-  {
-   "nome": "Noel Futkeu",
-   "time": "10388",
-   "escudo": "sv_elversberg",
    "n": 1
   },
   {
@@ -1786,6 +1798,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Lasse Günther",
+    "time": "10388",
+    "escudo": "sv_elversberg",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Leon Avdullahu",
     "time": "7911",
     "escudo": "hoffenheim",
@@ -2031,6 +2050,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Francis-Ikechukwu Onyeka",
+    "time": "10388",
+    "escudo": "sv_elversberg",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Gideon Mensah",
     "time": "122",
     "escudo": "koln",
@@ -2118,13 +2144,6 @@
     "nome": "Kouakou Gadou",
     "time": "124",
     "escudo": "dortmund",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Lasse Günther",
-    "time": "10388",
-    "escudo": "sv_elversberg",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2619,13 +2638,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Francis-Ikechukwu Onyeka",
-    "time": "10388",
-    "escudo": "sv_elversberg",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Frederik Ronnow",
     "time": "598",
     "escudo": "union_berlim",
@@ -2843,6 +2855,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Lukasz Poreba",
+    "time": "10388",
+    "escudo": "sv_elversberg",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Malek El Mala",
     "time": "122",
     "escudo": "koln",
@@ -2969,6 +2988,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Nikolas Nartey",
+    "time": "134",
+    "escudo": "stuttgart",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Noah Atubolu",
     "time": "125",
     "escudo": "eintracht",
@@ -3014,6 +3040,13 @@
     "nome": "Phillip Tietz",
     "time": "2950",
     "escudo": "mainz",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Ramon Hendriks",
+    "time": "134",
+    "escudo": "stuttgart",
     "amarelos": 1,
     "vermelhos": 0
    },

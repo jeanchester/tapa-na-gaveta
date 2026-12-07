@@ -2,7 +2,7 @@
  "fonte": "ESPN (site.api.espn.com, não oficial)",
  "liga": "esp.1",
  "temporada": 2026,
- "baixado_em": "2026-12-06T17:44:48",
+ "baixado_em": "2026-12-07T02:21:17",
  "times": [
   {
    "id": "96",
@@ -174,25 +174,25 @@
    "time": "1068",
    "pos": 3,
    "pts": 34,
-   "j": 15,
+   "j": 16,
    "v": 11,
    "e": 1,
-   "d": 3,
-   "gp": 30,
-   "gc": 14,
-   "sg": 16
+   "d": 4,
+   "gp": 35,
+   "gc": 20,
+   "sg": 15
   },
   {
    "time": "244",
    "pos": 4,
-   "pts": 27,
-   "j": 14,
-   "v": 8,
+   "pts": 30,
+   "j": 15,
+   "v": 9,
    "e": 3,
    "d": 3,
-   "gp": 21,
-   "gc": 17,
-   "sg": 4
+   "gp": 27,
+   "gc": 22,
+   "sg": 5
   },
   {
    "time": "243",
@@ -315,8 +315,20 @@
    "sg": 0
   },
   {
-   "time": "85",
+   "time": "94",
    "pos": 15,
+   "pts": 16,
+   "j": 15,
+   "v": 4,
+   "e": 4,
+   "d": 7,
+   "gp": 13,
+   "gc": 21,
+   "sg": -8
+  },
+  {
+   "time": "85",
+   "pos": 16,
    "pts": 13,
    "j": 15,
    "v": 2,
@@ -327,28 +339,16 @@
    "sg": -5
   },
   {
-   "time": "94",
-   "pos": 16,
-   "pts": 13,
-   "j": 14,
-   "v": 3,
-   "e": 4,
-   "d": 7,
-   "gp": 10,
-   "gc": 21,
-   "sg": -11
-  },
-  {
    "time": "2922",
    "pos": 17,
    "pts": 13,
-   "j": 14,
+   "j": 15,
    "v": 3,
    "e": 4,
-   "d": 7,
+   "d": 8,
    "gp": 8,
-   "gc": 21,
-   "sg": -13
+   "gc": 24,
+   "sg": -16
   },
   {
    "time": "1538",
@@ -398,7 +398,7 @@
    "gols_mandante": 3,
    "gols_visitante": 0,
    "forma_mandante": "DWWWW",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882918",
@@ -457,7 +457,7 @@
    "visitante": "99",
    "gols_mandante": 2,
    "gols_visitante": 0,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "WLLLL"
   },
   {
@@ -481,7 +481,7 @@
    "visitante": "89",
    "gols_mandante": 1,
    "gols_visitante": 0,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "LLLLL"
   },
   {
@@ -505,7 +505,7 @@
    "visitante": "85",
    "gols_mandante": 0,
    "gols_visitante": 0,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "LLLLL"
   },
   {
@@ -529,7 +529,7 @@
    "visitante": "102",
    "gols_mandante": 2,
    "gols_visitante": 2,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "WWWWL"
   },
   {
@@ -541,7 +541,7 @@
    "visitante": "87",
    "gols_mandante": 1,
    "gols_visitante": 0,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "LLWWW"
   },
   {
@@ -589,8 +589,8 @@
    "visitante": "244",
    "gols_mandante": 0,
    "gols_visitante": 1,
-   "forma_mandante": "WDWWL",
-   "forma_visitante": "WLWDW"
+   "forma_mandante": "WWDWW",
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882919",
@@ -662,7 +662,7 @@
    "gols_mandante": 5,
    "gols_visitante": 2,
    "forma_mandante": "DLLDW",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882898",
@@ -686,7 +686,7 @@
    "gols_mandante": 1,
    "gols_visitante": 3,
    "forma_mandante": "DWDDL",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882899",
@@ -710,7 +710,7 @@
    "gols_mandante": 3,
    "gols_visitante": 1,
    "forma_mandante": "WWLLD",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882905",
@@ -734,7 +734,7 @@
    "gols_mandante": 1,
    "gols_visitante": 0,
    "forma_mandante": "DWDWD",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882903",
@@ -769,7 +769,7 @@
    "visitante": "86",
    "gols_mandante": 1,
    "gols_visitante": 0,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DWLWW"
   },
   {
@@ -782,7 +782,7 @@
    "gols_mandante": 3,
    "gols_visitante": 0,
    "forma_mandante": "DWWLD",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882889",
@@ -817,7 +817,7 @@
    "visitante": "83",
    "gols_mandante": 0,
    "gols_visitante": 5,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "WWWWW"
   },
   {
@@ -865,7 +865,7 @@
    "visitante": "85",
    "gols_mandante": 1,
    "gols_visitante": 1,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "LLLLL"
   },
   {
@@ -890,7 +890,7 @@
    "gols_mandante": 1,
    "gols_visitante": 0,
    "forma_mandante": "DWDDL",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882881",
@@ -973,7 +973,7 @@
    "visitante": "90",
    "gols_mandante": 1,
    "gols_visitante": 1,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "WWLLD"
   },
   {
@@ -986,7 +986,7 @@
    "gols_mandante": 0,
    "gols_visitante": 3,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882877",
@@ -998,7 +998,7 @@
    "gols_mandante": 1,
    "gols_visitante": 2,
    "forma_mandante": "WWWWL",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882868",
@@ -1022,7 +1022,7 @@
    "gols_mandante": 0,
    "gols_visitante": 1,
    "forma_mandante": "DWWWW",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882872",
@@ -1045,7 +1045,7 @@
    "visitante": "97",
    "gols_mandante": 4,
    "gols_visitante": 0,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DWDWD"
   },
   {
@@ -1081,8 +1081,8 @@
    "visitante": "2922",
    "gols_mandante": 1,
    "gols_visitante": 0,
-   "forma_mandante": "WLWDW",
-   "forma_visitante": "LDLLL"
+   "forma_mandante": "WWLWD",
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882869",
@@ -1165,7 +1165,7 @@
    "visitante": "99",
    "gols_mandante": 1,
    "gols_visitante": 0,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "WLLLL"
   },
   {
@@ -1177,7 +1177,7 @@
    "visitante": "86",
    "gols_mandante": 2,
    "gols_visitante": 1,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DWLWW"
   },
   {
@@ -1190,7 +1190,7 @@
    "gols_mandante": 1,
    "gols_visitante": 1,
    "forma_mandante": "WWLLD",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882857",
@@ -1213,7 +1213,7 @@
    "visitante": "89",
    "gols_mandante": 2,
    "gols_visitante": 3,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "LLLLL"
   },
   {
@@ -1238,7 +1238,7 @@
    "gols_mandante": 1,
    "gols_visitante": 2,
    "forma_mandante": "DWWWW",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882853",
@@ -1250,7 +1250,7 @@
    "gols_mandante": 3,
    "gols_visitante": 0,
    "forma_mandante": "WWWWW",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882848",
@@ -1297,7 +1297,7 @@
    "visitante": "97",
    "gols_mandante": 5,
    "gols_visitante": 2,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DWDWD"
   },
   {
@@ -1310,7 +1310,7 @@
    "gols_mandante": 2,
    "gols_visitante": 2,
    "forma_mandante": "LLWWW",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882852",
@@ -1346,7 +1346,7 @@
    "gols_mandante": 0,
    "gols_visitante": 1,
    "forma_mandante": "DDWDW",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882837",
@@ -1369,7 +1369,7 @@
    "visitante": "83",
    "gols_mandante": 2,
    "gols_visitante": 5,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "WWWWW"
   },
   {
@@ -1381,7 +1381,7 @@
    "visitante": "93",
    "gols_mandante": 0,
    "gols_visitante": 0,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DWWLD"
   },
   {
@@ -1441,7 +1441,7 @@
    "visitante": "101",
    "gols_mandante": 1,
    "gols_visitante": 1,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DLWLL"
   },
   {
@@ -1501,7 +1501,7 @@
    "visitante": "102",
    "gols_mandante": 1,
    "gols_visitante": 2,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "WWWWL"
   },
   {
@@ -1513,7 +1513,7 @@
    "visitante": "90",
    "gols_mandante": 1,
    "gols_visitante": 0,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "WWLLD"
   },
   {
@@ -1526,7 +1526,7 @@
    "gols_mandante": 4,
    "gols_visitante": 0,
    "forma_mandante": "DWWLD",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882833",
@@ -1538,7 +1538,7 @@
    "gols_mandante": 0,
    "gols_visitante": 0,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882829",
@@ -1598,7 +1598,7 @@
    "gols_mandante": 0,
    "gols_visitante": 2,
    "forma_mandante": "DLLDW",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882818",
@@ -1621,7 +1621,7 @@
    "visitante": "99",
    "gols_mandante": 2,
    "gols_visitante": 1,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "WLLLL"
   },
   {
@@ -1645,7 +1645,7 @@
    "visitante": "243",
    "gols_mandante": 3,
    "gols_visitante": 1,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DWDDL"
   },
   {
@@ -1670,7 +1670,7 @@
    "gols_mandante": 0,
    "gols_visitante": 1,
    "forma_mandante": "DLLDL",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882826",
@@ -1753,7 +1753,7 @@
    "visitante": "86",
    "gols_mandante": 0,
    "gols_visitante": 3,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DWLWW"
   },
   {
@@ -1766,7 +1766,7 @@
    "gols_mandante": 0,
    "gols_visitante": 2,
    "forma_mandante": "DLLDL",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882810",
@@ -1802,7 +1802,7 @@
    "gols_mandante": 2,
    "gols_visitante": 0,
    "forma_mandante": "WWWWL",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882816",
@@ -1813,7 +1813,7 @@
    "visitante": "83",
    "gols_mandante": 1,
    "gols_visitante": 2,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "WWWWW"
   },
   {
@@ -1850,7 +1850,7 @@
    "gols_mandante": 0,
    "gols_visitante": 1,
    "forma_mandante": "DLWLL",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882797",
@@ -1862,7 +1862,7 @@
    "gols_mandante": 1,
    "gols_visitante": 1,
    "forma_mandante": "DWDDL",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882798",
@@ -1921,8 +1921,8 @@
    "visitante": "1068",
    "gols_mandante": 0,
    "gols_visitante": 3,
-   "forma_mandante": "LDLLL",
-   "forma_visitante": "LWWWL"
+   "forma_mandante": "LLDLL",
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882802",
@@ -1957,7 +1957,7 @@
    "visitante": "101",
    "gols_mandante": 0,
    "gols_visitante": 1,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DLWLL"
   },
   {
@@ -1982,7 +1982,7 @@
    "gols_mandante": 2,
    "gols_visitante": 3,
    "forma_mandante": "DLLDL",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882789",
@@ -2005,7 +2005,7 @@
    "visitante": "97",
    "gols_mandante": 1,
    "gols_visitante": 1,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DWDWD"
   },
   {
@@ -2054,7 +2054,7 @@
    "gols_mandante": 0,
    "gols_visitante": 0,
    "forma_mandante": "DDWDW",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882698",
@@ -2078,7 +2078,7 @@
    "gols_mandante": 2,
    "gols_visitante": 1,
    "forma_mandante": "WWWWW",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882786",
@@ -2168,25 +2168,25 @@
    "id": "401882782",
    "data": "2026-12-06T17:30Z",
    "horario_definido": true,
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_FULL_TIME",
    "mandante": "2922",
    "visitante": "94",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LDLLL",
-   "forma_visitante": "WDWWL"
+   "gols_mandante": 0,
+   "gols_visitante": 3,
+   "forma_mandante": "LLDLL",
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882784",
    "data": "2026-12-06T20:00Z",
    "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FULL_TIME",
    "mandante": "1068",
    "visitante": "244",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LWWWL",
-   "forma_visitante": "WLWDW"
+   "gols_mandante": 5,
+   "gols_visitante": 6,
+   "forma_mandante": "LLWWW",
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882778",
@@ -2269,7 +2269,7 @@
    "visitante": "87",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "LLWWW"
   },
   {
@@ -2281,8 +2281,8 @@
    "visitante": "94",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
-   "forma_visitante": "WDWWL"
+   "forma_mandante": "LLWWW",
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882774",
@@ -2306,7 +2306,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882769",
@@ -2353,7 +2353,7 @@
    "visitante": "88",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DDWDW"
   },
   {
@@ -2402,7 +2402,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882766",
@@ -2425,7 +2425,7 @@
    "visitante": "1538",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DLLDW"
   },
   {
@@ -2450,7 +2450,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWWLD",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882750",
@@ -2462,7 +2462,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DLWLL",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882753",
@@ -2474,7 +2474,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DLLDW",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882748",
@@ -2522,7 +2522,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWLWW",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882752",
@@ -2569,7 +2569,7 @@
    "visitante": "96",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DWWWW"
   },
   {
@@ -2605,7 +2605,7 @@
    "visitante": "87",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "LLWWW"
   },
   {
@@ -2630,7 +2630,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DLLDL",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882741",
@@ -2642,7 +2642,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DDWDW",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882740",
@@ -2689,7 +2689,7 @@
    "visitante": "99",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "WLLLL"
   },
   {
@@ -2701,7 +2701,7 @@
    "visitante": "89",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "LLLLL"
   },
   {
@@ -2726,7 +2726,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882732",
@@ -2737,7 +2737,7 @@
    "visitante": "93",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DWWLD"
   },
   {
@@ -2797,7 +2797,7 @@
    "visitante": "90",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "WWLLD"
   },
   {
@@ -2846,7 +2846,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WWLLD",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882723",
@@ -2881,7 +2881,7 @@
    "visitante": "97",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DWDWD"
   },
   {
@@ -2906,7 +2906,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWLWW",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882718",
@@ -2929,7 +2929,7 @@
    "visitante": "243",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DWDDL"
   },
   {
@@ -2941,7 +2941,7 @@
    "visitante": "88",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DDWDW"
   },
   {
@@ -2954,7 +2954,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WWWWW",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882714",
@@ -2966,7 +2966,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882712",
@@ -3025,7 +3025,7 @@
    "visitante": "3751",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DLLDL"
   },
   {
@@ -3121,7 +3121,7 @@
    "visitante": "102",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "WWWWL"
   },
   {
@@ -3133,7 +3133,7 @@
    "visitante": "243",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DWDDL"
   },
   {
@@ -3145,7 +3145,7 @@
    "visitante": "87",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "LLWWW"
   },
   {
@@ -3194,7 +3194,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWDWD",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882692",
@@ -3206,7 +3206,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLWWW",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882691",
@@ -3230,7 +3230,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882689",
@@ -3253,7 +3253,7 @@
    "visitante": "96",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DWWWW"
   },
   {
@@ -3301,7 +3301,7 @@
    "visitante": "3751",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DLLDL"
   },
   {
@@ -3350,7 +3350,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WLLLL",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882679",
@@ -3362,7 +3362,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DLWLL",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882678",
@@ -3386,7 +3386,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WWWWL",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882676",
@@ -3421,7 +3421,7 @@
    "visitante": "96",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DWWWW"
   },
   {
@@ -3446,7 +3446,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WLLLL",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882670",
@@ -3481,7 +3481,7 @@
    "visitante": "102",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "WWWWL"
   },
   {
@@ -3494,7 +3494,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWLWW",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882667",
@@ -3529,7 +3529,7 @@
    "visitante": "85",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "LLLLL"
   },
   {
@@ -3542,7 +3542,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WWWWW",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882664",
@@ -3554,7 +3554,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WWLLD",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882663",
@@ -3613,7 +3613,7 @@
    "visitante": "1538",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DLLDW"
   },
   {
@@ -3650,7 +3650,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWWLD",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882652",
@@ -3685,7 +3685,7 @@
    "visitante": "89",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "LLLLL"
   },
   {
@@ -3722,7 +3722,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLWWW",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882654",
@@ -3733,7 +3733,7 @@
    "visitante": "1538",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DLLDW"
   },
   {
@@ -3757,8 +3757,8 @@
    "visitante": "2922",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
-   "forma_visitante": "LDLLL"
+   "forma_mandante": "LLWWW",
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882645",
@@ -3806,7 +3806,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLWWW",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882641",
@@ -3853,7 +3853,7 @@
    "visitante": "90",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "WWLLD"
   },
   {
@@ -3925,7 +3925,7 @@
    "visitante": "88",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DDWDW"
   },
   {
@@ -3961,7 +3961,7 @@
    "visitante": "85",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "LLLLL"
   },
   {
@@ -3974,7 +3974,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWLWW",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882627",
@@ -3986,7 +3986,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "LLLLL",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882626",
@@ -3998,7 +3998,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWWWW",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882625",
@@ -4009,7 +4009,7 @@
    "visitante": "1538",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DLLDW"
   },
   {
@@ -4093,8 +4093,8 @@
    "visitante": "2922",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
-   "forma_visitante": "LDLLL"
+   "forma_mandante": "WWDWW",
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882617",
@@ -4129,7 +4129,7 @@
    "visitante": "243",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DWDDL"
   },
   {
@@ -4177,7 +4177,7 @@
    "visitante": "86",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DWLWW"
   },
   {
@@ -4202,7 +4202,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WLLLL",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882614",
@@ -4213,7 +4213,7 @@
    "visitante": "93",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DWWLD"
   },
   {
@@ -4273,8 +4273,8 @@
    "visitante": "244",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
-   "forma_visitante": "WLWDW"
+   "forma_mandante": "LLDLL",
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882602",
@@ -4333,7 +4333,7 @@
    "visitante": "101",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DLWLL"
   },
   {
@@ -4346,7 +4346,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WWWWL",
-   "forma_visitante": "LWWWL"
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882596",
@@ -4357,7 +4357,7 @@
    "visitante": "96",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DWWWW"
   },
   {
@@ -4430,7 +4430,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "WLLLL",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882588",
@@ -4453,8 +4453,8 @@
    "visitante": "94",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
-   "forma_visitante": "WDWWL"
+   "forma_mandante": "WWLWD",
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882587",
@@ -4501,7 +4501,7 @@
    "visitante": "3751",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "DLLDL"
   },
   {
@@ -4549,7 +4549,7 @@
    "visitante": "88",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
+   "forma_mandante": "WWLWD",
    "forma_visitante": "DDWDW"
   },
   {
@@ -4573,8 +4573,8 @@
    "visitante": "1068",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
-   "forma_visitante": "LWWWL"
+   "forma_mandante": "WWDWW",
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882577",
@@ -4597,7 +4597,7 @@
    "visitante": "101",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DLWLL"
   },
   {
@@ -4634,7 +4634,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DDWDW",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882572",
@@ -4646,7 +4646,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DLLDW",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882571",
@@ -4670,7 +4670,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWDWD",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882569",
@@ -4729,7 +4729,7 @@
    "visitante": "93",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LWWWL",
+   "forma_mandante": "LLWWW",
    "forma_visitante": "DWWLD"
   },
   {
@@ -4790,7 +4790,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DLWLL",
-   "forma_visitante": "WLWDW"
+   "forma_visitante": "WWLWD"
   },
   {
    "id": "401882559",
@@ -4802,7 +4802,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWDDL",
-   "forma_visitante": "LDLLL"
+   "forma_visitante": "LLDLL"
   },
   {
    "id": "401882558",
@@ -4813,7 +4813,7 @@
    "visitante": "3751",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WDWWL",
+   "forma_mandante": "WWDWW",
    "forma_visitante": "DLLDL"
   },
   {
@@ -4873,7 +4873,7 @@
    "visitante": "83",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "LDLLL",
+   "forma_mandante": "LLDLL",
    "forma_visitante": "WWWWW"
   },
   {
@@ -4910,7 +4910,7 @@
    "gols_mandante": null,
    "gols_visitante": null,
    "forma_mandante": "DWDWD",
-   "forma_visitante": "WDWWL"
+   "forma_visitante": "WWDWW"
   },
   {
    "id": "401882555",
@@ -4921,8 +4921,8 @@
    "visitante": "1068",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WLWDW",
-   "forma_visitante": "LWWWL"
+   "forma_mandante": "WWLWD",
+   "forma_visitante": "LLWWW"
   },
   {
    "id": "401882548",

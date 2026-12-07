@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-06T17:44:49",
+ "atualizado": "2026-12-07T02:21:18",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -828,6 +828,12 @@
    "n": 3
   },
   {
+   "nome": "Nick Woltemade",
+   "time": "111",
+   "escudo": "juventus",
+   "n": 3
+  },
+  {
    "nome": "Rasmus Højlund",
    "time": "114",
    "escudo": "napoli",
@@ -924,6 +930,12 @@
    "n": 2
   },
   {
+   "nome": "Ardon Jashari",
+   "time": "103",
+   "escudo": "milan",
+   "n": 2
+  },
+  {
    "nome": "Armand Laurienté",
    "time": "3997",
    "escudo": "sassuolo",
@@ -996,9 +1008,21 @@
    "n": 2
   },
   {
+   "nome": "Jérémie Boga",
+   "time": "111",
+   "escudo": "juventus",
+   "n": 2
+  },
+  {
    "nome": "Kenneth Taylor",
    "time": "112",
    "escudo": "lazio",
+   "n": 2
+  },
+  {
+   "nome": "Kerim Alajbegovic",
+   "time": "111",
+   "escudo": "juventus",
    "n": 2
   },
   {
@@ -1035,12 +1059,6 @@
    "nome": "Mikael Ellertsson",
    "time": "3263",
    "escudo": "genoa",
-   "n": 2
-  },
-  {
-   "nome": "Nick Woltemade",
-   "time": "111",
-   "escudo": "juventus",
    "n": 2
   },
   {
@@ -1197,12 +1215,6 @@
    "nome": "Antonio Vergara",
    "time": "114",
    "escudo": "napoli",
-   "n": 1
-  },
-  {
-   "nome": "Ardon Jashari",
-   "time": "103",
-   "escudo": "milan",
    "n": 1
   },
   {
@@ -1416,21 +1428,9 @@
    "n": 1
   },
   {
-   "nome": "Jérémie Boga",
-   "time": "111",
-   "escudo": "juventus",
-   "n": 1
-  },
-  {
    "nome": "Kaiki",
    "time": "2572",
    "escudo": "como",
-   "n": 1
-  },
-  {
-   "nome": "Kerim Alajbegovic",
-   "time": "111",
-   "escudo": "juventus",
    "n": 1
   },
   {
@@ -1852,6 +1852,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Abdoulaye Ndiaye",
+    "time": "115",
+    "escudo": "parma",
+    "amarelos": 1,
+    "vermelhos": 1
+   },
+   {
     "nome": "Alessandro Marcandalli",
     "time": "3263",
     "escudo": "genoa",
@@ -2090,13 +2097,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Abdoulaye Ndiaye",
-    "time": "115",
-    "escudo": "parma",
-    "amarelos": 0,
-    "vermelhos": 1
-   },
-   {
     "nome": "Adam Obert",
     "time": "2925",
     "escudo": "cagliari",
@@ -2156,6 +2156,13 @@
     "nome": "Assane Diao",
     "time": "2572",
     "escudo": "como",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Bayo Youssouf",
+    "time": "118",
+    "escudo": "udinese",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2265,6 +2272,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Giovanni Fabbian",
+    "time": "115",
+    "escudo": "parma",
+    "amarelos": 0,
+    "vermelhos": 1
+   },
+   {
     "nome": "Gonçalo Ramos",
     "time": "103",
     "escudo": "milan",
@@ -2275,6 +2289,13 @@
     "nome": "Hamed Traoré",
     "time": "3263",
     "escudo": "genoa",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Hassane Kamara",
+    "time": "118",
+    "escudo": "udinese",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2685,13 +2706,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Bayo Youssouf",
-    "time": "118",
-    "escudo": "udinese",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Benoît Badiashile",
     "time": "114",
     "escudo": "napoli",
@@ -2954,13 +2968,6 @@
     "nome": "Harry Winks",
     "time": "2925",
     "escudo": "cagliari",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Hassane Kamara",
-    "time": "118",
-    "escudo": "udinese",
     "amarelos": 1,
     "vermelhos": 0
    },
