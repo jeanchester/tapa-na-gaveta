@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07T22:36:31",
+ "atualizado": "2026-12-08T21:13:13",
  "artilheiros": [
   {
    "nome": "Kylian Mbappé",
@@ -744,6 +744,12 @@
    "n": 3
   },
   {
+   "nome": "Georges Mikautadze",
+   "time": "102",
+   "escudo": "villarreal",
+   "n": 3
+  },
+  {
    "nome": "Karim Adeyemi",
    "time": "83",
    "escudo": "barcelona",
@@ -777,6 +783,12 @@
    "nome": "Nicolas Jackson",
    "time": "362",
    "escudo": "villa",
+   "n": 3
+  },
+  {
+   "nome": "Peter Christiansen",
+   "time": "510",
+   "escudo": "viking_fk",
    "n": 3
   },
   {
@@ -819,6 +831,12 @@
    "nome": "Ayase Ueda",
    "time": "166",
    "escudo": "lille",
+   "n": 2
+  },
+  {
+   "nome": "Ayoze Pérez",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 2
   },
   {
@@ -876,9 +894,9 @@
    "n": 2
   },
   {
-   "nome": "Georges Mikautadze",
-   "time": "102",
-   "escudo": "villarreal",
+   "nome": "Gianni Stensness",
+   "time": "510",
+   "escudo": "viking_fk",
    "n": 2
   },
   {
@@ -945,12 +963,6 @@
    "nome": "Michael Olise",
    "time": "132",
    "escudo": "bayern",
-   "n": 2
-  },
-  {
-   "nome": "Peter Christiansen",
-   "time": "510",
-   "escudo": "viking_fk",
    "n": 2
   },
   {
@@ -1272,9 +1284,9 @@
    "n": 1
   },
   {
-   "nome": "Gianni Stensness",
-   "time": "510",
-   "escudo": "viking_fk",
+   "nome": "Givairo Read",
+   "time": "142",
+   "escudo": "feyenoord_rotterdam",
    "n": 1
   },
   {
@@ -1428,6 +1440,12 @@
    "n": 1
   },
   {
+   "nome": "Kristoffer Askildsen",
+   "time": "510",
+   "escudo": "viking_fk",
+   "n": 1
+  },
+  {
    "nome": "Krystof Danek",
    "time": "4411",
    "escudo": "lask_linz",
@@ -1467,6 +1485,12 @@
    "nome": "Lucas Hernández",
    "time": "160",
    "escudo": "paris",
+   "n": 1
+  },
+  {
+   "nome": "Luciano Valente",
+   "time": "142",
+   "escudo": "feyenoord_rotterdam",
    "n": 1
   },
   {
@@ -1602,6 +1626,12 @@
    "n": 1
   },
   {
+   "nome": "Pape Gueye",
+   "time": "102",
+   "escudo": "villarreal",
+   "n": 1
+  },
+  {
    "nome": "Pavel Kacor",
    "time": "494",
    "escudo": "slavia_prague",
@@ -1692,6 +1722,12 @@
    "n": 1
   },
   {
+   "nome": "Steve Solvet",
+   "time": "21922",
+   "escudo": "sabah_fk",
+   "n": 1
+  },
+  {
    "nome": "Suleiman Camara",
    "time": "521",
    "escudo": "slovan_bratislava",
@@ -1725,6 +1761,12 @@
    "nome": "Troy Parrott",
    "time": "244",
    "escudo": "betis",
+   "n": 1
+  },
+  {
+   "nome": "Veljko Simic",
+   "time": "21922",
+   "escudo": "sabah_fk",
    "n": 1
   },
   {
@@ -1798,11 +1840,39 @@
   "limite_amarelos": null,
   "jogadores": [
    {
+    "nome": "Sergi Cardona",
+    "time": "102",
+    "escudo": "villarreal",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Aden McCarthy",
     "time": "21922",
     "escudo": "sabah_fk",
     "amarelos": 1,
     "vermelhos": 1
+   },
+   {
+    "nome": "Carlos Romero",
+    "time": "102",
+    "escudo": "villarreal",
+    "amarelos": 1,
+    "vermelhos": 1
+   },
+   {
+    "nome": "Charles Vanhoutte",
+    "time": "142",
+    "escudo": "feyenoord_rotterdam",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Gianni Stensness",
+    "time": "510",
+    "escudo": "viking_fk",
+    "amarelos": 3,
+    "vermelhos": 0
    },
    {
     "nome": "Hakan Çalhanoglu",
@@ -1841,13 +1911,6 @@
    },
    {
     "nome": "Santiago Mouriño",
-    "time": "102",
-    "escudo": "villarreal",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Sergi Cardona",
     "time": "102",
     "escudo": "villarreal",
     "amarelos": 3,
@@ -1903,13 +1966,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Charles Vanhoutte",
-    "time": "142",
-    "escudo": "feyenoord_rotterdam",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Cristian Martínez",
     "time": "521",
     "escudo": "slovan_bratislava",
@@ -1955,13 +2011,6 @@
     "nome": "Gianluca Mancini",
     "time": "104",
     "escudo": "roma",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Gianni Stensness",
-    "time": "510",
-    "escudo": "viking_fk",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2034,6 +2083,13 @@
     "escudo": "villa",
     "amarelos": 2,
     "vermelhos": 0
+   },
+   {
+    "nome": "Júnior Almeida",
+    "time": "21922",
+    "escudo": "sabah_fk",
+    "amarelos": 0,
+    "vermelhos": 1
    },
    {
     "nome": "Kai Havertz",
@@ -2452,13 +2508,6 @@
     "nome": "Carlos Forbs",
     "time": "570",
     "escudo": "club_brugge",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Carlos Romero",
-    "time": "102",
-    "escudo": "villarreal",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -2995,6 +3044,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Luciano Valente",
+    "time": "142",
+    "escudo": "feyenoord_rotterdam",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Luis Suárez",
     "time": "2250",
     "escudo": "sporting_cp",
@@ -3233,6 +3289,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Oussama Targhaline",
+    "time": "142",
+    "escudo": "feyenoord_rotterdam",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Patrick Dorgu",
     "time": "360",
     "escudo": "man_united",
@@ -3444,6 +3507,13 @@
    },
    {
     "nome": "Tajon Buchanan",
+    "time": "102",
+    "escudo": "villarreal",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Tani Oluwaseyi",
     "time": "102",
     "escudo": "villarreal",
     "amarelos": 1,
