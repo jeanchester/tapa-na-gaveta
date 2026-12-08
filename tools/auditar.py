@@ -406,6 +406,19 @@ def encerrado(pg, base, onde, larg, times):
             ruim(o2, dif)
 
 
+def estatisticas_fim(pg, cid, larg):
+    """Pontos corridos encerrados: Estatísticas não fala de próxima rodada nem de sequência "atual"."""
+    onde = f'estatísticas {cid} {larg}px'
+    if not abrir(pg, '#/estatisticas' + ('' if cid == 'seriea' else '/' + cid), onde):
+        return
+    s = pg.evaluate("""(() => { const t = document.querySelector('#conteudo').innerText;
+        return [/Pendurados/.test(t) && '"Pendurados"', /Suspensos/.test(t) && '"Suspensos"', /jogos que faltam/i.test(t) && '"jogos que faltam"',
+          /(invencibilidade|jejum) atual/.test(t) && 'sequência "atual"', /chega embalado/i.test(t) && '"chega embalado"'].filter(Boolean); })()""")
+    if s:
+        ruim(onde, f'campeonato encerrado ainda mostra {s}')
+    passos.append(f'{onde}: campeonato encerrado')
+
+
 def imagem_ok(pg):
     """A imagem gerada (window.TNG_IMAGEM) não pode ser lisa: precisa de pelo menos 4 cores distintas."""
     return pg.evaluate("""(() => {
@@ -461,6 +474,12 @@ def build_ok():
         ruim('build', 'node tools/build.js falhou, o site não seria publicado: ' + (msg[0].strip() if msg else (r.stderr or r.stdout).strip()[-160:]))
     else:
         passos.append('build de publicação: ok')
+        # quadro de análise com o campeonato encerrado não pode falar em jogo que falta
+        pasta = os.path.join(RAIZ, 'dist', 'analises')
+        for slug in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+            arq = os.path.join(pasta, slug, 'index.html')
+            if os.path.isfile(arq) and 'faltam 0 jogos' in open(arq, encoding='utf-8').read():
+                ruim(f'análise {slug}', 'quadro diz "faltam 0 jogos"')
 
 
 def main():
@@ -500,6 +519,8 @@ def main():
                     simulador(pg, c2, larg, amostra if larg == TELAS[0][0] else amostra[:3])
                 except Exception as e:  # noqa: BLE001
                     ruim(f'{c["id"]} {larg}px', f'o roteiro de navegação parou: {str(e)[:120]}')
+                if feitos == len(liga['jogos']) and not c.get('fase_de_liga'):
+                    estatisticas_fim(pg, c['id'], larg)
             ctx.close()
         ctx = b.new_context(reduced_motion='reduce')
         craft_rotulos(ctx.new_page())

@@ -15,6 +15,7 @@ const C = require('../shared/simulador-core.js');
 
 const N_SIM = 20000, SEMENTE = 2026;
 const CURTO = { athletico: 'Athletico', atleticomg: 'Atlético-MG', bragantino: 'Bragantino', sp: 'São Paulo', vasco: 'Vasco' };
+const FIMNOME = { titulo: 'campeão', libertadores: 'na Libertadores (fase de grupos ou pré)', lib: 'na fase de grupos da Libertadores', pre: 'na pré-Libertadores', sula: 'na Sul-Americana', rb: 'rebaixados' };
 const ZNOME = { titulo: 'título', libertadores: 'Libertadores (fase de grupos ou pré)', lib: 'Libertadores (fase de grupos)', pre: 'pré-Libertadores', sula: 'Sul-Americana', rb: 'rebaixamento' };
 
 function lerArtigo(arq) {
@@ -42,6 +43,8 @@ function gerar(o) {
   const tab = C.tabela(L, {});
   const zs = C.zonasTab(L, tab);
   const ch = C.chances(L, C.monteCarlo(L, {}, M, N_SIM, SEMENTE));
+  // campeonato encerrado: os quadros de chance e de time contam como terminou, sem porcentagem
+  const fim = L.jogos.every((j) => j.feito);
   const nome = (i) => CURTO[L.times[i].slug] || L.times[i].nome;
   const porSigla = (s) => { const i = L.times.findIndex((t) => t.abrev.toUpperCase() === String(s).toUpperCase() || t.slug === String(s).toLowerCase()); if (i < 0) throw new Error('time desconhecido: ' + s); return i; };
   const posDe = []; tab.forEach((x, k) => { posDe[x.i] = k + 1; });
@@ -62,7 +65,8 @@ function gerar(o) {
   function quadros(volta) {
     const escudo = (i, t) => L.times[i].escudo ? '<img class="crest" src="' + volta + 'midia/escudos/' + esc(L.times[i].escudo) + '.png" alt="" width="' + t + '" height="' + t + '" loading="lazy">' : '';
     const link = (i) => '<a href="' + volta + 'simulador/' + L.times[i].slug + '/">' + esc(nome(i)) + '</a>';
-    const nota = 'Dados de ' + esc(dataDados) + ', atualizados a cada rodada. Chances em ' + N_SIM.toLocaleString('pt-BR') + ' simulações do <a href="' + volta + 'como-funciona/">modelo do Tapa na Gaveta</a>.';
+    const nota = fim ? 'O campeonato terminou: os quadros mostram o resultado final, com dados de ' + esc(dataDados) + '.'
+      : 'Dados de ' + esc(dataDados) + ', atualizados a cada rodada. Chances em ' + N_SIM.toLocaleString('pt-BR') + ' simulações do <a href="' + volta + 'como-funciona/">modelo do Tapa na Gaveta</a>.';
     return {
       nota, usados: 0,   // nota dos dados (uma vez, no fim do texto) e quantos quadros a página usou
       tabela(arg) {
@@ -74,6 +78,12 @@ function gerar(o) {
       chances(arg) {
         const z = (arg || 'rb').trim();
         if (!ZNOME[z]) throw new Error('{{chances ' + z + '}}: use titulo, libertadores, lib, pre, sula ou rb');
+        if (fim) {
+          const dentro = (p) => (z === 'titulo' ? p === 1 : z === 'libertadores' ? zs[p - 1] === 'lib' || zs[p - 1] === 'pre' : zs[p - 1] === z);
+          return '<div class="tabela-rola"><table class="tab"><caption>Como terminou: ' + esc(FIMNOME[z]) + '</caption><tbody>' +
+            tab.map((x, k) => (dentro(k + 1) ? '<tr><td class="esq">' + escudo(x.i, 20) + link(x.i) + ' <small>(' + (k + 1) + 'º)</small></td><td><b>' + x.pts + '</b> pontos</td></tr>' : '')).join('') +
+            '</tbody></table></div>';
+        }
         const v = (c) => (z === 'libertadores' ? (c.lib || 0) + (c.pre || 0) : c[z] || 0);
         const lista = ch.filter((c) => v(c) >= 0.005).sort((a, b) => v(b) - v(a));
         return '<div class="tabela-rola"><table class="tab"><caption>Chance de ' + esc(ZNOME[z]) + '</caption><tbody>' +
@@ -97,12 +107,17 @@ function gerar(o) {
       time(arg) {
         const i = porSigla(arg.trim()), x = tab[posDe[i] - 1], c = ch[i];
         const resta = L.jogos.filter((j) => !j.feito && (j.h === i || j.a === i));
+        if (fim) {
+          const z = zs[posDe[i] - 1];
+          const onde = posDe[i] === 1 ? 'Campeão' : z === 'rb' ? 'Zona de rebaixamento' : z ? 'Faixa: ' + (z === 'lib' ? 'Libertadores' : z === 'pre' ? 'pré-Libertadores' : 'Sul-Americana') : 'Fora das faixas de vaga e de queda';
+          return '<div class="ficha">' + escudo(i, 44) + '<div><b>' + link(i) + '</b><span>Terminou em ' + posDe[i] + 'º, com ' + x.pts + ' pontos</span><span>' + onde + '</span></div></div>';
+        }
         return '<div class="ficha">' + escudo(i, 44) + '<div><b>' + link(i) + '</b><span>' + posDe[i] + 'º · ' + x.pts + ' pontos · faltam ' + resta.length + ' jogos (até ' + (x.pts + 3 * resta.length) + ' pontos)</span>' +
           '<span>Título ' + pct(c.titulo) + ' · Libertadores ' + pct((c.lib || 0) + (c.pre || 0)) + ' · Sul-Americana ' + pct(c.sula || 0) + ' · rebaixamento ' + pct(c.rb) + '</span></div></div>';
       },
       simular(arg) {
         const i = porSigla(arg.trim());
-        return '<p class="cta-simular"><a class="btn primario" href="' + volta + '#/simulador/' + L.times[i].slug + '">Simular os jogos ' + (L.times[i].slug === 'chapecoense' ? 'da ' : 'do ') + esc(nome(i)) + '</a></p>';
+        return '<p class="cta-simular"><a class="btn primario" href="' + volta + '#/simulador/' + L.times[i].slug + '">' + (fim ? 'Ver a tabela final' : 'Simular os jogos ' + (L.times[i].slug === 'chapecoense' ? 'da ' : 'do ') + esc(nome(i))) + '</a></p>';
       },
     };
   }
@@ -133,7 +148,7 @@ function gerar(o) {
       '<p class="assinatura">Por <b>' + esc(meta.autor) + '</b>, ' + esc(dataTxt(meta.data)) + (meta.rodada ? ', rodada ' + esc(meta.rodada) : '') + (meta.atualizado ? ' (atualizado em ' + esc(dataTxt(meta.atualizado)) + ')' : '') + '</p>' +
       md(corpo, Q, arq) +
       // uma nota só, no fim (antes ia embaixo de cada quadro: até 4 vezes a mesma frase na página)
-      '<p class="fonte">O texto é a opinião de quem assina. ' + (Q.usados ? Q.nota + ' ' : '') + 'Os quadros saem dos dados oficiais da rodada e do <a href="' + volta + 'como-funciona/">modelo do simulador</a>; não são dicas de aposta.</p>';
+      '<p class="fonte">O texto é a opinião de quem assina. ' + (Q.usados ? Q.nota + ' ' : '') + 'Os quadros saem dos resultados da ESPN (não oficiais)' + (fim ? '.' : ' e do <a href="' + volta + 'como-funciona/">modelo do simulador</a>; não são dicas de aposta.') + '</p>';
     if (meta.rascunho) html = '<p class="aviso-rascunho">Rascunho: esta página ainda não foi publicada (não aparece no Google nem na lista de análises).</p>' + html;
     const p = { caminho: 'analises/' + slug + '/', og: meta.og || 'simulador', titulo: meta.titulo, descricao: meta.descricao, data: meta.data, autor: meta.autor };
     const ld = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: meta.titulo, description: meta.descricao, datePublished: meta.data, dateModified: meta.atualizado || meta.data, author: { '@type': 'Person', name: meta.autor }, publisher: { '@type': 'Organization', name: 'Tapa na Gaveta' } }).replace(/</g, '\\u003c') + '</script>';
