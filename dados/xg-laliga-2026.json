@@ -1,7 +1,7 @@
 {
 "fonte":"ESPN, súmula de cada jogo (xG sofrido pelos goleiros ou soma do xG dos jogadores)",
 "modelo_e":3,
-"atualizado":"2026-12-07T23:14:41+00:00",
+"atualizado":"2026-12-10T00:21:13+00:00",
 "jogos":{
 "401882698":[
 0.252,
@@ -371,6 +371,11 @@
 "401882848":[
 0.95,
 0.624,
+"g"
+],
+"401882849":[
+0.809,
+1.999,
 "g"
 ],
 "401882850":[
@@ -761,7 +766,7 @@
 },
 "sem_xg":{},
 "cobertura":{
-"encerrados":151,
-"com_xg":151
+"encerrados":152,
+"com_xg":152
 }
 }
