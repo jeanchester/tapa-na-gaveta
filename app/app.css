@@ -867,6 +867,9 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
 .ini-secoes p { margin: 6px 0 0; color: var(--ink-2); font-size: 14.5px; }
 .ini-secoes .seta { position: absolute; right: 16px; top: 20px; width: 22px; height: 22px; color: var(--ink-3); transition: transform var(--t-ui) var(--ease-out); }
 .ini-secoes a:hover .seta { transform: translateX(4px); color: var(--ink); }
+/* análises na tela inicial: título longo, então letra de texto e resumo em duas linhas */
+.ini-analises .ini-secoes b { display: block; font: 700 16.5px/1.3 var(--f-text); letter-spacing: 0; text-wrap: balance; }
+.ini-analises .ini-secoes p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-wrap: pretty; }
 .ini-sobre { background: var(--head-bg); color: var(--head-ink); margin: 8px calc(50% - 50vw) -1px; padding: 40px calc(50vw - 50%) 44px; }
 .ini-sobre-in { max-width: 680px; }
 .ini-sobre .kicker { color: #aeb8da; }

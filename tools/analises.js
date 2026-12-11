@@ -17,6 +17,12 @@ const N_SIM = 20000, SEMENTE = 2026;
 const CURTO = { athletico: 'Athletico', atleticomg: 'Atlético-MG', bragantino: 'Bragantino', sp: 'São Paulo', vasco: 'Vasco' };
 const ZNOME = { titulo: 'título', libertadores: 'Libertadores (fase de grupos ou pré)', lib: 'Libertadores (fase de grupos)', pre: 'pré-Libertadores', sula: 'Sul-Americana', rb: 'rebaixamento' };
 
+// hoje em Brasília (TNG_HOJE=AAAA-MM-DD simula outro dia, para conferir o agendamento)
+function hoje() {
+  if (process.env.TNG_HOJE) return process.env.TNG_HOJE;
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
 function lerArtigo(arq) {
   const bruto = fs.readFileSync(arq, 'utf8').replace(/\r\n/g, '\n');
   const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(bruto);
@@ -25,6 +31,10 @@ function lerArtigo(arq) {
   m[1].split('\n').forEach((l) => { const k = l.indexOf(':'); if (k > 0) meta[l.slice(0, k).trim()] = l.slice(k + 1).trim(); });
   ['titulo', 'descricao', 'data', 'autor'].forEach((c) => { if (!meta[c]) throw new Error(arq + ': falta "' + c + '" no cabeçalho'); });
   meta.rascunho = /^(sim|s|true|1)$/i.test(meta.rascunho || 'sim');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.data)) throw new Error(arq + ': "data" precisa ser AAAA-MM-DD');
+  // data no futuro = agendada: fica fora do ar (como rascunho) até o dia; o site é republicado
+  // duas vezes por dia pelo robô dos dados, então ela entra sozinha na manhã da data
+  meta.agendada = !meta.rascunho && meta.data > hoje();
   return { meta, corpo: m[2] };
 }
 
@@ -107,7 +117,7 @@ function gerar(o) {
     };
   }
 
-  // Markdown simples: ## título, parágrafos, - listas, > citação, **negrito**, *itálico*, [link](url)
+  // Markdown simples: ## título, parágrafos, - listas, > citação, | tabela |, **negrito**, *itálico*, [link](url)
   function md(txt, Q, arq) {
     const inline = (s) => esc(s).replace(/&quot;/g, '"').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>')
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => '<a href="' + u.replace(/"/g, '%22') + '">' + t + '</a>');
@@ -116,6 +126,15 @@ function gerar(o) {
       const b = bloco.trim(); if (!b) return;
       const q = /^\{\{\s*(\w+)\s*([^}]*)\}\}$/.exec(b);
       if (q) { if (typeof Q[q[1]] !== 'function') throw new Error(arq + ': quadro desconhecido {{' + q[1] + '}}'); Q.usados++; out.push(Q[q[1]](q[2].trim())); return; }
+      // tabela: | a | b | / |---|---| / | 1 | 2 |   (coluna com só número, sinal ou % fica centralizada)
+      if (/^\|.*\|$/.test(b.split('\n')[0]) && /^\|[\s:|-]+\|$/.test((b.split('\n')[1] || '').trim())) {
+        const ls = b.split('\n').map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+        const corpo = ls.slice(2);
+        const esq = ls[0].map((c, k) => corpo.some((r) => r[k] && !/^[+\-−]?[\d.,]+[%º]?$|^[\d]+ x [\d]+$/.test(r[k])));
+        out.push('<div class="tabela-rola"><table class="tab"><thead><tr>' + ls[0].map((c, k) => '<th' + (esq[k] ? ' class="esq"' : '') + '>' + inline(c) + '</th>').join('') + '</tr></thead><tbody>' +
+          corpo.map((r) => '<tr>' + r.map((c, k) => '<td' + (esq[k] ? ' class="esq"' : '') + '>' + inline(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>');
+        return;
+      }
       if (/^#{2,3} /.test(b)) { const n = /^(#+)/.exec(b)[1].length; out.push('<h' + n + '>' + inline(b.replace(/^#+ /, '')) + '</h' + n + '>'); return; }
       if (/^[-*] /.test(b)) { out.push('<ul>' + b.split('\n').map((l) => '<li>' + inline(l.replace(/^[-*] /, '')) + '</li>').join('') + '</ul>'); return; }
       if (/^> /.test(b)) { out.push('<blockquote>' + inline(b.replace(/^> ?/gm, '')) + '</blockquote>'); return; }
@@ -135,10 +154,11 @@ function gerar(o) {
       // uma nota só, no fim (antes ia embaixo de cada quadro: até 4 vezes a mesma frase na página)
       '<p class="fonte">O texto é a opinião de quem assina. ' + (Q.usados ? Q.nota + ' ' : '') + 'Os quadros saem dos dados oficiais da rodada e do <a href="' + volta + 'como-funciona/">modelo do simulador</a>; não são dicas de aposta.</p>';
     if (meta.rascunho) html = '<p class="aviso-rascunho">Rascunho: esta página ainda não foi publicada (não aparece no Google nem na lista de análises).</p>' + html;
-    const p = { caminho: 'analises/' + slug + '/', og: meta.og || 'simulador', titulo: meta.titulo, descricao: meta.descricao, data: meta.data, autor: meta.autor };
+    else if (meta.agendada) html = '<p class="aviso-rascunho">Agendada para ' + esc(dataTxt(meta.data)) + ': até lá não aparece no Google nem na lista de análises.</p>' + html;
+    const p = { caminho: 'analises/' + slug + '/', og: meta.og || 'simulador', titulo: meta.titulo, descricao: meta.descricao, data: meta.data, autor: meta.autor, lastmod: meta.atualizado || meta.data };
     const ld = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: meta.titulo, description: meta.descricao, datePublished: meta.data, dateModified: meta.atualizado || meta.data, author: { '@type': 'Person', name: meta.autor }, publisher: { '@type': 'Organization', name: 'Tapa na Gaveta' } }).replace(/</g, '\\u003c') + '</script>';
     let pagina = casca(p, html, volta, { href: volta + '#/simulador', rotulo: 'Simular' }).replace('</head>', '  ' + ld + '\n</head>');
-    if (meta.rascunho) { pagina = pagina.replace('</head>', '  <meta name="robots" content="noindex, nofollow">\n</head>'); p.semIndice = true; }
+    if (meta.rascunho || meta.agendada) { pagina = pagina.replace('</head>', '  <meta name="robots" content="noindex, nofollow">\n</head>'); p.semIndice = true; }
     else publicadas.push(p);
     gravar(p.caminho + 'index.html', pagina);
     paginas.push(p);
@@ -146,9 +166,11 @@ function gerar(o) {
 
   // lista de análises (só as publicadas, da mais nova para a mais antiga)
   publicadas.sort((a, b) => (a.data < b.data ? 1 : -1));
-  const lista = '<h1>Análises</h1><p class="lead">A reta final do Brasileirão 2026 contada por quem faz o simulador: o que cada time precisa, as contas da Libertadores e da zona de rebaixamento, sempre com os números da rodada.</p>' +
+  const lista = '<h1>Análises</h1><p class="lead">O Brasileirão, a Série B e a Champions contados por quem faz o simulador: o que cada time precisa, as contas das vagas e do rebaixamento, o balanço da temporada e o que os números mostram que a tabela esconde.</p>' +
     (publicadas.length ? '<ul class="lista-analises">' + publicadas.map((p) => '<li><a href="../' + p.caminho + '">' + esc(p.titulo) + '</a><span>' + esc(p.descricao) + '</span><small>' + esc(p.autor) + ' · ' + esc(dataTxt(p.data)) + '</small></li>').join('') + '</ul>' : '<p>As primeiras análises saem nos próximos dias.</p>');
-  const idx = { caminho: 'analises/', og: 'simulador', titulo: 'Análises do Brasileirão 2026', descricao: 'Análises da reta final do Brasileirão 2026: o que cada time precisa, Libertadores, rebaixamento e as contas da rodada.' };
+  const idx = { caminho: 'analises/', og: 'simulador', titulo: 'Análises do Brasileirão, da Série B e da Champions', descricao: 'Análises do Tapa na Gaveta: o que cada time precisa, vagas, rebaixamento, o balanço da temporada e os números por trás da tabela.', lastmod: publicadas.length ? publicadas[0].lastmod : undefined };
+  // as mais novas, para a tela inicial do site (app/abas/inicio.js) e a home estática (tools/build.js)
+  gravar('analises/lista.json', JSON.stringify(publicadas.slice(0, 6).map((p) => ({ caminho: p.caminho, titulo: p.titulo, descricao: p.descricao, data: p.data, autor: p.autor }))));
   if (!publicadas.length) idx.semIndice = true;
   let pIdx = casca(idx, lista, '../');
   if (!publicadas.length) pIdx = pIdx.replace('</head>', '  <meta name="robots" content="noindex, follow">\n</head>');

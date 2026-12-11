@@ -154,11 +154,69 @@ geradas.forEach((g) => {
   if (k >= 0) paginas[k] = g; else paginas.push(g);
 });
 
+// ------------------------------------------------------------------ página inicial em HTML
+// O site abre pelo app.js (rotas com #), que o Google e a revisão do AdSense nem sempre rodam. O
+// bloco <article class="texto"> do index.html é o que eles leem: aqui ele vira a porta de entrada de
+// verdade, com o campeonato, as análises mais novas, os jogos e quem faz. O app.js troca ao abrir.
+{
+  const C = require('../shared/simulador-core.js');
+  const liga = JSON.parse(fs.readFileSync(path.join(raiz, 'dados/brasileirao-2026.json'), 'utf8'));
+  const regras = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/regras-brasileirao-2026.json'), 'utf8'));
+  const L = C.preparar(liga, regras), tab = C.tabela(L, {}), zs = C.zonasTab(L, tab);
+  const faltam = L.jogos.filter((j) => !j.feito).length;
+  const CURTO = { athletico: 'Athletico', atleticomg: 'Atlético-MG', bragantino: 'Bragantino', sp: 'São Paulo', vasco: 'Vasco' };
+  const nome = (i) => CURTO[L.times[i].slug] || L.times[i].nome;
+  const lk = (i) => '<a href="simulador/' + L.times[i].slug + '/">' + esc(nome(i)) + '</a>';
+  const juntar = (xs) => xs.join(', ').replace(/, ([^,]*)$/, ' e $1');
+  const naZona = (id) => tab.filter((x, k) => zs[k] === id).map((x) => lk(x.i));
+  const lider = tab[0];
+  const campeonato = faltam
+    ? '<p>Faltam ' + faltam + ' jogos. ' + lk(lider.i) + ' lidera com ' + lider.pts + ' pontos, ' + (lider.pts - tab[1].pts) + ' à frente ' + (L.times[tab[1].i].slug === 'chapecoense' ? 'da ' : 'do ') + lk(tab[1].i) + '. No <a href="#/simulador">simulador</a> dá para chutar cada placar que falta e ver onde cada time termina; o <a href="brasileirao-2026/">panorama do campeonato</a> traz a tabela, os jogos e as chances de todo mundo.</p>'
+    : '<p>O campeonato terminou com ' + (L.times[lider.i].slug === 'chapecoense' ? 'a ' : 'o ') + lk(lider.i) + (L.times[lider.i].slug === 'chapecoense' ? ' campeã, ' : ' campeão, ') + lider.pts + ' pontos em 38 jogos. ' +
+      (() => {
+        // vagas pela tabela (do 1º para baixo, sem buraco) e quem entrou por fora (finalista da Copa do Brasil)
+        let k = 0; const pela = [];
+        while (k < tab.length && (zs[k] === 'lib' || zs[k] === 'pre')) pela.push(lk(tab[k++].i));
+        const fora = tab.filter((x, j) => j >= k && (zs[j] === 'lib' || zs[j] === 'pre')).map((x) => lk(x.i));
+        return pela.length ? 'Foram à Libertadores ' + juntar(pela) + (fora.length ? ', além ' + (fora.length > 1 ? 'de ' : 'do ') + juntar(fora) + ', pela Copa do Brasil' : '') + '; ' : '';
+      })() +
+      'caíram ' + juntar(naZona('rb')) + '. A <a href="brasileirao-2026/">tabela final com as vagas</a> está no ar, e no <a href="#/simulador">simulador</a> dá para refazer a temporada com os seus placares.</p>';
+  const competicoes = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/competicoes.json'), 'utf8')).lista.map((c) => c.rotulo);
+  let ultimas = [];
+  try { ultimas = JSON.parse(ler('analises/lista.json')); } catch (e) { /* sem análises publicadas */ }
+  const dataTxt = (iso) => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso + 'T12:00:00-03:00'));
+  const corpo =
+    '<h1>Simulador do Brasileirão feito por torcedores</h1>' +
+    '<p class="lead">O Tapa na Gaveta é um simulador de campeonato: você chuta os placares dos jogos que faltam, vê a tabela mudar na hora e descobre onde o seu time termina, com os critérios de desempate do regulamento e as chances de título, vaga e rebaixamento calculadas por um modelo aberto.</p>' +
+    '<p>Dá para simular ' + juntar(competicoes.map(esc)) + '. Também tem estatísticas da temporada, montagem de escalação e três jogos de futebol.</p>' +
+    '<p class="cta"><a class="btn primario" href="#/simulador">Abrir o simulador</a></p>' +
+    '<h2>Brasileirão 2026</h2>' + campeonato +
+    (ultimas.length ? '<h2>Análises mais recentes</h2><ul class="lista-analises">' + ultimas.map((a) => '<li><a href="' + esc(a.caminho) + '">' + esc(a.titulo) + '</a><span>' + esc(a.descricao) + '</span><small>' + esc(a.autor) + ', ' + esc(dataTxt(a.data)) + '</small></li>').join('') + '</ul><p><a href="analises/">Todas as análises</a></p>' : '') +
+    '<h2>Os jogos</h2><ul>' +
+    '<li><a href="jogar/milhao/">Jogo do Milhão do Futebol</a>: quiz de 16 perguntas, de R$ 1 mil a R$ 1 milhão, com futebol brasileiro, europeu, Copa do Mundo e um modo só de escudos.</li>' +
+    '<li><a href="jogar/draft/">Football Draft</a>: sorteie clubes e seleções de várias épocas, escolha um jogador de cada e leve o seu time para uma campanha inteira.</li>' +
+    '<li><a href="jogar/fast/">Fast Football</a>: futebol relâmpago numa arena redonda, com uma barra giratória no meio que muda o rumo da bola.</li></ul>' +
+    '<h2>Quem faz</h2><p>Somos seis amigos, engenheiros civis formados na Poli-USP, que passavam as últimas rodadas fazendo conta no guardanapo. Os dados vêm da ESPN e são atualizados duas vezes por dia; o modelo está explicado em <a href="como-funciona/">como funciona</a> e os desempates em <a href="criterios-de-desempate/">critérios de desempate</a>. Mais sobre a gente em <a href="sobre/">quem somos</a>; erros e ideias, pelo <a href="contato/">contato</a>.</p>' +
+    '<p>Leia também a nossa <a href="privacidade/">política de privacidade</a> e os <a href="termos/">termos de uso</a>.</p>';
+  const h = ler('index.html'), a = h.indexOf('<article class="texto">'), b = h.indexOf('</article>', a);
+  if (a < 0 || b < 0) throw new Error('index.html mudou: não achei o <article class="texto"> da página inicial');
+  gravar('index.html', h.slice(0, a) + '<article class="texto">' + corpo + h.slice(b));
+  const ini = paginas.find((p) => p.caminho === '');
+  if (ini) ini.lastmod = [ultimas.length ? ultimas[0].data : '', ultimaRodada(L)].sort().pop();
+  const pan = paginas.find((p) => p.caminho === 'brasileirao-2026/');
+  if (pan) pan.lastmod = ultimaRodada(L);
+}
+// data do último jogo disputado (o que muda as páginas feitas dos dados)
+function ultimaRodada(L) {
+  return L.jogos.filter((j) => j.feito).map((j) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date(j.data))).sort().pop() || '';
+}
+
 // ------------------------------------------------------------------ sitemap e robots
+// lastmod só onde a data é verdadeira (análise: data ou "atualizado"; campeonato: último jogo).
+// Data de build em tudo diz ao Google que tudo mudou hoje, o que ele aprende a ignorar.
 if (site) {
-  const hoje = new Date().toISOString().slice(0, 10);
   gravar('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    paginas.filter((p) => !p.semIndice).map((p) => '  <url><loc>' + esc(abs(p.caminho)) + '</loc><lastmod>' + hoje + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+    paginas.filter((p) => !p.semIndice).map((p) => '  <url><loc>' + esc(abs(p.caminho)) + '</loc>' + (p.lastmod ? '<lastmod>' + p.lastmod + '</lastmod>' : '') + '</url>').join('\n') + '\n</urlset>\n');
   gravar('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + site + 'sitemap.xml\n');
 } else {
   gravar('robots.txt', 'User-agent: *\nAllow: /\n');

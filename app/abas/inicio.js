@@ -27,10 +27,20 @@
         '<div class="sec-title"><h2>O que tem aqui</h2></div>' +
         '<ul class="ini-secoes">' + SECOES.map((s) =>
           '<li><a href="#/' + s.id + '"><b>' + s.t + '</b><p>' + s.p + '</p>' + SETA + '</a></li>').join('') + '</ul>' +
+        '<div class="ini-analises" hidden><div class="sec-title"><h2>Análises</h2></div><ul class="ini-secoes"></ul></div>' +
         '<section class="ini-sobre"><div class="ini-sobre-in">' +
         '<h2>Seis amigos, uma calculadora e muita reta final</h2>' +
         '<p>Somos seis amigos, engenheiros civis formados na USP. A gente passava as últimas rodadas fazendo conta no guardanapo: quantos pontos faltam, quem pega quem, o que precisa acontecer. Montamos o simulador que queríamos usar, com dados atualizados todo dia e um modelo de probabilidades aberto.</p>' +
         '<p class="ini-links"><a href="#/sobre">Leia mais sobre o projeto</a><a href="#/modelo">Como as chances são calculadas</a></p></div></section>';
+      // as análises mais novas (analises/lista.json sai do build; sem ele, o bloco fica escondido)
+      if (!T.ARTIFACT) fetch('analises/lista.json').then((r) => (r.ok ? r.json() : [])).then((lista) => {
+        const box = view.querySelector('.ini-analises');
+        if (!box || !lista.length) return;
+        box.querySelector('ul').innerHTML = lista.slice(0, 3).map((a) =>
+          '<li><a href="' + esc(a.caminho) + '"><b>' + esc(a.titulo) + '</b><p>' + esc(a.descricao) + '</p>' + SETA + '</a></li>').join('') +
+          '<li><a href="analises/"><b>Todas as análises</b><p>O balanço da temporada, as contas das vagas e o que os números mostram.</p>' + SETA + '</a></li>';
+        box.hidden = false;
+      }).catch(() => { /* sem lista: a tela inicial segue sem o bloco */ });
       return null;
     },
   });
