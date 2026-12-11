@@ -1,6 +1,12 @@
 {
- "atualizado": "2026-12-09T23:56:20",
+ "atualizado": "2026-12-11T02:25:02",
  "artilheiros": [
+  {
+   "nome": "Kylian Mbappé",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 8
+  },
   {
    "nome": "Nicolo Tresoldi",
    "time": "570",
@@ -14,27 +20,27 @@
    "n": 6
   },
   {
-   "nome": "Erling Haaland",
-   "time": "382",
-   "escudo": "city",
-   "n": 6
-  },
-  {
-   "nome": "Kylian Mbappé",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 6
-  },
-  {
    "nome": "Tasos Douvikas",
    "time": "2572",
    "escudo": "como",
    "n": 6
   },
   {
+   "nome": "Erling Haaland",
+   "time": "382",
+   "escudo": "city",
+   "n": 6
+  },
+  {
    "nome": "Donyell Malen",
    "time": "104",
    "escudo": "roma",
+   "n": 5
+  },
+  {
+   "nome": "Serhou Guirassy",
+   "time": "124",
+   "escudo": "dortmund",
    "n": 5
   },
   {
@@ -56,27 +62,21 @@
    "n": 4
   },
   {
+   "nome": "Ermedin Demirovic",
+   "time": "134",
+   "escudo": "stuttgart",
+   "n": 4
+  },
+  {
    "nome": "Fabián Ruiz",
    "time": "160",
    "escudo": "paris",
    "n": 4
   },
   {
-   "nome": "Serhou Guirassy",
-   "time": "124",
-   "escudo": "dortmund",
-   "n": 4
-  },
-  {
    "nome": "Ousmane Dembélé",
    "time": "160",
    "escudo": "paris",
-   "n": 4
-  },
-  {
-   "nome": "Ermedin Demirovic",
-   "time": "134",
-   "escudo": "stuttgart",
    "n": 4
   },
   {
@@ -92,9 +92,45 @@
    "n": 3
   },
   {
+   "nome": "Nico Paz",
+   "time": "2572",
+   "escudo": "como",
+   "n": 3
+  },
+  {
+   "nome": "Mason Greenwood",
+   "time": "436",
+   "escudo": "fenerbahce",
+   "n": 3
+  },
+  {
+   "nome": "Jude Bellingham",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 3
+  },
+  {
    "nome": "Nicolas Jackson",
    "time": "362",
    "escudo": "villa",
+   "n": 3
+  },
+  {
+   "nome": "Federico Valverde",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 3
+  },
+  {
+   "nome": "Florian Thauvin",
+   "time": "175",
+   "escudo": "lens",
+   "n": 3
+  },
+  {
+   "nome": "Florian Wirtz",
+   "time": "364",
+   "escudo": "liverpool",
    "n": 3
   },
   {
@@ -104,9 +140,27 @@
    "n": 3
   },
   {
+   "nome": "Viktor Gyökeres",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 3
+  },
+  {
    "nome": "Anthony Gordon",
    "time": "83",
    "escudo": "barcelona",
+   "n": 3
+  },
+  {
+   "nome": "Bradley Barcola",
+   "time": "364",
+   "escudo": "liverpool",
+   "n": 3
+  },
+  {
+   "nome": "Alexis Mac Allister",
+   "time": "364",
+   "escudo": "liverpool",
    "n": 3
   },
   {
@@ -128,24 +182,6 @@
    "n": 3
   },
   {
-   "nome": "Nico Paz",
-   "time": "2572",
-   "escudo": "como",
-   "n": 3
-  },
-  {
-   "nome": "Federico Valverde",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 3
-  },
-  {
-   "nome": "Bradley Barcola",
-   "time": "364",
-   "escudo": "liverpool",
-   "n": 3
-  },
-  {
    "nome": "Matheus Cunha",
    "time": "360",
    "escudo": "man_united",
@@ -158,7 +194,7 @@
    "n": 3
   },
   {
-   "nome": "Alexis Mac Allister",
+   "nome": "Alexander Isak",
    "time": "364",
    "escudo": "liverpool",
    "n": 3
@@ -182,9 +218,15 @@
    "n": 3
   },
   {
-   "nome": "Alexander Isak",
-   "time": "364",
-   "escudo": "liverpool",
+   "nome": "Ayase Ueda",
+   "time": "166",
+   "escudo": "lille",
+   "n": 3
+  },
+  {
+   "nome": "Lautaro Martínez",
+   "time": "110",
+   "escudo": "inter",
    "n": 3
   },
   {
@@ -200,16 +242,16 @@
    "n": 3
   },
   {
-   "nome": "Lautaro Martínez",
-   "time": "110",
-   "escudo": "inter",
-   "n": 3
-  },
-  {
    "nome": "Cucho Hernández",
    "time": "244",
    "escudo": "betis",
    "n": 3
+  },
+  {
+   "nome": "Archie Brown",
+   "time": "436",
+   "escudo": "fenerbahce",
+   "n": 2
   },
   {
    "nome": "Gianni Stensness",
@@ -258,48 +300,6 @@
    "time": "104",
    "escudo": "roma",
    "n": 2
-  },
-  {
-   "nome": "Issa Doumbia",
-   "time": "2250",
-   "escudo": "sporting_cp",
-   "n": 2
-  },
-  {
-   "nome": "Baris Alper Yilmaz",
-   "time": "432",
-   "escudo": "galatasaray",
-   "n": 2
-  },
-  {
-   "nome": "Joy-Lance Mickels",
-   "time": "21922",
-   "escudo": "sabah_fk",
-   "n": 2
-  },
-  {
-   "nome": "Santiago Mouriño",
-   "time": "102",
-   "escudo": "villarreal",
-   "n": 2
-  },
-  {
-   "nome": "Erik Botheim",
-   "time": "510",
-   "escudo": "viking_fk",
-   "n": 2
-  },
-  {
-   "nome": "Fermín López",
-   "time": "83",
-   "escudo": "barcelona",
-   "n": 2
-  },
-  {
-   "nome": "Rayan Cherki",
-   "time": "382",
-   "escudo": "city",
-   "n": 2
   }
  ],
  "assistencias": [
@@ -322,13 +322,13 @@
    "n": 4
   },
   {
-   "nome": "Brahim Díaz",
+   "nome": "Arda Güler",
    "time": "86",
    "escudo": "real_madrid",
    "n": 4
   },
   {
-   "nome": "Arda Güler",
+   "nome": "Brahim Díaz",
    "time": "86",
    "escudo": "real_madrid",
    "n": 4
@@ -340,9 +340,21 @@
    "n": 3
   },
   {
+   "nome": "Florian Thauvin",
+   "time": "175",
+   "escudo": "lens",
+   "n": 3
+  },
+  {
    "nome": "Matìas Soulè",
    "time": "104",
    "escudo": "roma",
+   "n": 3
+  },
+  {
+   "nome": "Rio Ngumoha",
+   "time": "364",
+   "escudo": "liverpool",
    "n": 3
   },
   {
@@ -352,13 +364,31 @@
    "n": 3
   },
   {
+   "nome": "Fábio Silva",
+   "time": "124",
+   "escudo": "dortmund",
+   "n": 3
+  },
+  {
+   "nome": "Yan Diomande",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 3
+  },
+  {
    "nome": "Christopher Nkunku",
    "time": "11420",
    "escudo": "leipzig",
    "n": 3
   },
   {
-   "nome": "Rio Ngumoha",
+   "nome": "Yvan Dibango",
+   "time": "4411",
+   "escudo": "lask_linz",
+   "n": 3
+  },
+  {
+   "nome": "Kostas Tsimikas",
    "time": "364",
    "escudo": "liverpool",
    "n": 3
@@ -382,21 +412,9 @@
    "n": 3
   },
   {
-   "nome": "Yvan Dibango",
-   "time": "4411",
-   "escudo": "lask_linz",
-   "n": 3
-  },
-  {
    "nome": "Harry Kane",
    "time": "132",
    "escudo": "bayern",
-   "n": 3
-  },
-  {
-   "nome": "Kostas Tsimikas",
-   "time": "364",
-   "escudo": "liverpool",
    "n": 3
   },
   {
@@ -404,6 +422,18 @@
    "time": "494",
    "escudo": "slavia_prague",
    "n": 3
+  },
+  {
+   "nome": "Jacobo Ramón",
+   "time": "2572",
+   "escudo": "como",
+   "n": 2
+  },
+  {
+   "nome": "Archie Brown",
+   "time": "436",
+   "escudo": "fenerbahce",
+   "n": 2
   },
   {
    "nome": "Ivan Lepinjica",
@@ -424,6 +454,12 @@
    "n": 2
   },
   {
+   "nome": "Kylian Mbappé",
+   "time": "86",
+   "escudo": "real_madrid",
+   "n": 2
+  },
+  {
    "nome": "Vitinha",
    "time": "160",
    "escudo": "paris",
@@ -433,6 +469,18 @@
    "nome": "Emmanuel Dennis Ayaosi",
    "time": "494",
    "escudo": "slavia_prague",
+   "n": 2
+  },
+  {
+   "nome": "Sondre Brunstad Fet",
+   "time": "2980",
+   "escudo": "bodoglimt",
+   "n": 2
+  },
+  {
+   "nome": "Deniz Undav",
+   "time": "134",
+   "escudo": "stuttgart",
    "n": 2
   },
   {
@@ -448,9 +496,33 @@
    "n": 2
   },
   {
+   "nome": "Noni Madueke",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 2
+  },
+  {
+   "nome": "Viktor Gyökeres",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 2
+  },
+  {
+   "nome": "Isco",
+   "time": "244",
+   "escudo": "betis",
+   "n": 2
+  },
+  {
    "nome": "Fermín López",
    "time": "83",
    "escudo": "barcelona",
+   "n": 2
+  },
+  {
+   "nome": "Robert Ljubicic",
+   "time": "4411",
+   "escudo": "lask_linz",
    "n": 2
   },
   {
@@ -466,111 +538,15 @@
    "n": 2
   },
   {
-   "nome": "Georges Mikautadze",
-   "time": "102",
-   "escudo": "villarreal",
-   "n": 2
-  },
-  {
-   "nome": "Jacobo Ramón",
-   "time": "2572",
-   "escudo": "como",
-   "n": 2
-  },
-  {
-   "nome": "Pau Torres",
-   "time": "362",
-   "escudo": "villa",
-   "n": 2
-  },
-  {
-   "nome": "Kylian Mbappé",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 2
-  },
-  {
-   "nome": "Joshua Kimmich",
-   "time": "132",
-   "escudo": "bayern",
-   "n": 2
-  },
-  {
-   "nome": "Sondre Brunstad Fet",
-   "time": "2980",
-   "escudo": "bodoglimt",
-   "n": 2
-  },
-  {
-   "nome": "João Cancelo",
-   "time": "83",
-   "escudo": "barcelona",
-   "n": 2
-  },
-  {
-   "nome": "Deniz Undav",
-   "time": "134",
-   "escudo": "stuttgart",
-   "n": 2
-  },
-  {
-   "nome": "João Neves",
-   "time": "160",
-   "escudo": "paris",
-   "n": 2
-  },
-  {
-   "nome": "Noni Madueke",
-   "time": "359",
-   "escudo": "arsenal",
-   "n": 2
-  },
-  {
-   "nome": "Viktor Gyökeres",
-   "time": "359",
-   "escudo": "arsenal",
-   "n": 2
-  },
-  {
    "nome": "Martin Baturina",
    "time": "2572",
    "escudo": "como",
    "n": 2
   },
   {
-   "nome": "Isco",
-   "time": "244",
-   "escudo": "betis",
-   "n": 2
-  },
-  {
-   "nome": "Fábio Silva",
-   "time": "124",
-   "escudo": "dortmund",
-   "n": 2
-  },
-  {
-   "nome": "Dani Olmo",
-   "time": "83",
-   "escudo": "barcelona",
-   "n": 2
-  },
-  {
-   "nome": "Ibrahim Mbaye",
-   "time": "362",
-   "escudo": "villa",
-   "n": 2
-  },
-  {
-   "nome": "Yan Diomande",
-   "time": "86",
-   "escudo": "real_madrid",
-   "n": 2
-  },
-  {
-   "nome": "Rodrigo Mora",
-   "time": "104",
-   "escudo": "roma",
+   "nome": "Georges Mikautadze",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 2
   },
   {
@@ -580,15 +556,21 @@
    "n": 2
   },
   {
-   "nome": "Aleksandar Pavlovic",
+   "nome": "Pau Torres",
+   "time": "362",
+   "escudo": "villa",
+   "n": 2
+  },
+  {
+   "nome": "Joshua Kimmich",
    "time": "132",
    "escudo": "bayern",
    "n": 2
   },
   {
-   "nome": "Leonardo Spinazzola",
-   "time": "114",
-   "escudo": "napoli",
+   "nome": "João Cancelo",
+   "time": "83",
+   "escudo": "barcelona",
    "n": 2
   },
   {
@@ -601,6 +583,24 @@
    "nome": "Federico Dimarco",
    "time": "110",
    "escudo": "inter",
+   "n": 2
+  },
+  {
+   "nome": "João Neves",
+   "time": "160",
+   "escudo": "paris",
+   "n": 2
+  },
+  {
+   "nome": "Dani Olmo",
+   "time": "83",
+   "escudo": "barcelona",
+   "n": 2
+  },
+  {
+   "nome": "Ibrahim Mbaye",
+   "time": "362",
+   "escudo": "villa",
    "n": 2
   }
  ],
