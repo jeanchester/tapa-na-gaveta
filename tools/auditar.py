@@ -163,6 +163,37 @@ def craft_tela(pg, larg, alt):
             ruim(f'acabamento {rota} {larg}px', f'o primeiro jogo termina em {fundo} px, abaixo da primeira tela ({alt} px)')
 
 
+def sem_jogo_e_nomes(pg, larg):
+    """Série A encerrada: a Escalação não marca pendurado nem suspenso. Nos pódios das Estatísticas, nome nunca cortado."""
+    liga = json.load(open(os.path.join(RAIZ, 'dados/brasileirao-2026.json')))
+    onde = f'escalação sem jogo a fazer {larg}px'
+    if all(j.get('gols_mandante') is not None for j in liga['jogos']) and abrir(pg, '#/escalacao', onde):
+        pg.wait_for_timeout(1500)  # os cartões chegam depois da tela
+        n = pg.evaluate("document.querySelectorAll('#conteudo .cartoes, #conteudo [data-e=cartoes]').length")
+        if n:
+            ruim(onde, f'campeonato encerrado ainda mostra cartões de pendurado ou suspenso ({n})')
+        passos.append(f'{onde}: conferida')
+    for rota in ('#/estatisticas', '#/estatisticas/serieb'):
+        if not abrir(pg, rota, f'pódios {rota}'):
+            continue
+        cortados = pg.evaluate("""[...document.querySelectorAll('.podio li span')]
+            .filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).textOverflow === 'ellipsis')
+            .map(e => e.textContent.trim())""")
+        if cortados:
+            ruim(f'pódios {rota} {larg}px', f'nome de time cortado: {sorted(set(cortados))[:5]}')
+
+
+def botao_do_time(pg, larg):
+    """No celular, o "só os jogos / todos os jogos" do cartão do time tem de mostrar a lista, de qualquer aba."""
+    if larg > 500 or not abrir(pg, '#/simulador/corinthians', f'botão do time {larg}px'):
+        return
+    clicar(pg, '.seg-cel [data-aba="tabela"]')
+    clicar(pg, '.meu-acoes [data-a="so-meus"]')
+    pg.wait_for_timeout(300)
+    if pg.evaluate("getComputedStyle(document.querySelector('.col-jogos')).display === 'none'"):
+        ruim(f'botão do time {larg}px', 'tocar no botão de jogos do cartão do time na aba Tabela não mostra nada')
+
+
 def craft_rotulos(pg):
     """O mesmo botão diz a mesma coisa no celular e no computador."""
     vistos = {}
@@ -480,6 +511,8 @@ def main():
             pg.on('response', lambda r: ruim('requisição', f'{r.status} {r.url[:100]}') if r.url.startswith(BASE) and r.status >= 400 and r.request.method != 'HEAD' else None)
             paginas(pg, larg)
             craft_tela(pg, larg, alt)
+            sem_jogo_e_nomes(pg, larg)
+            botao_do_time(pg, larg)
             for c in comps:
                 dados = os.path.join(RAIZ, c['dados'])
                 if not os.path.exists(dados):

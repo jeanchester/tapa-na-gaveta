@@ -1670,7 +1670,11 @@
       else if (a === 'revelar') revelar();
       else if (a === 'partilhar') abrirCompartilhar();
       else if (a === 'cenarios') abrirCenarios();
-      else if (a === 'so-meus') { st.soMeus = !st.soMeus; desenharJogos(); }
+      else if (a === 'so-meus') {
+        st.soMeus = !st.soMeus; desenharJogos();
+        // o botão fica no cartão do time, acima das abas: no celular, fora da aba Jogos, leva até a lista
+        if (getComputedStyle(v.querySelector('.col-jogos')).display === 'none') { st.abaTocada = true; trocarAba('jogos'); }
+      }
       else if (a === 'usar-comp') {
         st.p = Object.assign({}, st.compartilhado); st.sim = {}; st.compartilhado = null; salvarPlacares();
         history.replaceState(history.state, '', rotaBase() + (st.meu ? '/' + st.meu.slug : ''));
