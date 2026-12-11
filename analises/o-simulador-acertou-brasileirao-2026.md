@@ -4,7 +4,7 @@ descricao: O título do Flamengo estava desenhado desde outubro, a queda do Inte
 data: 2026-12-03
 autor: Jean
 rodada: 38
-rascunho: sim
+rascunho: não
 ---
 
 Passamos a reta final do Brasileirão dizendo que tal time cai em tantos por cento das simulações e que tal outro precisa de tantos pontos. Com o campeonato encerrado, é justo olhar para trás e ver o que deu certo, o que deu errado e o que um modelo como o nosso simplesmente não consegue ver.

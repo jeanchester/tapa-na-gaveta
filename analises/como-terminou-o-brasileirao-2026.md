@@ -4,7 +4,7 @@ descricao: Flamengo campeão pela regularidade, sete vagas na Libertadores pela 
 data: 2026-12-03
 autor: Jean
 rodada: 38
-rascunho: sim
+rascunho: não
 ---
 
 O Brasileirão 2026 acabou na quarta-feira à noite, com os dez jogos da última rodada no mesmo horário. O título já era do Flamengo havia mais de uma semana, então a emoção ficou toda lá embaixo, e terminou do jeito que pouca gente apostaria um mês atrás: o Grêmio escapou no último jogo e o Botafogo caiu.

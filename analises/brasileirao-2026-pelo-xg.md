@@ -4,7 +4,7 @@ descricao: Desde julho, o Cruzeiro somou 16 pontos a mais do que as chances dava
 data: 2026-12-03
 autor: Jean
 rodada: 38
-rascunho: sim
+rascunho: não
 ---
 
 A tabela diz quem fez mais pontos. O xG ajuda a entender como. Ele mede a chance de cada finalização virar gol, olhando de onde saiu o chute, como a bola chegou e o tipo de jogada, e somando tudo dá para saber quantos gols um time "merecia" ter feito e sofrido em cada jogo. A partir daí, dá para calcular quantos pontos aquelas chances valiam: são os pontos esperados, ou xPts.
