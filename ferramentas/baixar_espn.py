@@ -533,7 +533,8 @@ def baixar_liga(LIGA, ano, saida, meses, extras=False, comp=None):
     sem_escudo = [t['nome'] for t in times.values() if not t['escudo']]
     out = {
         'fonte': 'ESPN (site.api.espn.com, não oficial)', 'liga': LIGA, 'temporada': ano,
-        'baixado_em': datetime.datetime.now().isoformat(timespec='seconds'),
+        # com o fuso (+00:00): o robô roda em UTC e, sem ele, as páginas liam a hora como se fosse de Brasília
+        'baixado_em': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
         'times': sorted(times.values(), key=lambda t: t['nome']),
         'classificacao': sorted(classificacao, key=lambda c: c['pos']),
         'jogos': jogos,
