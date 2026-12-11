@@ -32,8 +32,9 @@
         '<h2>Seis amigos, uma calculadora e muita reta final</h2>' +
         '<p>Somos seis amigos, engenheiros civis formados na USP. A gente passava as últimas rodadas fazendo conta no guardanapo: quantos pontos faltam, quem pega quem, o que precisa acontecer. Montamos o simulador que queríamos usar, com dados atualizados todo dia e um modelo de probabilidades aberto.</p>' +
         '<p class="ini-links"><a href="#/sobre">Leia mais sobre o projeto</a><a href="#/modelo">Como as chances são calculadas</a></p></div></section>';
-      // as análises mais novas (analises/lista.json sai do build; sem ele, o bloco fica escondido)
-      if (!T.ARTIFACT) fetch('analises/lista.json').then((r) => (r.ok ? r.json() : [])).then((lista) => {
+      // as análises mais novas (analises/lista.json só existe no build publicado; no desenvolvimento
+      // e no Artifact o bloco fica escondido, sem pedir um arquivo que não está lá)
+      if (T.RELEASE && !T.ARTIFACT) fetch('analises/lista.json').then((r) => (r.ok ? r.json() : [])).then((lista) => {
         const box = view.querySelector('.ini-analises');
         if (!box || !lista.length) return;
         box.querySelector('ul').innerHTML = lista.slice(0, 3).map((a) =>
