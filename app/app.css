@@ -688,11 +688,12 @@ body.modo-jogo main.wrap { max-width: none; padding: 0; }
 .pl-jogo b { font-size: 16px; }
 .est-cols { display: grid; gap: 0 32px; }
 .podios { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 8px; }
-.podio { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 12px 10px; }
+.podio { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 8px 10px; }
 .podio h3 { font-size: 13px; font-weight: 800; color: var(--ink-2); margin: 0 0 8px; }
 .podio ol { list-style: none; margin: 0; padding: 0; }
-.podio li { display: flex; align-items: center; gap: 8px; min-height: 30px; font-size: 13.5px; font-weight: 600; }
-.podio li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podio li { display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: 13.5px; font-weight: 600; }
+/* dois cartões lado a lado no celular: nome mais estreito e, se preciso, em duas linhas (nunca cortado) */
+.podio li span { flex: 1; min-width: 0; font-size: 13px; font-stretch: 80%; line-height: 1.2; overflow-wrap: anywhere; }
 .podio li .crest { width: 20px; height: 20px; }
 .podio li b { font: 900 18px/1 var(--f-num); color: var(--ink-2); }
 .podio li.um { font-weight: 800; }
