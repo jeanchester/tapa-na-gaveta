@@ -52,6 +52,18 @@ grupo('rodadas deduzidas', () => {
   const meio = base.slice(); meio[18] = meio[19] = 35;
   r = fx(meio, [[0, 1], [2, 3], [4, 5]]);
   ok(r[0].atrasado && !r[1].atrasado && !r[2].atrasado, 'meio de rodada: o resto da rodada não vira atrasado');
+  // fim de semana quase completo (16 times com 15 jogos, quatro com 14): o jogo de segunda é da
+  // rodada 15; o outro, marcado para três semanas depois, é atrasado
+  const M = { n: 20, jogos: [] };
+  for (let rod = 1; rod <= 15; rod++) {
+    for (let h = rod < 15 ? 0 : 4; h < 20; h += 2) M.jogos.push({ feito: true, h, a: h + 1, data: '2026-12-13T19:45Z' });
+  }
+  [[0, 1, '2026-12-14T17:30Z'], [2, 3, '2027-01-06T17:30Z'], [4, 5, '2026-12-18T17:30Z']].forEach(([h, a, data]) => M.jogos.push({ feito: false, h, a, data }));
+  C.deduzirRodadas(M);
+  r = M.jogos.filter((j) => !j.feito);
+  ok(!r[0].atrasado && r[0].rodada === 15, 'jogo de segunda da rodada em andamento não é atrasado');
+  ok(r[1].atrasado, 'jogo da mesma rodada remarcado para semanas depois é atrasado');
+  ok(!r[2].atrasado && r[2].rodada === 16, 'a rodada seguinte segue como rodada seguinte');
 });
 
 // mini liga para os critérios de desempate
