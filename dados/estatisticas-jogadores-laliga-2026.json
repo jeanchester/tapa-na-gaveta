@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T06:19:05",
+ "atualizado": "2026-12-16T04:12:44",
  "artilheiros": [
   {
    "nome": "Raphinha",
@@ -38,15 +38,15 @@
    "n": 10
   },
   {
-   "nome": "Alejandro Grimaldo",
-   "time": "1068",
-   "escudo": "atletico",
-   "n": 8
-  },
-  {
    "nome": "Roberto Fernández",
    "time": "88",
    "escudo": "espanyol",
+   "n": 8
+  },
+  {
+   "nome": "Alejandro Grimaldo",
+   "time": "1068",
+   "escudo": "atletico",
    "n": 8
   },
   {
@@ -284,6 +284,12 @@
    "n": 3
   },
   {
+   "nome": "Ferran Jutglà",
+   "time": "85",
+   "escudo": "celta",
+   "n": 3
+  },
+  {
    "nome": "Youssouf Fofana",
    "time": "243",
    "escudo": "sevilla",
@@ -293,12 +299,6 @@
    "nome": "Vinícius Júnior",
    "time": "86",
    "escudo": "real_madrid",
-   "n": 3
-  },
-  {
-   "nome": "Ferran Jutglà",
-   "time": "85",
-   "escudo": "celta",
    "n": 3
   }
  ],
@@ -316,15 +316,15 @@
    "n": 7
   },
   {
-   "nome": "Alberto Moleiro",
-   "time": "102",
-   "escudo": "villarreal",
-   "n": 7
-  },
-  {
    "nome": "Javi Hernandez",
    "time": "88",
    "escudo": "espanyol",
+   "n": 7
+  },
+  {
+   "nome": "Alberto Moleiro",
+   "time": "102",
+   "escudo": "villarreal",
    "n": 7
   },
   {
@@ -358,7 +358,7 @@
    "n": 5
   },
   {
-   "nome": "Javier Guerra",
+   "nome": "Javi Guerra",
    "time": "94",
    "escudo": "valencia",
    "n": 5
@@ -457,6 +457,12 @@
    "nome": "Carlos Soler",
    "time": "89",
    "escudo": "sociedad",
+   "n": 3
+  },
+  {
+   "nome": "Williot Swedberg",
+   "time": "85",
+   "escudo": "celta",
    "n": 3
   },
   {
@@ -595,12 +601,6 @@
    "nome": "Nico Williams",
    "time": "93",
    "escudo": "athletic",
-   "n": 2
-  },
-  {
-   "nome": "Isco",
-   "time": "244",
-   "escudo": "betis",
    "n": 2
   }
  ],
@@ -2415,16 +2415,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Javi Hernandez",
-    "time": "88",
-    "escudo": "espanyol",
+    "nome": "Javi Guerra",
+    "time": "94",
+    "escudo": "valencia",
     "amarelos": 3,
     "vermelhos": 0
    },
    {
-    "nome": "Javier Guerra",
-    "time": "94",
-    "escudo": "valencia",
+    "nome": "Javi Hernandez",
+    "time": "88",
+    "escudo": "espanyol",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -3185,7 +3185,7 @@
     "vermelhos": 1
    },
    {
-    "nome": "Pedro Felipe ",
+    "nome": "Pedro Felipe",
     "time": "87",
     "escudo": "racing_santander",
     "amarelos": 2,
@@ -4067,7 +4067,7 @@
     "vermelhos": 0
    },
    {
-    "nome": "Thiago Fernández",
+    "nome": "Thiago Fernandez",
     "time": "1538",
     "escudo": "levante",
     "amarelos": 1,

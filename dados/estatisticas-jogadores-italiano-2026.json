@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T06:19:06",
+ "atualizado": "2026-12-16T04:12:46",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -17,7 +17,7 @@
    "nome": "Nikola Krstovic",
    "time": "105",
    "escudo": "atalanta",
-   "n": 9
+   "n": 10
   },
   {
    "nome": "Marcus Thuram",
@@ -152,9 +152,21 @@
    "n": 4
   },
   {
+   "nome": "Eljif Elmas",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 4
+  },
+  {
    "nome": "Kevin De Bruyne",
    "time": "114",
    "escudo": "napoli",
+   "n": 4
+  },
+  {
+   "nome": "Nick Woltemade",
+   "time": "111",
+   "escudo": "juventus",
    "n": 4
   },
   {
@@ -176,6 +188,12 @@
    "n": 4
   },
   {
+   "nome": "Bremer",
+   "time": "111",
+   "escudo": "juventus",
+   "n": 3
+  },
+  {
    "nome": "Gonçalo Ramos",
    "time": "103",
    "escudo": "milan",
@@ -194,6 +212,12 @@
    "n": 3
   },
   {
+   "nome": "Charles De Ketelaere",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 3
+  },
+  {
    "nome": "Giovanni Simeone",
    "time": "239",
    "escudo": "torino",
@@ -206,21 +230,15 @@
    "n": 3
   },
   {
-   "nome": "Bremer",
-   "time": "111",
-   "escudo": "juventus",
+   "nome": "Junior Messias",
+   "time": "3263",
+   "escudo": "genoa",
    "n": 3
   },
   {
    "nome": "Tommaso Pobega",
    "time": "107",
    "escudo": "bologna",
-   "n": 3
-  },
-  {
-   "nome": "Charles De Ketelaere",
-   "time": "105",
-   "escudo": "atalanta",
    "n": 3
   },
   {
@@ -233,12 +251,6 @@
    "nome": "Petar Sucic",
    "time": "110",
    "escudo": "inter",
-   "n": 3
-  },
-  {
-   "nome": "Junior Messias",
-   "time": "3263",
-   "escudo": "genoa",
    "n": 3
   },
   {
@@ -272,27 +284,15 @@
    "n": 3
   },
   {
-   "nome": "Simone Lontani",
-   "time": "115",
-   "escudo": "parma",
-   "n": 3
-  },
-  {
    "nome": "Jay Robinson",
    "time": "4007",
    "escudo": "monza",
    "n": 3
   },
   {
-   "nome": "Eljif Elmas",
-   "time": "105",
-   "escudo": "atalanta",
-   "n": 3
-  },
-  {
-   "nome": "Nick Woltemade",
-   "time": "111",
-   "escudo": "juventus",
+   "nome": "Simone Lontani",
+   "time": "115",
+   "escudo": "parma",
    "n": 3
   },
   {
@@ -406,6 +406,18 @@
    "n": 3
   },
   {
+   "nome": "Ricardo Mangas",
+   "time": "4007",
+   "escudo": "monza",
+   "n": 3
+  },
+  {
+   "nome": "Charles De Ketelaere",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 3
+  },
+  {
    "nome": "Nicolò Cambiaghi",
    "time": "107",
    "escudo": "bologna",
@@ -436,12 +448,6 @@
    "n": 3
   },
   {
-   "nome": "Ricardo Mangas",
-   "time": "4007",
-   "escudo": "monza",
-   "n": 3
-  },
-  {
    "nome": "Álex Jiménez",
    "time": "109",
    "escudo": "fiorentina",
@@ -451,12 +457,6 @@
    "nome": "Nicolò Barella",
    "time": "110",
    "escudo": "inter",
-   "n": 3
-  },
-  {
-   "nome": "Charles De Ketelaere",
-   "time": "105",
-   "escudo": "atalanta",
    "n": 3
   },
   {
@@ -478,15 +478,15 @@
    "n": 3
   },
   {
-   "nome": "Rafik Belghali",
-   "time": "239",
-   "escudo": "torino",
-   "n": 3
-  },
-  {
    "nome": "Dany Mota",
    "time": "4007",
    "escudo": "monza",
+   "n": 3
+  },
+  {
+   "nome": "Rafik Belghali",
+   "time": "239",
+   "escudo": "torino",
    "n": 3
   },
   {
@@ -532,6 +532,12 @@
    "n": 2
   },
   {
+   "nome": "Nikola Krstovic",
+   "time": "105",
+   "escudo": "atalanta",
+   "n": 2
+  },
+  {
    "nome": "Danilo Veiga",
    "time": "113",
    "escudo": "lecce",
@@ -547,12 +553,6 @@
    "nome": "Luka Modric",
    "time": "103",
    "escudo": "milan",
-   "n": 2
-  },
-  {
-   "nome": "Nikola Krstovic",
-   "time": "105",
-   "escudo": "atalanta",
    "n": 2
   },
   {
@@ -1452,6 +1452,12 @@
    "n": 1
   },
   {
+   "nome": "Joao Victor",
+   "time": "109",
+   "escudo": "fiorentina",
+   "n": 1
+  },
+  {
    "nome": "Joel Monteiro",
    "time": "113",
    "escudo": "lecce",
@@ -1473,12 +1479,6 @@
    "nome": "Josh Doig",
    "time": "3997",
    "escudo": "sassuolo",
-   "n": 1
-  },
-  {
-   "nome": "João Mário",
-   "time": "109",
-   "escudo": "fiorentina",
    "n": 1
   },
   {
@@ -3190,16 +3190,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Jon Rowe",
-    "time": "105",
-    "escudo": "atalanta",
+    "nome": "Joao Victor",
+    "time": "109",
+    "escudo": "fiorentina",
     "amarelos": 1,
     "vermelhos": 0
    },
    {
-    "nome": "João Mário",
-    "time": "109",
-    "escudo": "fiorentina",
+    "nome": "Jon Rowe",
+    "time": "105",
+    "escudo": "atalanta",
     "amarelos": 1,
     "vermelhos": 0
    },
