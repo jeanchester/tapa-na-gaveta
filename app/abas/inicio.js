@@ -9,7 +9,7 @@
     { id: 'palpite', n: '00', t: 'Série A 2027', p: 'Coloque os 20 times na posição em que você acha que cada um termina e mande a tabela pro grupo.' },
     { id: 'simulador', n: '01', t: 'Simulador', p: 'Chute os placares que faltam, veja a tabela mudar na hora e revele a classificação final time a time.' },
     { id: 'escalacao', n: '02', t: 'Escalação', p: 'Comece pela escalação do último jogo, mexa no time, crie jogadores e mande a imagem pro grupo.' },
-    { id: 'estatisticas', n: '03', t: 'Estatísticas', p: 'Artilheiros, ataques e defesas, casa e fora e quem chega embalado na reta final.' },
+    { id: 'estatisticas', n: '03', t: 'Estatísticas', p: 'Artilheiros, ataques e defesas e as campanhas em casa e fora, no Brasil e na Europa.' },
     { id: 'jogos', n: '04', t: 'Jogos', p: 'Jogo do Milhão, Football Draft e Fast Football, os nossos jogos de futebol.' },
   ];
 

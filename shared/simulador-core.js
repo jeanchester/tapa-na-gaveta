@@ -74,19 +74,22 @@
 
   // A ESPN não informa a rodada. Cada time joga uma vez por rodada: o k-ésimo jogo restante de um
   // time (em ordem de data) é a rodada jogos_feitos + k. Se os dois lados discordarem, vale a maior
-  // (o jogo adiado de um deles). Jogo com rodada <= a rodada em que a maioria dos times já está
+  // (o jogo adiado de um deles). Jogo de rodada anterior à rodada em que a maioria dos times já está
   // (mediana dos jogos feitos) é "atrasado". Com o máximo, um jogo antecipado da rodada seguinte
   // fazia a rodada inteira aparecer como atrasada (14/11/2026: Mirassol x Atlético-MG da 35ª).
+  // O que sobra da rodada em andamento (o jogo de domingo ou de segunda) não é atraso: é o jogo da
+  // rodada da mediana marcado para até 3 dias depois do último disputado.
   function deduzirRodadas(L) {
     const feitos = new Array(L.n).fill(0);
     L.jogos.forEach((j) => { if (j.feito) { feitos[j.h]++; feitos[j.a]++; } });
     const prox = new Array(L.n).fill(0);
     const ord = feitos.slice().sort((a, b) => a - b), maioria = ord[Math.floor((ord.length - 1) / 2)];
+    const ultimo = L.jogos.reduce((t, j) => (j.feito ? Math.max(t, Date.parse(j.data)) : t), 0);
     L.jogos.forEach((j) => {
       if (j.feito) { j.rodada = null; return; }
       const r1 = feitos[j.h] + (++prox[j.h]), r2 = feitos[j.a] + (++prox[j.a]);
       j.rodada = Math.max(r1, r2);
-      j.atrasado = j.rodada <= maioria;
+      j.atrasado = j.rodada < maioria || (j.rodada === maioria && !(Date.parse(j.data) - ultimo <= 3 * 864e5));
     });
     // conferência: nenhuma rodada futura pode ter o mesmo time duas vezes
     const vistos = {};

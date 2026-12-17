@@ -416,6 +416,51 @@ def imagem_ok(pg):
     })()""")
 
 
+def encaixe(b):
+    """Celular: título da rodada ou semana dentro da meia coluna dos jogos, nome do jogo inteiro na barra e,
+    nas páginas publicadas (dist/), nome de time sem entrar na coluna dos pontos."""
+    comps = json.load(open(os.path.join(RAIZ, 'shared/competicoes.json')))['lista']
+    dist = os.path.join(RAIZ, 'dist')
+
+    def servir(rota):
+        caminho = os.path.join(dist, rota.request.url.split('//', 1)[1].split('/', 1)[1].split('?')[0])
+        if os.path.isdir(caminho):
+            caminho = os.path.join(caminho, 'index.html')
+        if os.path.isfile(caminho):
+            rota.fulfill(path=caminho)
+        else:
+            rota.fulfill(status=404)
+
+    for larg in (320, 390):
+        ctx = b.new_context(viewport={'width': larg, 'height': 844}, reduced_motion='reduce')
+        ctx.route('http://dist.tng/**', servir)
+        pg = ctx.new_page()
+        for c in comps:
+            onde = f'{c["id"]} {larg}px'
+            if not abrir(pg, '#/simulador' + ('' if c['id'] == 'seriea' else '/' + c['id']), onde):
+                continue
+            fora = pg.evaluate("""[...document.querySelectorAll('.col-jogos .sec-title h2')].filter(h => {
+                if (!h.offsetParent) return false; const r = document.createRange(); r.selectNodeContents(h);
+                return r.getBoundingClientRect().right > h.closest('.col-jogos').getBoundingClientRect().right + 1; }).map(h => h.textContent)""")
+            if fora:
+                ruim(onde, f'título da lista de jogos sai da coluna: {fora[:3]}')
+        for jogo in ('draft', 'milhao', 'fast'):
+            onde = f'barra do jogo {jogo} {larg}px'
+            if abrir(pg, '#/jogos/' + jogo, onde) and pg.evaluate("(() => { const e = document.querySelector('.jogo-barra b'); return !!e && e.scrollWidth > e.clientWidth + 1; })()"):
+                ruim(onde, 'nome do jogo cortado')
+        for rota in ('brasileirao-2026/', 'simulador/flamengo/'):
+            if not os.path.isfile(os.path.join(dist, rota, 'index.html')):
+                continue
+            pg.goto('http://dist.tng/' + rota)
+            pg.wait_for_timeout(500)
+            sobre = pg.evaluate("""[...document.querySelectorAll('table.tab td.esq a')]
+                .filter(a => a.getBoundingClientRect().right > a.closest('td').getBoundingClientRect().right + 1).map(a => a.textContent)""")
+            if sobre:
+                ruim(f'página {rota} {larg}px', f'nome de time entra na coluna dos pontos: {sorted(set(sobre))[:4]}')
+        ctx.close()
+    passos.append('encaixe no celular (320 e 390 px): conferido')
+
+
 def paginas(pg, larg):
     """Páginas fora do simulador: topo, rodapé, textos, jogos."""
     rotas = ['#/', '#/escalacao', '#/jogos', '#/estatisticas', '#/sobre', '#/privacidade', '#/termos', '#/modelo', '#/desempate', '#/contato',
@@ -504,6 +549,7 @@ def main():
         ctx = b.new_context(reduced_motion='reduce')
         craft_rotulos(ctx.new_page())
         ctx.close()
+        encaixe(b)
         b.close()
     craft_css()
     linhas = ['# Auditoria do site', '', f'{time.strftime("%d/%m/%Y %H:%M")} · {int(time.time() - inicio)} s · telas {", ".join(str(t[0]) for t in TELAS)} px', '']
