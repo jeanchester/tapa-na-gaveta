@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T00:11:36",
+ "atualizado": "2026-12-19T14:55:56",
  "artilheiros": [
   {
    "nome": "Erling Haaland",
@@ -618,6 +618,12 @@
    "n": 9
   },
   {
+   "nome": "Harvey Barnes",
+   "time": "361",
+   "escudo": "newcastle",
+   "n": 8
+  },
+  {
    "nome": "Alexander Isak",
    "time": "364",
    "escudo": "liverpool",
@@ -663,12 +669,6 @@
    "nome": "Morgan Rogers",
    "time": "363",
    "escudo": "chelsea",
-   "n": 6
-  },
-  {
-   "nome": "Harvey Barnes",
-   "time": "361",
-   "escudo": "newcastle",
    "n": 6
   },
   {
@@ -804,6 +804,12 @@
    "n": 3
   },
   {
+   "nome": "Dango Ouattara",
+   "time": "337",
+   "escudo": "brentford",
+   "n": 3
+  },
+  {
    "nome": "Emersonn",
    "time": "373",
    "escudo": "ipswich_town",
@@ -867,6 +873,12 @@
    "nome": "Matheus Cunha",
    "time": "360",
    "escudo": "man_united",
+   "n": 3
+  },
+  {
+   "nome": "Matias Fernandez-Pardo",
+   "time": "361",
+   "escudo": "newcastle",
    "n": 3
   },
   {
@@ -955,12 +967,6 @@
   },
   {
    "nome": "Callum Wilson",
-   "time": "337",
-   "escudo": "brentford",
-   "n": 2
-  },
-  {
-   "nome": "Dango Ouattara",
    "time": "337",
    "escudo": "brentford",
    "n": 2
@@ -1077,12 +1083,6 @@
    "nome": "Malick Yalcouyé",
    "time": "331",
    "escudo": "brighton",
-   "n": 2
-  },
-  {
-   "nome": "Matias Fernandez-Pardo",
-   "time": "361",
-   "escudo": "newcastle",
    "n": 2
   },
   {
@@ -1395,6 +1395,12 @@
    "nome": "Joe Gelhardt",
    "time": "306",
    "escudo": "hull_city",
+   "n": 1
+  },
+  {
+   "nome": "Joelinton",
+   "time": "361",
+   "escudo": "newcastle",
    "n": 1
   },
   {
@@ -1736,6 +1742,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Jacob Ramsey",
+    "time": "361",
+    "escudo": "newcastle",
+    "amarelos": 4,
+    "vermelhos": 1
+   },
+   {
     "nome": "Matty Cash",
     "time": "362",
     "escudo": "villa",
@@ -1792,13 +1805,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Jacob Ramsey",
-    "time": "361",
-    "escudo": "newcastle",
-    "amarelos": 3,
-    "vermelhos": 1
-   },
-   {
     "nome": "Jayden Bogle",
     "time": "357",
     "escudo": "leeds",
@@ -1846,6 +1852,13 @@
     "escudo": "brighton",
     "amarelos": 3,
     "vermelhos": 1
+   },
+   {
+    "nome": "Yoane Wissa",
+    "time": "361",
+    "escudo": "newcastle",
+    "amarelos": 5,
+    "vermelhos": 0
    },
    {
     "nome": "Adam Smith",
@@ -1981,6 +1994,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Nico González",
+    "time": "361",
+    "escudo": "newcastle",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Nobel Mendy",
     "time": "306",
     "escudo": "hull_city",
@@ -2056,13 +2076,6 @@
     "escudo": "brentford",
     "amarelos": 2,
     "vermelhos": 1
-   },
-   {
-    "nome": "Yoane Wissa",
-    "time": "361",
-    "escudo": "newcastle",
-    "amarelos": 4,
-    "vermelhos": 0
    },
    {
     "nome": "Abdoul Ouattara",
@@ -2226,6 +2239,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Joelinton",
+    "time": "361",
+    "escudo": "newcastle",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "John Egan",
     "time": "306",
     "escudo": "hull_city",
@@ -2334,13 +2354,6 @@
     "nome": "Morgan Rogers",
     "time": "363",
     "escudo": "chelsea",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Nico González",
-    "time": "361",
-    "escudo": "newcastle",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2497,6 +2510,13 @@
     "escudo": "arsenal",
     "amarelos": 2,
     "vermelhos": 0
+   },
+   {
+    "nome": "Caoimhín Kelleher",
+    "time": "337",
+    "escudo": "brentford",
+    "amarelos": 0,
+    "vermelhos": 1
    },
    {
     "nome": "Charalambos Kostoulas",
@@ -2705,13 +2725,6 @@
     "nome": "Jeremie Frimpong",
     "time": "364",
     "escudo": "liverpool",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Joelinton",
-    "time": "361",
-    "escudo": "newcastle",
     "amarelos": 2,
     "vermelhos": 0
    },
