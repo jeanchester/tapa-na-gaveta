@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T15:40:43",
+ "atualizado": "2026-12-19T00:11:38",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -618,13 +618,19 @@
    "n": 12
   },
   {
+   "nome": "Marcus Thuram",
+   "time": "110",
+   "escudo": "inter",
+   "n": 10
+  },
+  {
    "nome": "Nikola Krstovic",
    "time": "105",
    "escudo": "atalanta",
    "n": 10
   },
   {
-   "nome": "Marcus Thuram",
+   "nome": "Pio Esposito",
    "time": "110",
    "escudo": "inter",
    "n": 9
@@ -633,13 +639,7 @@
    "nome": "Antonio Raimondo",
    "time": "4057",
    "escudo": "frosinone",
-   "n": 8
-  },
-  {
-   "nome": "Pio Esposito",
-   "time": "110",
-   "escudo": "inter",
-   "n": 8
+   "n": 9
   },
   {
    "nome": "Lautaro Martínez",
@@ -684,6 +684,18 @@
    "n": 6
   },
   {
+   "nome": "Davide Frattesi",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 6
+  },
+  {
+   "nome": "Gustav Isaksen",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 6
+  },
+  {
    "nome": "Mateo Pellegrino",
    "time": "109",
    "escudo": "fiorentina",
@@ -694,18 +706,6 @@
    "time": "3263",
    "escudo": "genoa",
    "n": 6
-  },
-  {
-   "nome": "Davide Frattesi",
-   "time": "112",
-   "escudo": "lazio",
-   "n": 5
-  },
-  {
-   "nome": "Gustav Isaksen",
-   "time": "112",
-   "escudo": "lazio",
-   "n": 5
   },
   {
    "nome": "Matìas Soulè",
@@ -729,6 +729,12 @@
    "nome": "Giacomo Calo",
    "time": "4057",
    "escudo": "frosinone",
+   "n": 5
+  },
+  {
+   "nome": "Mattia Zaccagni",
+   "time": "112",
+   "escudo": "lazio",
    "n": 5
   },
   {
@@ -768,6 +774,18 @@
    "n": 4
   },
   {
+   "nome": "Nicolò Barella",
+   "time": "110",
+   "escudo": "inter",
+   "n": 4
+  },
+  {
+   "nome": "Romano Schmid",
+   "time": "4057",
+   "escudo": "frosinone",
+   "n": 4
+  },
+  {
    "nome": "Scott McTominay",
    "time": "114",
    "escudo": "napoli",
@@ -786,15 +804,15 @@
    "n": 4
   },
   {
-   "nome": "Mattia Zaccagni",
-   "time": "112",
-   "escudo": "lazio",
-   "n": 4
-  },
-  {
    "nome": "Alieu Njie",
    "time": "109",
    "escudo": "fiorentina",
+   "n": 3
+  },
+  {
+   "nome": "Ange-Yoan Bonny",
+   "time": "110",
+   "escudo": "inter",
    "n": 3
   },
   {
@@ -870,12 +888,6 @@
    "n": 3
   },
   {
-   "nome": "Romano Schmid",
-   "time": "4057",
-   "escudo": "frosinone",
-   "n": 3
-  },
-  {
    "nome": "Samuel Mbangula",
    "time": "107",
    "escudo": "bologna",
@@ -948,12 +960,6 @@
    "n": 2
   },
   {
-   "nome": "Ange-Yoan Bonny",
-   "time": "110",
-   "escudo": "inter",
-   "n": 2
-  },
-  {
    "nome": "Antoine Hainaut",
    "time": "17530",
    "escudo": "venezia",
@@ -1011,6 +1017,12 @@
    "nome": "Emanuele Lulli",
    "time": "104",
    "escudo": "roma",
+   "n": 2
+  },
+  {
+   "nome": "Fisayo Dele-Bashiru",
+   "time": "112",
+   "escudo": "lazio",
    "n": 2
   },
   {
@@ -1116,9 +1128,9 @@
    "n": 2
   },
   {
-   "nome": "Nicolò Barella",
-   "time": "110",
-   "escudo": "inter",
+   "nome": "Nicolò Rovella",
+   "time": "112",
+   "escudo": "lazio",
    "n": 2
   },
   {
@@ -1171,6 +1183,12 @@
   },
   {
    "nome": "Tiago Gabriel",
+   "time": "113",
+   "escudo": "lecce",
+   "n": 2
+  },
+  {
+   "nome": "Willem Geubbels",
    "time": "113",
    "escudo": "lecce",
    "n": 2
@@ -1362,12 +1380,6 @@
    "n": 1
   },
   {
-   "nome": "Fisayo Dele-Bashiru",
-   "time": "112",
-   "escudo": "lazio",
-   "n": 1
-  },
-  {
    "nome": "Francisco Conceição",
    "time": "111",
    "escudo": "juventus",
@@ -1452,12 +1464,6 @@
    "n": 1
   },
   {
-   "nome": "Joao Victor",
-   "time": "109",
-   "escudo": "fiorentina",
-   "n": 1
-  },
-  {
    "nome": "Joel Monteiro",
    "time": "113",
    "escudo": "lecce",
@@ -1479,6 +1485,12 @@
    "nome": "Josh Doig",
    "time": "3997",
    "escudo": "sassuolo",
+   "n": 1
+  },
+  {
+   "nome": "João Mário",
+   "time": "109",
+   "escudo": "fiorentina",
    "n": 1
   },
   {
@@ -1728,12 +1740,6 @@
    "n": 1
   },
   {
-   "nome": "Willem Geubbels",
-   "time": "113",
-   "escudo": "lecce",
-   "n": 1
-  },
-  {
    "nome": "Yann Bisseck",
    "time": "110",
    "escudo": "inter",
@@ -1853,6 +1859,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Giorgio Cittadini",
+    "time": "4057",
+    "escudo": "frosinone",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Jamil Siebert",
     "time": "113",
     "escudo": "lecce",
@@ -1905,6 +1918,13 @@
     "nome": "Mariano Troilo",
     "time": "115",
     "escudo": "parma",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Mattia Zaccagni",
+    "time": "112",
+    "escudo": "lazio",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -1984,13 +2004,6 @@
     "escudo": "atalanta",
     "amarelos": 1,
     "vermelhos": 1
-   },
-   {
-    "nome": "Giorgio Cittadini",
-    "time": "4057",
-    "escudo": "frosinone",
-    "amarelos": 3,
-    "vermelhos": 0
    },
    {
     "nome": "Gonçalo Ramos",
@@ -2080,13 +2093,6 @@
     "nome": "Marten de Roon",
     "time": "104",
     "escudo": "roma",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Mattia Zaccagni",
-    "time": "112",
-    "escudo": "lazio",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2721,6 +2727,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Romano Floriani",
+    "time": "112",
+    "escudo": "lazio",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Romano Schmid",
     "time": "4057",
     "escudo": "frosinone",
@@ -3190,16 +3203,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Joao Victor",
-    "time": "109",
-    "escudo": "fiorentina",
+    "nome": "Jon Rowe",
+    "time": "105",
+    "escudo": "atalanta",
     "amarelos": 1,
     "vermelhos": 0
    },
    {
-    "nome": "Jon Rowe",
-    "time": "105",
-    "escudo": "atalanta",
+    "nome": "João Mário",
+    "time": "109",
+    "escudo": "fiorentina",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3284,6 +3297,13 @@
     "nome": "Manga Foe Ondoa",
     "time": "4007",
     "escudo": "monza",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Manuel Lazzari",
+    "time": "112",
+    "escudo": "lazio",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3512,13 +3532,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Romano Floriani",
-    "time": "112",
-    "escudo": "lazio",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Ruben Loftus-Cheek",
     "time": "103",
     "escudo": "milan",
@@ -3585,6 +3598,13 @@
     "nome": "Tiago Gabriel",
     "time": "113",
     "escudo": "lecce",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Tomas Bobcek",
+    "time": "4057",
+    "escudo": "frosinone",
     "amarelos": 1,
     "vermelhos": 0
    },
