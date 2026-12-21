@@ -37,8 +37,17 @@ linha, mandar a imagem no grupo.
 
 - Toque: tudo que se aperta afunda (`scale(.97)`, linhas e cartões `.985`); a barra 1-X-2 escurece
   em vez de encolher porque é uma peça só.
-- Movimento só quando responde a uma ação. O campo de pontos do topo fica parado e só reage ao cursor.
+- Movimento só quando responde a uma ação. O topo é liso (o campo de pontos saiu em 21/12/2026: passava por trás do texto).
   Interface abaixo de 300 ms. Nunca `ease-in`, `scale(0)`, `transition: all` ou quique.
+- **Dourado só em duas coisas:** a ação principal da tela (uma por tela) e o que o torcedor escolheu
+  (placar, time). Trocar de visão é neutro: competição em branco sobre o azul, Pontos/xG e
+  Lista/Cartões num trilho cinza com a opção ativa em relevo (`--thumb`).
+- **Lista é fio, não cartão.** Jogos da rodada numa folha só, ligas e seções da tela inicial em linhas.
+  Cartão fica para o que é uma peça sozinha (tabela, confronto, time do torcedor).
+- **A zona é uma faixa contínua** colada na borda da tabela, com o fio mais forte onde ela muda. A mesma
+  faixa vale para a imagem de compartilhar e para o quadro 5 x 4 (tela inicial e Série A 2027).
+- **Jogador é camisa**, na cor do clube e com o número legível (contraste de 4,5 ou mais), igual na tela e
+  na imagem.
 - Números que mudam com `tabular-nums`. Títulos com `text-wrap: balance`, texto com `pretty`.
 - Sem degradê decorativo, sem reflexo varrendo botão, sem brilho seguindo o cursor, sem rótulo em
   caixa alta, sem "01, 02, 03" numerando seções, sem ponto no meio juntando dados (use vírgula ou "às").

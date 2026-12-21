@@ -124,8 +124,9 @@ Primeira tentativa (descartada): árvore de condições jogo a jogo. Ficava cert
   simulador, a faixa continua com o resumo ao vivo: líder ou campeão, quem mais vai à Libertadores
   e quem cai.
 - Área de trabalho clara (`#eef0f4`, superfícies brancas); tema escuro em azul profundo.
-- **Dourado (`#ffc23d`) marca o que o usuário escolheu**: placar, resultado na barra de chances,
-  time, rodadas preenchidas.
+- **Dourado (`#ffc23d`) marca o que o usuário escolheu** (placar, resultado na barra de chances,
+  time, rodadas preenchidas) **e a ação principal da tela**. Desde 21/12/2026, trocar de visão ou de
+  competição não usa mais dourado: eram três ou quatro blocos dourados brigando na mesma tela.
 - Zonas: Libertadores `#2b4bff`, pré `#8fb0ff`, Sul-Americana `#12a26b`, rebaixamento `#e5484d`.
 - Escudos sobre fundo escuro sempre numa placa branca (resumo, revelação, imagens, vídeo).
 - Frases em caixa baixa, sem rótulos em caixa alta. Cor de clube só no cartão do "meu time".

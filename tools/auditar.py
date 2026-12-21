@@ -121,6 +121,12 @@ def layout(pg, onde, larg):
         && h.getBoundingClientRect().right > h.parentElement.getBoundingClientRect().right + 1).map(h => h.textContent.trim())""")
     if vazando:
         ruim(onde, f'título vazando para fora da tela: {vazando[:3]}')
+    # a competição aberta tem de estar à vista na fileira (no celular, a Premier ficava escondida à direita)
+    fora = pg.evaluate("""[...document.querySelectorAll('.comp-sel a[aria-current="page"]')].filter(a => {
+        const r = a.getBoundingClientRect(), n = a.parentElement.getBoundingClientRect();
+        return a.offsetParent && (r.left < Math.max(0, n.left) - 1 || r.right > Math.min(innerWidth, n.right) + 1); }).map(a => a.textContent.trim())""")
+    if fora:
+        ruim(onde, f'competição aberta fora da vista na fileira: {fora[0]}')
     escudos = pg.evaluate("""[...document.querySelectorAll('img.crest, img.rv-crest')]
         .filter(i => i.offsetParent && i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src'))""")
     if escudos:
@@ -200,6 +206,27 @@ def botao_do_time(pg, larg):
     pg.wait_for_timeout(300)
     if pg.evaluate("getComputedStyle(document.querySelector('.col-jogos')).display === 'none'"):
         ruim(f'botão do time {larg}px', 'tocar no botão de jogos do cartão do time na aba Tabela não mostra nada')
+
+
+def tela_inicial(pg, larg):
+    """O quadro dos 20 na ordem da tabela, inteiro na primeira tela do celular, e as ligas com jogo a fazer."""
+    onde = f'início {larg}px'
+    if not abrir(pg, '#/', onde):
+        return
+    q = pg.evaluate("""[...document.querySelectorAll('#ini-quadro a')].map(a => ({ pos: a.querySelector('.iq-pos').textContent, fundo: a.getBoundingClientRect().bottom,
+        vaza: a.querySelector('b').getBoundingClientRect().right > a.getBoundingClientRect().right + 1 ? a.textContent : '' }))""")
+    if [x['pos'] for x in q] != [f'{k}º' for k in range(1, 21)]:
+        ruim(onde, 'o quadro dos 20 não está na ordem da tabela')
+    vaza = [x['vaza'] for x in q if x['vaza']]
+    if vaza:
+        ruim(onde, f'nome de time vazando da casa: {vaza[:3]}')
+    if larg == 390 and q and q[-1]['fundo'] > 844:
+        ruim(onde, f'o quadro dos 20 termina em {q[-1]["fundo"]:.0f} px, abaixo da primeira tela')
+    pg.evaluate("document.querySelector('#ini-marco').scrollIntoView()")
+    pg.wait_for_timeout(1200)
+    if not pg.evaluate("document.querySelectorAll('#ini-ligas li').length"):
+        ideia(onde, 'nenhuma liga com jogo a fazer na tela inicial')
+    layout(pg, onde, larg)
 
 
 def craft_rotulos(pg):
@@ -589,6 +616,7 @@ def main():
             pg.on('response', lambda r: ruim('requisição', f'{r.status} {r.url[:100]}') if r.url.startswith(BASE) and r.status >= 400 and r.request.method != 'HEAD' else None)
             paginas(pg, larg)
             craft_tela(pg, larg, alt)
+            tela_inicial(pg, larg)
             sem_jogo_e_nomes(pg, larg)
             botao_do_time(pg, larg)
             for c in comps:

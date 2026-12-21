@@ -214,7 +214,7 @@
   function desenharTopo() {
     const aba = parse(location.hash).parts[0];
     const nav = (cls) => '<nav class="nav ' + cls + '" aria-label="Seções">' + MENU.map(([id, nome]) =>
-      '<a href="#/' + id + '"' + (id === aba ? ' aria-current="page"' : '') + (id === 'estatisticas' ? ' class="so-largo"' : '') + '>' + nome + '</a>').join('') + '</nav>';
+      '<a href="#/' + id + '"' + (id === aba || (aba === 'palpite' && id === 'simulador') ? ' aria-current="page"' : '') + (id === 'estatisticas' ? ' class="so-largo"' : '') + '>' + nome + '</a>').join('') + '</nav>';
     const escuro = escuroAgora();
     $('#topo').innerHTML =
       '<div class="wrap head-row"><a class="marca" href="#/" aria-label="Tapa na Gaveta, início">' + LOGO + '</a>' +
@@ -304,6 +304,7 @@
   function fim(alvo) {
     const view = $('#conteudo');
     view.removeAttribute('aria-busy');
+    view.removeAttribute('data-abrindo');
     window.scrollTo(0, voltando ? (scrollMemo[alvo] || 0) : 0);
     voltando = false;
     atual = alvo;

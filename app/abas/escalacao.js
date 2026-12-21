@@ -197,11 +197,15 @@
     const fundo = t.cor || '#ffffff';
     let tinta = t.cor2 || '#000000';
     const contraste = (a, b) => (Math.max(luz(a), luz(b)) + 0.05) / (Math.min(luz(a), luz(b)) + 0.05);
-    if (contraste(fundo, tinta) < 3) tinta = luz(fundo) > 0.4 ? '#111111' : '#ffffff';
+    if (contraste(fundo, tinta) < 4.5) tinta = luz(fundo) > 0.4 ? '#111111' : '#ffffff';   // 4,5: número preto no vermelho não se lia
     return { fundo, tinta, claro: luz(fundo) > 0.6 };
   }
 
   // ------------------------------------------------------------------ desenho
+  // a camisa de cada jogador, num quadro de 40 x 40: o mesmo traço na tela (SVG) e na imagem (Path2D)
+  const CAMISA = 'M13.5 3.5 5 8.2 1.6 17.6 8.8 20.4V36.5H31.2V20.4L38.4 17.6 35 8.2 26.5 3.5C24.6 7.4 15.4 7.4 13.5 3.5Z';
+  const GOLA = 'M13.5 3.5C15.4 7.4 24.6 7.4 26.5 3.5M2.6 14.9 9.4 17.5M37.4 14.9 30.6 17.5';
+  const CAMISA_SVG = '<svg class="camisa" viewBox="0 0 40 40" aria-hidden="true"><path class="cm-pano" d="' + CAMISA + '"/><path class="cm-gola" d="' + GOLA + '"/></svg>';
   const CAMPO_SVG = '<svg class="campo-linhas" viewBox="0 0 68 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.5)" stroke-width=".35">' +
     '<rect x="3" y="3" width="62" height="94" rx=".5"/><path d="M3 50h62"/><circle cx="34" cy="50" r="8.5"/>' +
     '<rect x="15" y="3" width="38" height="15"/><rect x="25" y="3" width="18" height="5.5"/><path d="M27.5 18a8 8 0 0 0 13 0"/>' +
@@ -302,7 +306,7 @@
       const j = L.jogadores[i], vaga = posDaVaga(base[i][1]);
       return '<button class="ficha-j' + (j ? '' : ' vazia') + (ativo && st.vaga === i ? ' sel' : '') + (ativo ? '' : ' outro') + '" ' + attr + '="' + i + '" style="left:' + (x * 100) + '%;top:' + (y * 100) + '%' + cor + '"' +
         ' aria-label="' + (ativo ? '' : esc(L.time.nome) + ': ') + (j ? esc(j.n) + ', ' : 'Vaga vazia, ') + NOME_POS[vaga].replace(/s$/, '').toLowerCase() + (ativo ? '. Toque para escolher' : '. Toque para editar este time') + '">' +
-        '<span class="fj-bola">' + (j ? (j.num != null ? esc(j.num) : '') : '+') + (j ? T.cartoes(cartaoDe(j.n, L.time), true) : '') + '</span><span class="fj-nome">' + (j ? esc(curto(j.n)) : SIGLA[vaga]) + '</span></button>';
+        '<span class="fj-bola">' + CAMISA_SVG + '<b>' + (j ? (j.num != null ? esc(j.num) : '') : '+') + '</b>' + (j ? T.cartoes(cartaoDe(j.n, L.time), true) : '') + '</span><span class="fj-nome">' + (j ? esc(curto(j.n)) : SIGLA[vaga]) + '</span></button>';
     });
     return (st.modo === 'confronto' && !casa ? html.reverse() : html).join('');
   }
@@ -630,18 +634,21 @@
         (L.pos || ESQUEMAS[L.esquema]).forEach(([x0, y0], i) => {
           const [x, y] = mesa ? [ehCasa ? x0 : 1 - x0, mesaY(y0, ehCasa)] : [x0, y0];
           const j = L.jogadores[i], px = X(x), py = Y(y * 0.94 + 0.02);
-          ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2);
-          ctx.fillStyle = j ? cor.fundo : 'rgba(255,255,255,.12)'; ctx.fill();
-          ctx.lineWidth = 3; ctx.strokeStyle = j ? (cor.claro ? 'rgba(0,0,0,.4)' : 'rgba(255,255,255,.85)') : 'rgba(255,255,255,.5)'; ctx.stroke();
+          const k = (R * 2.5) / 40;
+          ctx.save(); ctx.translate(px - 20 * k, py - 20 * k); ctx.scale(k, k); ctx.lineJoin = ctx.lineCap = 'round';
+          ctx.fillStyle = j ? cor.fundo : 'rgba(255,255,255,.12)'; ctx.fill(new Path2D(CAMISA));
+          ctx.lineWidth = 1.2; ctx.strokeStyle = j ? (cor.claro ? 'rgba(0,0,0,.4)' : 'rgba(255,255,255,.85)') : 'rgba(255,255,255,.5)'; ctx.stroke(new Path2D(CAMISA));
+          if (j) { ctx.globalAlpha = 0.75; ctx.lineWidth = 1.6; ctx.strokeStyle = cor.tinta; ctx.stroke(new Path2D(GOLA)); }
+          ctx.restore();
           ctx.textAlign = 'center';
-          if (j && j.num != null) { ctx.fillStyle = cor.tinta; ctx.font = '900 ' + FN + 'px "Archivo Largo"'; ctx.fillText(String(j.num), px, py + FN * 0.35); }
+          if (j && j.num != null) { ctx.fillStyle = cor.tinta; ctx.font = '900 ' + FN + 'px Archivo'; ctx.fillText(String(j.num), px, py + FN * 0.5); }
           const nm = j ? curto(j.n) : SIGLA[posDaVaga(ESQUEMAS[L.esquema][i][1])];
           ctx.font = '800 ' + FT + 'px Archivo';
           const larg = Math.min(mesa ? 180 : 220, ctx.measureText(nm).width + 18);
           ctx.fillStyle = 'rgba(8,19,13,.72)';
-          ctx.fillRect(px - larg / 2, py + R + 6, larg, LH);
+          ctx.fillRect(px - larg / 2, py + R + 10, larg, LH);
           ctx.fillStyle = '#f4f6fb';
-          S.textoCabe(ctx, nm, px, py + R + 6 + LH * 0.72, larg - 14, '800', FT);
+          S.textoCabe(ctx, nm, px, py + R + 10 + LH * 0.72, larg - 14, '800', FT);
         });
         };
         if (mesa) desenhar(fora, false);

@@ -92,13 +92,13 @@
       if (!xs.length) return vj.time ? '<section class="ranking-j"><div class="sec-title"><h2>' + titulo + '</h2></div><p class="nota">Ninguém deste time na lista.</p></section>' : '';
       const todos = vj.todos[chave] || vj.time, mostra = todos ? xs : xs.slice(0, 10);
       let pos = 0, ant = null;
-      return '<section class="ranking-j"><div class="sec-title"><h2>' + titulo + '</h2></div><ol>' + mostra.map((x, k) => {
+      return '<section class="ranking-j"><div class="sec-title"><h2>' + titulo + '</h2><small>' + unid + '</small></div><ol>' + mostra.map((x, k) => {
         if (x.n !== ant) { pos = k + 1; ant = x.n; }
         const t = timeDe(x);
-        return '<li' + (pos === 1 ? ' class="um"' : '') + '><span class="rk">' + pos + '</span>' + (t ? crest(t) : '<i class="crest"></i>') + '<span class="rk-nome"><b>' + esc(x.nome) + '</b><small>' + esc(t ? nome(t) : '') + '</small></span><b class="num">' + x.n + '</b><small class="rk-u">' + (x.n === 1 ? unid[0] : unid[1]) + '</small></li>';
+        return '<li' + (pos === 1 ? ' class="um"' : '') + '><span class="rk">' + pos + '</span>' + (t ? crest(t) : '<i class="crest"></i>') + '<span class="rk-nome"><b>' + esc(x.nome) + '</b><small>' + esc(t ? nome(t) : '') + '</small></span><b class="num">' + x.n + '</b></li>';
       }).join('') + '</ol>' + (!vj.time && xs.length > 10 ? '<button class="link-btn mais-j" data-mais="' + chave + '">' + (vj.todos[chave] ? 'Ver só os 10 primeiros' : 'Ver todos (' + xs.length + ')') + '</button>' : '') + '</section>';
     };
-    const html = lista('art', 'Artilheiros', J.artilheiros, ['gol', 'gols']) + lista('ass', 'Garçons', J.assistencias, ['assist.', 'assist.']) + cartoesHtml(J, timeDe);
+    const html = lista('art', 'Artilheiros', J.artilheiros, 'gols') + lista('ass', 'Garçons', J.assistencias, 'assistências') + cartoesHtml(J, timeDe);
     if (!html && !vj.time) return '';
     const opcoes = L.times.slice().sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR'));
     return '<div id="jogadores"><label class="btn sel-time filtro-j"><select data-jt aria-label="Filtrar por time"><option value="">Todos os times</option>' +

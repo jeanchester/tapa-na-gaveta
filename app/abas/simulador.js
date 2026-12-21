@@ -255,7 +255,7 @@
     const opcoes = st.L.times.slice().sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR')).map((t) =>
       '<option value="' + esc(t.slug) + '"' + (meu && meu.i === t.i ? ' selected' : '') + '>' + esc(nome(t)) + '</option>').join('');
     v.innerHTML =
-      '<div class="sim-topo"><div class="page-head">' + seletorComp() +
+      '<div class="sim-topo">' + seletorComp() + '<div class="page-head">' +
       '<h1>' + (meu ? 'Simulador ' + esc(de_(meu)) : esc(TITULO[st.comp.id] || 'Simulador')) + '</h1>' +
       '<p id="sim-frase">' + (faltam ? 'Faltam <b class="num">' + faltam + '</b> jogos. Chute os placares e veja como termina a tabela.' : 'O campeonato terminou. Esta é a tabela final.') + '</p>' +
       '<div class="carimbo" id="carimbo"></div></div><div class="resumo" id="resumo" aria-live="polite"></div></div>' +
@@ -281,7 +281,7 @@
         : [['jogos', 'Jogos e tabela'], ['chances', meu ? 'O que precisa' : 'Chances']]).map(([k, n]) =>
         '<button role="tab" data-aba="' + k + '" aria-selected="' + (st.aba === k || (k === 'jogos' && st.aba === 'tabela' && ladoALado())) + '">' + n + '</button>').join('') + '</div>' +
       '<div id="meu-topo"></div>' +
-      '<div class="sim-cols' + (st.prefs.visual === 'cartoes' ? '' : ' compacto') + (ladoALado() ? ' lado' : '') + '" data-aba="' + st.aba + '">' +
+      '<div class="sim-cols' + (st.prefs.visual === 'cartoes' ? '' : ' compacto') + (ladoALado() ? ' lado' : '') + (fim ? ' fim' : '') + '" data-aba="' + st.aba + '">' +
       '<section class="col-jogos" aria-label="' + (fim ? 'Jogos disputados' : 'Jogos que faltam') + '" id="col-jogos"></section>' +
       '<section class="col-lado" id="col-lado"><div class="seg seg-lado" role="tablist" aria-label="Tabela ou chances">' +
       [['tabela', 'Classificação'], ['chances', !meu ? 'Chances' : fim ? 'Como ' + o_(meu) + ' terminou' : 'O que ' + o_(meu) + ' precisa']].map(([k, n]) =>
@@ -554,10 +554,10 @@
     const el = st.view.querySelector('#painel-tabela');
     const faltam = restantes().filter((j) => !placarDe(j)).length;
     const X = xgDaTabela(), porXg = !!X && st.prefs.tabela === 'xg';
-    let html = '<div class="sec-title"><h2>Classificação</h2>' + (porXg || acabou() ? '' : '<button class="link-btn" data-a="esconder" aria-pressed="' + st.prefs.esconder + '">' +
+    // título, Pontos/xG e "esconder" na mesma linha: a tabela começa mais alto
+    let html = '<div class="sec-title tit-tab"><h2>Classificação</h2>' + (X ? '<div class="vis-sel tab-modo" role="group" aria-label="Ordenar a classificação">' +
+      [['pts', 'Pontos'], ['xg', 'xG']].map(([k, n]) => '<button type="button" data-a="tab-modo" data-m="' + k + '" aria-pressed="' + ((k === 'xg') === porXg) + '">' + n + '</button>').join('') + '</div>' : '') + (porXg || acabou() ? '' : '<button class="link-btn" data-a="esconder" aria-pressed="' + st.prefs.esconder + '">' +
       (st.prefs.esconder ? ICON.olho + 'Mostrar' : ICON.olhoX + 'Esconder até o fim') + '</button>') + '</div>';
-    if (X) html += '<div class="vis-sel tab-modo" role="group" aria-label="Ordenar a classificação"><span>Por</span>' +
-      [['pts', 'Pontos'], ['xg', 'xG']].map(([k, n]) => '<button type="button" data-a="tab-modo" data-m="' + k + '" aria-pressed="' + ((k === 'xg') === porXg) + '">' + n + '</button>').join('') + '</div>';
     if (porXg) {
       html += xgTabelaHtml(X);
     } else if (escondida()) {
@@ -619,7 +619,7 @@
     const zsT = window.TNGCore.zonasTab(st.L, R.tab), meu = st.meu && st.meu.i;
     const linhas = R.tab.map((x) => {
       const t = st.L.times[x.i], z = zsT[x.pos - 1], d = posReal[x.i] - x.pos, dif = x.dif;
-      return '<tr data-i="' + x.i + '"' + (meu === x.i ? ' class="meu"' : '') + '><td class="pos" style="--zc:' + (z ? 'var(--z-' + z + ')' : 'transparent') + '">' + x.pos + '</td>' +
+      return '<tr data-i="' + x.i + '"' + classeLinha(meu === x.i, zsT, x.pos) + '><td class="pos" style="--zc:' + (z ? 'var(--z-' + z + ')' : 'transparent') + '">' + x.pos + '</td>' +
         '<th scope="row" class="t"><div>' + crest(t) + '<span>' + esc(nome(t)) + '</span><abbr class="sig" title="' + esc(nome(t)) + '">' + sig(t) + '</abbr>' +
         (d ? '<em class="delta ' + (d > 0 ? 'sobe' : 'desce') + '" title="' + Math.abs(d) + (d > 0 ? ' acima' : ' abaixo') + ' da tabela de verdade">' + (d > 0 ? '▲' : '▼') + Math.abs(d) + '</em>' : '') + '</div></th>' +
         '<td class="pts">' + dec1(x.xptsProj) + '</td><td>' + x.ptsx + '</td>' +
@@ -636,6 +636,12 @@
       (R.estimados ? ' Em ' + R.estimados + (R.estimados === 1 ? ' jogo' : ' jogos') + ', o xG de um lado foi estimado pelas finalizações.' : '') + ' Fonte: ESPN.</p>';
   }
 
+  const saldo = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);     // sinal de menos de verdade, da largura do +
+  // classe da linha: o meu time e o último de cada faixa (o fio fica mais forte onde a faixa muda)
+  const classeLinha = (meu, zs, pos) => {
+    const c = [meu ? 'meu' : '', pos < zs.length && zs[pos - 1] !== zs[pos] ? 'corte' : ''].filter(Boolean).join(' ');
+    return c ? ' class="' + c + '"' : '';
+  };
   function tabelaHtml(tab, opc) {
     const posReal = {};
     if (opc.delta) tabelaReal().forEach((x) => { posReal[x.i] = x.pos; });
@@ -645,11 +651,11 @@
       const t = st.L.times[x.i], z = zsT[x.pos - 1];
       const d = opc.delta ? posReal[x.i] - x.pos : 0;
       const fm = window.TNGCore.forma(st.L, placares(), x.i, 5);
-      return '<tr data-i="' + x.i + '"' + (opc.destaque === x.i ? ' class="meu"' : '') + '><td class="pos" style="--zc:' + (z ? 'var(--z-' + z + ')' : 'transparent') + '">' + x.pos + '</td>' +
+      return '<tr data-i="' + x.i + '"' + classeLinha(opc.destaque === x.i, zsT, x.pos) + '><td class="pos" style="--zc:' + (z ? 'var(--z-' + z + ')' : 'transparent') + '">' + x.pos + '</td>' +
         '<th scope="row" class="t"><div>' + crest(t) + '<span>' + esc(nome(t)) + '</span><abbr class="sig" title="' + esc(nome(t)) + '">' + sig(t) + '</abbr>' +
         (d ? '<em class="delta ' + (d > 0 ? 'sobe' : 'desce') + '" title="' + (d > 0 ? 'sobe ' : 'desce ') + Math.abs(d) + ' em relação à tabela atual">' + (d > 0 ? '▲' : '▼') + Math.abs(d) + '</em>' : '') + '</div></th>' +
         '<td class="pts">' + x.pts + '</td><td>' + x.j + '</td><td class="hide-s">' + x.v + '</td><td class="hide-s">' + x.e + '</td><td class="hide-s">' + x.d + '</td>' +
-        '<td class="hide-s">' + x.gp + '</td><td class="hide-s">' + x.gc + '</td><td class="sg">' + (x.sg > 0 ? '+' : '') + x.sg + '</td>' +
+        '<td class="hide-s">' + x.gp + '</td><td class="hide-s">' + x.gc + '</td><td class="sg">' + saldo(x.sg) + '</td>' +
         '<td class="hide-s ult"><span class="forma" role="img" aria-label="Últimos jogos: ' + fm.map((r) => NOME_FORMA[r]).join(', ') + '">' + fm.map((r) => '<i class="' + r + '"></i>').join('') + '</span></td></tr>';
     }).join('');
     return '<div class="tbl-box"><table class="tbl"><caption class="sr">' + (restantes().length ? 'Classificação com os seus placares' : 'Classificação final') + '</caption><thead><tr>' +
@@ -904,7 +910,7 @@
         : zona ? 'Faixa: ' + zona.nome + '.' : 'Ficou fora das faixas de vaga e de queda.';
     el.innerHTML = '<div class="sec-title"><h2>Como ' + esc(o_(t)) + ' terminou</h2><small>campeonato encerrado</small></div>' +
       '<p class="garante ' + (z === 'rb' ? 'nao' : 'sim') + '"><b>' + x.pos + 'º lugar, ' + x.pts + (x.pts === 1 ? ' ponto' : ' pontos') + '.</b> ' + esc(txt) + '</p>' +
-      '<p class="nota">' + x.v + (x.v === 1 ? ' vitória, ' : ' vitórias, ') + x.e + (x.e === 1 ? ' empate e ' : ' empates e ') + x.d + (x.d === 1 ? ' derrota' : ' derrotas') + ', saldo de ' + (x.sg > 0 ? '+' : '') + x.sg + '.' +
+      '<p class="nota">' + x.v + (x.v === 1 ? ' vitória, ' : ' vitórias, ') + x.e + (x.e === 1 ? ' empate e ' : ' empates e ') + x.d + (x.d === 1 ? ' derrota' : ' derrotas') + ', saldo de ' + saldo(x.sg) + '.' +
       (st.regras.copa ? ' ' + esc(Cap(st.regras.copa.nota)) + '.' : '') + '</p>';
   }
 
@@ -1447,10 +1453,10 @@
           if (brilho && st.meu && st.meu.i === x.i) faixa('rgba(255,194,61,' + (0.32 + 0.4 * brilho) + ')');
           if (k % 2 === 0) faixa('rgba(255,255,255,.045)');
           if (st.meu && st.meu.i === x.i) faixa('rgba(255,194,61,.32)');
-          if (z) { ctx.fillStyle = S.COR.zonas[z]; ctx.fillRect(x0 - 16, y + 7, 6, lh - 14); }
+          if (z) { ctx.fillStyle = S.COR.zonas[z]; ctx.fillRect(x0 - 16, y, 7, lh); }
           ctx.textAlign = 'right'; ctx.fillStyle = '#f4f6fb'; ctx.font = '800 ' + f(25) + 'px Archivo';
           ctx.fillText(String(x.pos), x0 + f(36), ty);
-          const tam = Math.min(27, lh - 12);
+          const tam = Math.min(cols > 1 ? 27 : 31, lh - 12);
           S.escudoPlaca(ctx, escudos[k], x0 + f(56), y + (lh - tam) / 2, tam);
           ctx.textAlign = 'left';
           if (cols > 1) {
@@ -1458,14 +1464,14 @@
             ctx.textAlign = 'right'; ctx.font = '800 ' + f(26) + 'px Archivo'; ctx.fillStyle = x.pos === 1 ? S.COR.giz : '#f4f6fb';
             ctx.fillText(String(x.pts), xd - 84, ty);
             ctx.fillStyle = 'rgba(244,246,251,.82)'; ctx.font = '600 ' + f(24) + 'px Archivo';
-            ctx.fillText((x.sg > 0 ? '+' : '') + x.sg, xd - 4, ty);
+            ctx.fillText(saldo(x.sg), xd - 4, ty);
           } else {
-            S.textoCabe(ctx, nome(t), x0 + 100, ty, 520, x.pos === 1 ? '800' : '700', 26);
-            ctx.textAlign = 'right'; ctx.font = '800 26px Archivo'; ctx.fillStyle = x.pos === 1 ? S.COR.giz : '#f4f6fb';
+            S.textoCabe(ctx, nome(t), x0 + 106, ty, 514, x.pos === 1 ? '800' : '700', 26);
+            ctx.textAlign = 'right'; ctx.font = '900 27px "Archivo Largo"'; ctx.fillStyle = x.pos === 1 ? S.COR.giz : '#f4f6fb';
             ctx.fillText(String(x.pts), W - 300, ty);
             ctx.fillStyle = 'rgba(244,246,251,.82)'; ctx.font = '600 24px Archivo';
             ctx.fillText(String(x.v), W - 200, ty);
-            ctx.fillText((x.sg > 0 ? '+' : '') + x.sg, W - 80, ty);
+            ctx.fillText(saldo(x.sg), W - 80, ty);
           }
           ctx.restore();
         });
@@ -1783,7 +1789,7 @@
     const opcoes = st.L.times.slice().sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR')).map((t) =>
       '<option value="' + esc(t.slug) + '"' + (meu && meu.i === t.i ? ' selected' : '') + '>' + esc(nome(t)) + '</option>').join('');
     v.innerHTML =
-      '<div class="sim-topo"><div class="page-head">' + seletorComp() +
+      '<div class="sim-topo">' + seletorComp() + '<div class="page-head">' +
       '<h1>' + esc(po.nome || 'Playoff') + '</h1>' +
       '<p id="sim-frase">' + (fim ? esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' subiram direto. <b>' + esc(nome(quemSobe(cs[0]))) + ' e ' + esc(nome(quemSobe(cs[1]))) + '</b> ficaram com as outras duas vagas no playoff.'
         : esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' já subiram. As outras duas vagas saem em ida e volta, sem pênalti: <b>empatou no agregado, sobe a melhor campanha</b>.') + '</p>' +
