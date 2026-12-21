@@ -39,18 +39,19 @@
       // última escalação de cada time (sai do Actions; sem o arquivo, o botão some)
       fetch('dados/ultimas-escalacoes.json').then((r) => (r.ok ? r.json() : null)).then((u) => { st.ultimas = (u && u.times) || {}; if (st.view) desenharBotaoUltima(); }).catch(() => { st.ultimas = {}; });
       // calendário do Brasileirão: o confronto começa no próximo jogo do time
-      fetch('dados/brasileirao-2026.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const calendario = fetch('dados/brasileirao-2026.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
         if (!d) return;
         const esc_ = {};
         d.times.forEach((t) => { esc_[t.id] = t.escudo; });
         st.cal = d.jogos.filter((j) => j.status !== 'STATUS_FULL_TIME').map((j) => ({ h: esc_[j.mandante], a: esc_[j.visitante], data: j.data }));
         if (st.view && st.modo === 'confronto') desenharConfronto();
       }).catch(() => {});
-      // cartões (amarelos do ciclo, suspensos): sai junto com a artilharia da Série A
-      fetch('dados/estatisticas-jogadores.json').then((r) => (r.ok ? r.json() : null)).then((J) => {
+      // cartões (amarelos do ciclo, suspensos): sai junto com a artilharia da Série A.
+      // Sem jogo por fazer não há pendurado nem suspenso, então nem baixa (sem calendário, mostra).
+      calendario.then(() => (st.cal && !st.cal.length ? null : fetch('dados/estatisticas-jogadores.json'))).then((r) => (r && r.ok ? r.json() : null)).then((J) => {
         st.cart = {};
         ((J && J.cartoes && J.cartoes.jogadores) || []).forEach((x) => { if (x.escudo) (st.cart[x.escudo] = st.cart[x.escudo] || []).push(Object.assign({ k: normNome(x.nome) }, x)); });
-        if (st.view && st.time) { desenharFichas(); const b = st.view.querySelector('[data-e=busca]'); desenharElenco(b ? b.value : ''); }
+        if (st.view && st.time) { desenharBotaoCartoes(); desenharFichas(); const b = st.view.querySelector('[data-e=busca]'); desenharElenco(b ? b.value : ''); }
       }).catch(() => {});
       st.escudos = {};
       (reserva.escudos || []).forEach((e) => { st.escudos[e] = 1; });
@@ -231,7 +232,7 @@
       '<div class="esc-acoes"><button class="btn primario" data-e="partilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Compartilhar a imagem</button>' +
       '<button class="btn" data-e="auto">Escalar automaticamente</button></div>' +
       '<div class="ferr"><span id="ultima"></span><button class="link-btn" data-e="salvas">Salvas</button><button class="link-btn" data-e="salvar">Salvar esta escalação</button><button class="link-btn" data-e="limpar">Limpar</button>' +
-      (st.cart && Object.keys(st.cart).length ? '<button class="link-btn" data-e="cartoes" aria-pressed="' + cartoesOn() + '">' + (cartoesOn() ? 'Esconder cartões' : 'Mostrar cartões') + '</button>' : '') +
+      '<span id="bt-cartoes" hidden></span>' +
       (st.pos ? '<button class="link-btn" data-e="realinhar">Voltar às posições do esquema</button>' : '') + '</div>' +
       '</div><aside class="esc-lado"><div id="painel-elenco"></div>' +
       '<div class="cta-app"><img src="midia/icones/voce-escala.png" alt="" width="56" height="56" loading="lazy"><div><b>Monte no celular, salve e compare com os amigos</b>' +
@@ -241,6 +242,15 @@
     desenharFichas();
     desenharElenco();
     desenharBotaoUltima();
+    desenharBotaoCartoes();
+  }
+  // os cartões chegam depois da tela: o botão entra quando houver o que esconder
+  function desenharBotaoCartoes() {
+    const lugar = st.view && st.view.querySelector('#bt-cartoes');
+    if (!lugar) return;
+    const tem = !!(st.cart && Object.keys(st.cart).length);
+    lugar.hidden = !tem;
+    lugar.innerHTML = tem ? '<button class="link-btn" data-e="cartoes" aria-pressed="' + cartoesOn() + '">' + (cartoesOn() ? 'Esconder cartões' : 'Mostrar cartões') + '</button>' : '';
   }
   // nomes de fontes diferentes (elenco do Você Escala × ESPN): sem acento, minúsculo, só palavras
   function normNome(n) { return ' ' + String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
