@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T00:18:02",
+ "atualizado": "2026-12-21T18:44:29",
  "artilheiros": [
   {
    "nome": "Patrik Schick",
@@ -20,15 +20,15 @@
    "n": 9
   },
   {
-   "nome": "Younes Ebnoutalib",
-   "time": "125",
-   "escudo": "eintracht",
-   "n": 8
-  },
-  {
    "nome": "Igor Matanovic",
    "time": "126",
    "escudo": "freiburg",
+   "n": 8
+  },
+  {
+   "nome": "Younes Ebnoutalib",
+   "time": "125",
+   "escudo": "eintracht",
    "n": 8
   },
   {
@@ -56,6 +56,12 @@
    "n": 7
   },
   {
+   "nome": "Yuito Suzuki",
+   "time": "126",
+   "escudo": "freiburg",
+   "n": 7
+  },
+  {
    "nome": "Michael Olise",
    "time": "132",
    "escudo": "bayern",
@@ -65,12 +71,6 @@
    "nome": "Jonathan Burkardt",
    "time": "125",
    "escudo": "eintracht",
-   "n": 6
-  },
-  {
-   "nome": "Yuito Suzuki",
-   "time": "126",
-   "escudo": "freiburg",
    "n": 6
   },
   {
@@ -92,21 +92,33 @@
    "n": 5
   },
   {
+   "nome": "Adam Daghim",
+   "time": "7911",
+   "escudo": "hoffenheim",
+   "n": 5
+  },
+  {
    "nome": "Stefano Marino",
    "time": "3307",
    "escudo": "sc_paderborn_07",
    "n": 5
   },
   {
-   "nome": "Maurice Krattenmacher",
-   "time": "10388",
-   "escudo": "sv_elversberg",
-   "n": 5
-  },
-  {
    "nome": "Ermedin Demirovic",
    "time": "134",
    "escudo": "stuttgart",
+   "n": 5
+  },
+  {
+   "nome": "Adam Hlozek",
+   "time": "7911",
+   "escudo": "hoffenheim",
+   "n": 5
+  },
+  {
+   "nome": "Maurice Krattenmacher",
+   "time": "10388",
+   "escudo": "sv_elversberg",
    "n": 5
   },
   {
@@ -128,27 +140,15 @@
    "n": 5
   },
   {
-   "nome": "Fabian Rieder",
-   "time": "3841",
-   "escudo": "augsburg",
-   "n": 4
-  },
-  {
-   "nome": "Eren Dinkci",
-   "time": "137",
-   "escudo": "bremen",
-   "n": 4
-  },
-  {
    "nome": "Maximilian Eggestein",
    "time": "126",
    "escudo": "freiburg",
    "n": 4
   },
   {
-   "nome": "Anthony Caci",
-   "time": "2950",
-   "escudo": "mainz",
+   "nome": "Fabian Rieder",
+   "time": "3841",
+   "escudo": "augsburg",
    "n": 4
   },
   {
@@ -158,9 +158,15 @@
    "n": 4
   },
   {
-   "nome": "Adam Hlozek",
-   "time": "7911",
-   "escudo": "hoffenheim",
+   "nome": "Eren Dinkci",
+   "time": "137",
+   "escudo": "bremen",
+   "n": 4
+  },
+  {
+   "nome": "Anthony Caci",
+   "time": "2950",
+   "escudo": "mainz",
    "n": 4
   },
   {
@@ -212,6 +218,12 @@
    "n": 3
   },
   {
+   "nome": "Joe Scally",
+   "time": "268",
+   "escudo": "gladbach",
+   "n": 3
+  },
+  {
    "nome": "Robin Fellhauer",
    "time": "3841",
    "escudo": "augsburg",
@@ -224,9 +236,21 @@
    "n": 3
   },
   {
+   "nome": "Janik Haberer",
+   "time": "598",
+   "escudo": "union_berlim",
+   "n": 3
+  },
+  {
    "nome": "Nathaniel Brown",
    "time": "132",
    "escudo": "bayern",
+   "n": 3
+  },
+  {
+   "nome": "Bilal El Khannouss",
+   "time": "134",
+   "escudo": "stuttgart",
    "n": 3
   },
   {
@@ -248,31 +272,13 @@
    "n": 3
   },
   {
-   "nome": "Joe Scally",
-   "time": "268",
-   "escudo": "gladbach",
-   "n": 3
-  },
-  {
-   "nome": "Adam Daghim",
-   "time": "7911",
-   "escudo": "hoffenheim",
-   "n": 3
-  },
-  {
    "nome": "Mikey Moore",
    "time": "122",
    "escudo": "koln",
    "n": 3
   },
   {
-   "nome": "Janik Haberer",
-   "time": "598",
-   "escudo": "union_berlim",
-   "n": 3
-  },
-  {
-   "nome": "Bilal El Khannouss",
+   "nome": "Maximilian Mittelstädt",
    "time": "134",
    "escudo": "stuttgart",
    "n": 3
@@ -293,12 +299,6 @@
    "nome": "Rocco Reitz",
    "time": "11420",
    "escudo": "leipzig",
-   "n": 3
-  },
-  {
-   "nome": "Christian Kofane",
-   "time": "131",
-   "escudo": "leverkusen",
    "n": 3
   }
  ],
@@ -382,10 +382,22 @@
    "n": 4
   },
   {
+   "nome": "Fisnik Asllani",
+   "time": "7911",
+   "escudo": "hoffenheim",
+   "n": 4
+  },
+  {
    "nome": "Derry Scherhant",
    "time": "126",
    "escudo": "freiburg",
    "n": 4
+  },
+  {
+   "nome": "Matthias Ginter",
+   "time": "126",
+   "escudo": "freiburg",
+   "n": 3
   },
   {
    "nome": "Nadiem Amiri",
@@ -412,12 +424,6 @@
    "n": 3
   },
   {
-   "nome": "Matthias Ginter",
-   "time": "126",
-   "escudo": "freiburg",
-   "n": 3
-  },
-  {
    "nome": "Anthony Caci",
    "time": "2950",
    "escudo": "mainz",
@@ -427,6 +433,12 @@
    "nome": "Said El Mala",
    "time": "122",
    "escudo": "koln",
+   "n": 3
+  },
+  {
+   "nome": "Niklas Beste",
+   "time": "126",
+   "escudo": "freiburg",
    "n": 3
   },
   {
@@ -448,15 +460,15 @@
    "n": 3
   },
   {
-   "nome": "Niklas Beste",
-   "time": "126",
-   "escudo": "freiburg",
-   "n": 3
-  },
-  {
    "nome": "Christopher Nkunku",
    "time": "11420",
    "escudo": "leipzig",
+   "n": 3
+  },
+  {
+   "nome": "Vincenzo Grifo",
+   "time": "126",
+   "escudo": "freiburg",
    "n": 3
   },
   {
@@ -472,21 +484,9 @@
    "n": 3
   },
   {
-   "nome": "Fisnik Asllani",
-   "time": "7911",
-   "escudo": "hoffenheim",
-   "n": 3
-  },
-  {
    "nome": "Noel Futkeu",
    "time": "10388",
    "escudo": "sv_elversberg",
-   "n": 3
-  },
-  {
-   "nome": "Vincenzo Grifo",
-   "time": "126",
-   "escudo": "freiburg",
    "n": 3
   },
   {
@@ -520,6 +520,12 @@
    "n": 2
   },
   {
+   "nome": "Joe Scally",
+   "time": "268",
+   "escudo": "gladbach",
+   "n": 2
+  },
+  {
    "nome": "Jonathan Burkardt",
    "time": "125",
    "escudo": "eintracht",
@@ -535,6 +541,18 @@
    "nome": "Jobe Bellingham",
    "time": "124",
    "escudo": "dortmund",
+   "n": 2
+  },
+  {
+   "nome": "Adam Daghim",
+   "time": "7911",
+   "escudo": "hoffenheim",
+   "n": 2
+  },
+  {
+   "nome": "Wael Mohya",
+   "time": "268",
+   "escudo": "gladbach",
    "n": 2
   },
   {
@@ -556,51 +574,33 @@
    "n": 2
   },
   {
+   "nome": "Andrej Kramaric",
+   "time": "7911",
+   "escudo": "hoffenheim",
+   "n": 2
+  },
+  {
+   "nome": "Vladimír Coufal",
+   "time": "7911",
+   "escudo": "hoffenheim",
+   "n": 2
+  },
+  {
    "nome": "Kaishu Sano",
    "time": "2950",
    "escudo": "mainz",
    "n": 2
   },
   {
-   "nome": "Joe Scally",
-   "time": "268",
-   "escudo": "gladbach",
+   "nome": "Yannick Engelhardt",
+   "time": "126",
+   "escudo": "freiburg",
    "n": 2
   },
   {
    "nome": "Ezechiel Banzuzi",
    "time": "11420",
    "escudo": "leipzig",
-   "n": 2
-  },
-  {
-   "nome": "Patrik Schick",
-   "time": "131",
-   "escudo": "leverkusen",
-   "n": 2
-  },
-  {
-   "nome": "Adam Daghim",
-   "time": "7911",
-   "escudo": "hoffenheim",
-   "n": 2
-  },
-  {
-   "nome": "Wael Mohya",
-   "time": "268",
-   "escudo": "gladbach",
-   "n": 2
-  },
-  {
-   "nome": "Fábio Silva",
-   "time": "124",
-   "escudo": "dortmund",
-   "n": 2
-  },
-  {
-   "nome": "Lennart Karl",
-   "time": "132",
-   "escudo": "bayern",
    "n": 2
   }
  ],
