@@ -197,7 +197,7 @@
   // sigla de 3 letras (a ESPN às vezes manda 4, como REMO)
   const SIGLA = { remo: 'REM', bragantino: 'RBB', athletico: 'CAP', atleticomg: 'CAM', sp: 'SAO', chapecoense: 'CHA', coritiba: 'CFC' };
   const sig = (t) => esc(sigla(t));
-  const sigla = (t) => (SIGLA[t.escudo] || String(t.abrev || nome(t)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase());
+  const sigla = (t) => (SIGLA[t.escudo] || String(t.abrev || nome(t)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 3).toUpperCase());
   // escudo grande (revelação, cartão do time, imagens e vídeo): versão de 256 px; o app.js cai para a de 128 px
   const escudoHD = (t) => 'midia/escudos/hd/' + t.escudo + '.webp';
   const crestHD = (t, cls) => (t.escudo ? '<img class="' + (cls || 'crest') + '" data-n="' + esc(t.abrev || '') + '" src="' + esc(escudoHD(t)) + '" alt="" width="48" height="48" decoding="async">' : crest(t, cls));

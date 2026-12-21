@@ -113,6 +113,14 @@ def layout(pg, onde, larg):
       }).filter(Boolean)""")
     if po_desalinhado:
         ruim(onde, f'playoff: {po_desalinhado[0]}')
+    # sigla pela metade ("B" para o B04 da Bundesliga) e título de seção vazando da caixa (nome comprido de time)
+    curtas = pg.evaluate("[...document.querySelectorAll('abbr.sig')].filter(e => e.textContent.trim().length < 3).map(e => e.textContent + ' (' + e.title + ')')")
+    if curtas:
+        ruim(onde, f'sigla com menos de 3 letras: {sorted(set(curtas))[:5]}')
+    vazando = pg.evaluate("""[...document.querySelectorAll('.sec-title h2')].filter(h => h.offsetParent
+        && h.getBoundingClientRect().right > h.parentElement.getBoundingClientRect().right + 1).map(h => h.textContent.trim())""")
+    if vazando:
+        ruim(onde, f'título vazando para fora da tela: {vazando[:3]}')
     escudos = pg.evaluate("""[...document.querySelectorAll('img.crest, img.rv-crest')]
         .filter(i => i.offsetParent && i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src'))""")
     if escudos:
@@ -370,6 +378,12 @@ def simulador(pg, comp, larg, times):
             if not pg.evaluate("!!document.querySelector('.meu-heroi')"):
                 ruim(o2, 'sem o cartão do time')
             layout(pg, o2, larg)
+    # o time de nome mais comprido, na aba "o que precisa": o título tem de quebrar a linha
+    longo = pg.evaluate("window.TNG_SIM ? [...TNG_SIM.L.times].sort((a, b) => b.nome.length - a.nome.length)[0].slug : null")
+    if longo and abrir(pg, f'{base}/{longo}', f'{onde} time {longo}'):
+        clicar(pg, 'button[data-aba="chances"]')
+        pg.wait_for_timeout(900)
+        layout(pg, f'{onde} time {longo}, o que precisa', larg)
 
 
 def playoff_encerrado(pg, base, onde, larg, times):
