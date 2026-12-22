@@ -50,16 +50,29 @@
         d.times.forEach((x) => { t[x.id] = x; });
         const j = abertos[0];
         return j && t[j.mandante] && t[j.visitante] ? { comp, j, h: t[j.mandante], a: t[j.visitante], n: abertos.length } : null;
-      }).catch(() => null)))).then((xs) => {
+      }).catch(() => null)).concat(copas()))).then((xs) => {
+      xs = [].concat.apply([], xs);
       const box = view.querySelector('#ini-ligas');
       xs = xs.filter(Boolean).sort((a, b) => (a.j.data < b.j.data ? -1 : 1));
       if (!box || !xs.length) return;
       const time = (t) => (t.escudo ? '<img class="crest" src="midia/escudos/' + esc(t.escudo) + '.png" alt="" width="28" height="28" loading="lazy">' : '');
       box.querySelector('ul').innerHTML = xs.map((x) =>
-        '<li><a href="#/simulador' + (x.comp.id === 'seriea' ? '' : '/' + x.comp.id) + '"><span class="il-topo">' + T.bandeira(x.comp.id) + '<b>' + esc(x.comp.curto) + '</b><small class="num">' + x.n + (x.n === 1 ? ' jogo' : ' jogos') + ' a fazer</small></span>' +
+        '<li><a href="' + (x.href || '#/simulador' + (x.comp.id === 'seriea' ? '' : '/' + x.comp.id)) + '"><span class="il-topo">' + T.bandeira(x.comp.id) + '<b>' + esc(x.comp.curto) + '</b><small class="num">' + (x.txt || x.n + (x.n === 1 ? ' jogo' : ' jogos') + ' a fazer') + '</small></span>' +
         '<span class="il-jogo">' + time(x.h) + '<span>' + esc(x.h.nome) + ' <i>×</i> ' + esc(x.a.nome) + '</span>' + time(x.a) + '</span><span class="il-quando num">' + esc(quando(x.j)) + '</span></a></li>').join('');
       box.hidden = false;
     });
+  }
+  // Libertadores e Sul-Americana 2027: o próximo confronto da prévia com os dois times definidos
+  function copas() {
+    return fetch('dados/copas-2027.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d) return [];
+      const t = {}, hoje = diaDe(new Date());
+      d.times.forEach((x) => { t[x.id] = x; });
+      return ['libertadores', 'sulamericana'].map((id) => {
+        const js = [].concat.apply([], d[id].fases.map((f) => f.confrontos)).filter((c) => t[c.h] && t[c.a] && c.ida >= hoje).sort((a, b) => (a.ida < b.ida ? -1 : 1));
+        return js.length ? { href: '#/' + id, comp: { id, curto: d[id].nome }, j: { data: js[0].ida + 'T15:00Z', horario_definido: false }, h: t[js[0].h], a: t[js[0].a], txt: 'prévia e grupos' } : null;
+      }).filter(Boolean);
+    }).catch(() => []);
   }
   // as ligas ficam abaixo da primeira tela: os dados só são pedidos quando a página chega perto delas
   function perto(el, faz) {

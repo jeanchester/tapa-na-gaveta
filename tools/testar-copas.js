@@ -139,7 +139,8 @@ grupo('chances', () => {
   const g1 = K.chegar(D, R, 'G1'), soma = Object.values(g1).reduce((a, b) => a + b, 0);
   ok(Math.abs(soma - 1) < 1e-9, 'as chances de chegar aos grupos por uma chave somam 100%');
   ok(g1.santos > g1.everton_chi && g1.santos > 0.4, 'Santos é o favorito da chave 1 (' + Math.round(100 * g1.santos) + '%)');
-  ok(Math.abs(K.passar(D, 'everton_chi', 'santos') + K.passar(D, 'everton_chi', 'santos', { penaltis: 'h' }) - 2 * K.passar(D, 'everton_chi', 'santos') ) < 0.2, 'pênalti decidido só mexe na fatia do empate');
+const ps = ['h', undefined, 'a'].map((v) => K.passar(D, 'everton_chi', 'santos', { penaltis: v }));
+  ok(ps[0] > ps[1] && ps[1] > ps[2] && Math.abs((ps[0] + ps[2]) / 2 - ps[1]) < 1e-9, 'pênaltis sem palpite valem meio a meio');
   // conta exata contra o sorteio
   const r = C.rng(3); let v = 0; const N = 20000;
   for (let n = 0; n < N; n++) { const a = C.amostrar(D.prob('coquimbo', 'america_cali'), r), b = C.amostrar(D.prob('america_cali', 'coquimbo'), r), d = a[0] + b[1] - a[1] - b[0]; v += d > 0 ? 1 : d === 0 ? 0.5 : 0; }

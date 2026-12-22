@@ -30,7 +30,7 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 const PUBLICAR = [
   'index.html', 'favicon.ico', 'apple-touch-icon.png', 'app', 'shared',
-  'dados/brasileirao-2026.json', 'dados/elencos-escalacao.json', 'dados/times-voce-escala.json',
+  'dados/brasileirao-2026.json', 'dados/elencos-escalacao.json', 'dados/times-voce-escala.json', 'dados/copas-2027.json',
   'midia/escudos', 'midia/icones', 'midia/og', 'midia/campo.svg', 'midia/campo-v.svg', 'jogos', 'textos',
 ];
 for (const item of PUBLICAR) {
@@ -44,7 +44,7 @@ for (const f of ['dados/ultimas-escalacoes.json', 'dados/elencos-espn.json', 'da
   if (fs.existsSync(path.join(raiz, f))) fs.cpSync(path.join(raiz, f), path.join(dist, f));
 }
 // JSON publicados sem espaços (o retrato da ESPN é gravado indentado para ser legível no repositório)
-for (const f of ['dados/brasileirao-2026.json', 'dados/elencos-escalacao.json', 'dados/times-voce-escala.json', 'shared/regras-brasileirao-2026.json', 'jogos/milhao/perguntas.json']) {
+for (const f of ['dados/brasileirao-2026.json', 'dados/elencos-escalacao.json', 'dados/times-voce-escala.json', 'dados/copas-2027.json', 'shared/regras-brasileirao-2026.json', 'jogos/milhao/perguntas.json']) {
   const p = path.join(dist, f);
   fs.writeFileSync(p, JSON.stringify(JSON.parse(fs.readFileSync(p, 'utf8'))));
 }

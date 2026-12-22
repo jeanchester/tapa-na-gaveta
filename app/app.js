@@ -185,10 +185,11 @@
     ['corinthians', 'do Corinthians'], ['coritiba', 'do Coritiba'], ['cruzeiro', 'do Cruzeiro'], ['flamengo', 'do Flamengo'], ['fluminense', 'do Fluminense'],
     ['gremio', 'do Grêmio'], ['internacional', 'do Internacional'], ['mirassol', 'do Mirassol'], ['palmeiras', 'do Palmeiras'], ['bragantino', 'do Bragantino'],
     ['remo', 'do Remo'], ['santos', 'do Santos'], ['sp', 'do São Paulo'], ['vasco', 'do Vasco'], ['vitoria', 'do Vitória']];
+  const DO_SIMULADOR = ['palpite', 'libertadores', 'sulamericana'];     // telas que acendem "Simulador" no menu
   const MENU = [['simulador', 'Simulador'], ['escalacao', 'Escalação'], ['jogos', 'Jogos'], ['estatisticas', 'Estatísticas']];
-  const ABAS = { inicio: 1, simulador: 1, palpite: 1, escalacao: 1, jogos: 1, estatisticas: 1, sobre: 1, privacidade: 1, termos: 1, modelo: 1, desempate: 1, contato: 1 };
+  const ABAS = { inicio: 1, simulador: 1, palpite: 1, libertadores: 1, sulamericana: 1, escalacao: 1, jogos: 1, estatisticas: 1, sobre: 1, privacidade: 1, termos: 1, modelo: 1, desempate: 1, contato: 1 };
   // as páginas de texto (textos/*.html) usam o mesmo módulo
-  const MODULO = { sobre: 'textos', privacidade: 'textos', termos: 'textos', modelo: 'textos', desempate: 'textos', contato: 'textos' };
+  const MODULO = { libertadores: 'copa', sulamericana: 'copa', sobre: 'textos', privacidade: 'textos', termos: 'textos', modelo: 'textos', desempate: 'textos', contato: 'textos' };
   const INSTITUCIONAL = [['sobre', 'Quem somos'], ['modelo', 'Como funciona'], ['desempate', 'Desempates'], ['contato', 'Contato'], ['privacidade', 'Privacidade'], ['termos', 'Termos de uso']];
   // contato que aparece em Quem somos, Privacidade e Termos: preencha o e-mail quando tiver um
   const CONTATO = { email: 'tapanagaveta2026@gmail.com', github: 'https://github.com/jeanchester/tapa-na-gaveta/issues' };
@@ -214,7 +215,7 @@
   function desenharTopo() {
     const aba = parse(location.hash).parts[0];
     const nav = (cls) => '<nav class="nav ' + cls + '" aria-label="Seções">' + MENU.map(([id, nome]) =>
-      '<a href="#/' + id + '"' + (id === aba || (aba === 'palpite' && id === 'simulador') ? ' aria-current="page"' : '') + (id === 'estatisticas' ? ' class="so-largo"' : '') + '>' + nome + '</a>').join('') + '</nav>';
+      '<a href="#/' + id + '"' + (id === aba || (id === 'simulador' && DO_SIMULADOR.indexOf(aba) >= 0) ? ' aria-current="page"' : '') + (id === 'estatisticas' ? ' class="so-largo"' : '') + '>' + nome + '</a>').join('') + '</nav>';
     const escuro = escuroAgora();
     $('#topo').innerHTML =
       '<div class="wrap head-row"><a class="marca" href="#/" aria-label="Tapa na Gaveta, início">' + LOGO + '</a>' +
@@ -421,15 +422,36 @@
     alemanha: '<rect width="20" height="14" fill="#dd0000"/><rect width="20" height="4.7" fill="#111"/><rect y="9.3" width="20" height="4.7" fill="#ffce00"/>',
     franca: '<rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#0055a4"/><rect x="13.3" width="6.7" height="14" fill="#ef4135"/>',
     // Champions: bandeira da Europa (anel de 12 estrelas, aqui pontos)
+    // copas da Conmebol: não têm bandeira; duas cores e uma estrela, desenho nosso
+    liberta: '<rect width="20" height="14" fill="#111"/><path d="M0 14 20 0v14z" fill="#c9a03a"/><circle cx="6" cy="4.6" r="1.7" fill="#c9a03a"/>',
+    sula: '<rect width="20" height="14" fill="#0f4fa8"/><path d="M0 14 20 0v14z" fill="#e9edf5"/><circle cx="6" cy="4.6" r="1.7" fill="#e9edf5"/>',
     europa: '<rect width="20" height="14" fill="#1a3a9c"/>' + Array.from({ length: 12 }, (_, k) => '<circle cx="' + (10 + 4.2 * Math.cos(k * Math.PI / 6)).toFixed(2) + '" cy="' + (7 + 4.2 * Math.sin(k * Math.PI / 6)).toFixed(2) + '" r=".75" fill="#ffd23f"/>').join('')
   };
-  const PAIS = { seriea: 'brasil', serieb: 'brasil', premier: 'inglaterra', laliga: 'espanha', italiano: 'italia', bundesliga: 'alemanha', frances: 'franca', champions: 'europa' };
+  const PAIS = { seriea: 'brasil', serieb: 'brasil', premier: 'inglaterra', laliga: 'espanha', italiano: 'italia', bundesliga: 'alemanha', frances: 'franca', champions: 'europa', libertadores: 'liberta', sulamericana: 'sula' };
   function bandeira(id) {
     const b = BANDEIRAS[PAIS[id]];
     return b ? '<svg class="bdr" viewBox="0 0 20 14" aria-hidden="true" focusable="false">' + b + '</svg>' : '';
   }
 
-  window.TNG = { bandeira, duas, criador, cartoes, comV, VERSAO, CONTATO, contatoHtml, INSTITUCIONAL, MENU, TIMES_RODAPE, ARTIFACT, RELEASE, KEY, loadJson, saveJson, loadStr, saveStr, esc, aviso, aba, render, reportError, APPS, app, playUrl, ICON, parse, script, janela, fecharJanela, enderecoSite, urlBase, LOGO };
+  // fileira de competições das telas do simulador: primeiro o que é de 2027, depois as que têm tabela.
+  // ativo: 'palpite', 'libertadores', 'sulamericana' ou o id da competição. Sem a lista na mão, ela entra depois
+  const DE_2027 = [['palpite', 'Série A 2027', 'seriea'], ['libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'Sul-Americana', 'sulamericana']];
+  let listaComps = null;
+  function fileiraComps(ativo, comps) {
+    const chip = (href, id, bd, n) => '<a href="' + href + '"' + (id === ativo ? ' aria-current="page"' : '') + '>' + bandeira(bd) + esc(n) + '</a>';
+    const ligas = (cs) => cs.map((c) => chip('#/simulador' + (c.id === 'seriea' ? '' : '/' + c.id), c.id, c.id, c.curto)).join('');
+    if (comps) listaComps = comps;
+    else if (!listaComps) {
+      fetch('shared/competicoes.json').then((r) => r.json()).then((c) => {
+        listaComps = c.lista;
+        const nav = $('.sim-topo .comp-sel[data-falta]');
+        if (nav) { nav.removeAttribute('data-falta'); nav.insertAdjacentHTML('beforeend', ligas(c.lista)); }
+      }).catch(() => { /* sem a lista: ficam as de 2027 */ });
+    }
+    return '<nav class="comp-sel" aria-label="Competição"' + (listaComps ? '' : ' data-falta') + '>' + DE_2027.map(([id, n, bd]) => chip('#/' + id, id, bd, n)).join('') + (listaComps ? ligas(listaComps) : '') + '</nav>';
+  }
+
+  window.TNG = { bandeira, fileiraComps, duas, criador, cartoes, comV, VERSAO, CONTATO, contatoHtml, INSTITUCIONAL, MENU, TIMES_RODAPE, ARTIFACT, RELEASE, KEY, loadJson, saveJson, loadStr, saveStr, esc, aviso, aba, render, reportError, APPS, app, playUrl, ICON, parse, script, janela, fecharJanela, enderecoSite, urlBase, LOGO };
 
   // link de compartilhamento na raiz (site/?c=...): leva o cenário para a rota do simulador
   try {

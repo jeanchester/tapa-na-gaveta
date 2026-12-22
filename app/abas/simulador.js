@@ -299,9 +299,7 @@
   // troca de competição: chips no topo (a Série A é a casa)
   function seletorComp() {
     if (st.comps.length < 2) return '';
-    // Série A 2027 primeiro: palpite por posição (#/palpite) enquanto não há calendário
-    return '<nav class="comp-sel" aria-label="Competição"><a href="#/palpite">' + window.TNG.bandeira('seriea') + 'Série A 2027</a>' + st.comps.map((c) =>
-      '<a href="#/simulador' + (c.id === 'seriea' ? '' : '/' + c.id) + '"' + (c.id === st.comp.id ? ' aria-current="page"' : '') + '>' + window.TNG.bandeira(c.id) + esc(c.curto) + '</a>').join('') + '</nav>';
+    return T.fileiraComps(st.comp.id, st.comps);
   }
 
   // Letreiro dos próximos jogos (corre sozinho; parado e rolável quando o aparelho pede menos movimento)
