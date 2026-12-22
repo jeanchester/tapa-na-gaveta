@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T02:36:34",
+ "atualizado": "2026-12-22T16:32:53",
  "artilheiros": [
   {
    "nome": "Erling Haaland",
@@ -23,6 +23,12 @@
    "nome": "Harvey Barnes",
    "time": "361",
    "escudo": "newcastle",
+   "n": 8
+  },
+  {
+   "nome": "Alysson",
+   "time": "362",
+   "escudo": "villa",
    "n": 8
   },
   {
@@ -50,6 +56,12 @@
    "n": 7
   },
   {
+   "nome": "Morgan Rogers",
+   "time": "363",
+   "escudo": "chelsea",
+   "n": 6
+  },
+  {
    "nome": "Pascal Gross",
    "time": "331",
    "escudo": "brighton",
@@ -71,18 +83,6 @@
    "nome": "Kai Havertz",
    "time": "359",
    "escudo": "arsenal",
-   "n": 6
-  },
-  {
-   "nome": "Morgan Rogers",
-   "time": "363",
-   "escudo": "chelsea",
-   "n": 6
-  },
-  {
-   "nome": "Alysson",
-   "time": "362",
-   "escudo": "villa",
    "n": 6
   },
   {
@@ -134,6 +134,12 @@
    "n": 4
   },
   {
+   "nome": "Cole Palmer",
+   "time": "363",
+   "escudo": "chelsea",
+   "n": 4
+  },
+  {
    "nome": "Diego Gómez",
    "time": "331",
    "escudo": "brighton",
@@ -155,12 +161,6 @@
    "nome": "Charalambos Kostoulas",
    "time": "331",
    "escudo": "brighton",
-   "n": 4
-  },
-  {
-   "nome": "Cole Palmer",
-   "time": "363",
-   "escudo": "chelsea",
    "n": 4
   },
   {
@@ -212,6 +212,12 @@
    "n": 3
   },
   {
+   "nome": "Pedro Neto",
+   "time": "363",
+   "escudo": "chelsea",
+   "n": 3
+  },
+  {
    "nome": "Dango Ouattara",
    "time": "337",
    "escudo": "brentford",
@@ -227,12 +233,6 @@
    "nome": "Vitaly Janelt",
    "time": "337",
    "escudo": "brentford",
-   "n": 3
-  },
-  {
-   "nome": "Pedro Neto",
-   "time": "363",
-   "escudo": "chelsea",
    "n": 3
   },
   {
@@ -290,19 +290,25 @@
    "n": 3
   },
   {
+   "nome": "Johan Manzambi",
+   "time": "362",
+   "escudo": "villa",
+   "n": 3
+  },
+  {
    "nome": "Justin Kluivert",
    "time": "349",
    "escudo": "bournemouth",
    "n": 3
-  },
-  {
-   "nome": "Wilson Isidor",
-   "time": "366",
-   "escudo": "sunderland",
-   "n": 3
   }
  ],
  "assistencias": [
+  {
+   "nome": "Johan Manzambi",
+   "time": "362",
+   "escudo": "villa",
+   "n": 7
+  },
   {
    "nome": "Florian Wirtz",
    "time": "364",
@@ -328,12 +334,6 @@
    "n": 5
   },
   {
-   "nome": "Josko Gvardiol",
-   "time": "382",
-   "escudo": "city",
-   "n": 5
-  },
-  {
    "nome": "John McGinn",
    "time": "362",
    "escudo": "villa",
@@ -346,15 +346,15 @@
    "n": 5
   },
   {
-   "nome": "Bradley Barcola",
-   "time": "364",
-   "escudo": "liverpool",
+   "nome": "Josko Gvardiol",
+   "time": "382",
+   "escudo": "city",
    "n": 5
   },
   {
-   "nome": "Johan Manzambi",
-   "time": "362",
-   "escudo": "villa",
+   "nome": "Bradley Barcola",
+   "time": "364",
+   "escudo": "liverpool",
    "n": 5
   },
   {
@@ -430,6 +430,12 @@
    "n": 3
   },
   {
+   "nome": "Cole Palmer",
+   "time": "363",
+   "escudo": "chelsea",
+   "n": 3
+  },
+  {
    "nome": "Julio Enciso",
    "time": "373",
    "escudo": "ipswich_town",
@@ -445,12 +451,6 @@
    "nome": "Dango Ouattara",
    "time": "337",
    "escudo": "brentford",
-   "n": 3
-  },
-  {
-   "nome": "Cole Palmer",
-   "time": "363",
-   "escudo": "chelsea",
    "n": 3
   },
   {
@@ -538,6 +538,12 @@
    "n": 2
   },
   {
+   "nome": "Morgan Rogers",
+   "time": "363",
+   "escudo": "chelsea",
+   "n": 2
+  },
+  {
    "nome": "Regan Slater",
    "time": "306",
    "escudo": "hull_city",
@@ -583,12 +589,6 @@
    "nome": "Brandon Thomas-Asante",
    "time": "388",
    "escudo": "coventry_city",
-   "n": 2
-  },
-  {
-   "nome": "Morgan Rogers",
-   "time": "363",
-   "escudo": "chelsea",
    "n": 2
   },
   {

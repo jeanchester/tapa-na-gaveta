@@ -2,7 +2,7 @@
  "fonte": "ESPN (site.api.espn.com, não oficial)",
  "liga": "eng.1",
  "temporada": 2026,
- "baixado_em": "2026-12-22T02:36:34",
+ "baixado_em": "2026-12-22T16:32:53+00:00",
  "times": [
   {
    "id": "349",
@@ -3149,16 +3149,28 @@
    "forma_visitante": "LLDWL"
   },
   {
-   "id": "401878712",
-   "data": "2027-02-06T15:00Z",
+   "id": "401878710",
+   "data": "2027-02-05T20:00Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
-   "mandante": "359",
-   "visitante": "364",
+   "mandante": "357",
+   "visitante": "349",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WWLDD",
-   "forma_visitante": "WWDLL"
+   "forma_mandante": "WDWLW",
+   "forma_visitante": "DLLLL"
+  },
+  {
+   "id": "401879149",
+   "data": "2027-02-06T12:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "373",
+   "visitante": "367",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLLLD",
+   "forma_visitante": "LLDDW"
   },
   {
    "id": "401878711",
@@ -3185,66 +3197,6 @@
    "forma_visitante": "DLLWL"
   },
   {
-   "id": "401879151",
-   "data": "2027-02-06T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "368",
-   "visitante": "361",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "DWLDL",
-   "forma_visitante": "DWLWW"
-  },
-  {
-   "id": "401879150",
-   "data": "2027-02-06T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "370",
-   "visitante": "382",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLDDL",
-   "forma_visitante": "WWDLD"
-  },
-  {
-   "id": "401879149",
-   "data": "2027-02-06T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "373",
-   "visitante": "367",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLLLD",
-   "forma_visitante": "LLDDW"
-  },
-  {
-   "id": "401878710",
-   "data": "2027-02-06T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "357",
-   "visitante": "349",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "WDWLW",
-   "forma_visitante": "DLLLL"
-  },
-  {
-   "id": "401879148",
-   "data": "2027-02-06T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "360",
-   "visitante": "363",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLDWL",
-   "forma_visitante": "LDWWL"
-  },
-  {
    "id": "401879147",
    "data": "2027-02-06T15:00Z",
    "horario_definido": true,
@@ -3269,8 +3221,56 @@
    "forma_visitante": "WWDDW"
   },
   {
+   "id": "401879148",
+   "data": "2027-02-06T17:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "360",
+   "visitante": "363",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLDWL",
+   "forma_visitante": "LDWWL"
+  },
+  {
+   "id": "401879151",
+   "data": "2027-02-07T14:00Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "368",
+   "visitante": "361",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "DWLDL",
+   "forma_visitante": "DWLWW"
+  },
+  {
+   "id": "401879150",
+   "data": "2027-02-07T14:00Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "370",
+   "visitante": "382",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLDDL",
+   "forma_visitante": "WWDLD"
+  },
+  {
+   "id": "401878712",
+   "data": "2027-02-07T16:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "359",
+   "visitante": "364",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "WWLDD",
+   "forma_visitante": "WWDLL"
+  },
+  {
    "id": "401879146",
-   "data": "2027-02-10T20:00Z",
+   "data": "2027-02-09T19:30Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "362",
@@ -3281,20 +3281,8 @@
    "forma_visitante": "DLLLL"
   },
   {
-   "id": "401879145",
-   "data": "2027-02-10T20:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "388",
-   "visitante": "364",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "DLLWL",
-   "forma_visitante": "WWDLL"
-  },
-  {
    "id": "401878708",
-   "data": "2027-02-10T20:00Z",
+   "data": "2027-02-09T19:30Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "384",
@@ -3305,8 +3293,44 @@
    "forma_visitante": "DWDDW"
   },
   {
+   "id": "401879143",
+   "data": "2027-02-09T19:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "306",
+   "visitante": "366",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LWWDW",
+   "forma_visitante": "DLDLW"
+  },
+  {
+   "id": "401879142",
+   "data": "2027-02-09T20:15Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "360",
+   "visitante": "331",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLDWL",
+   "forma_visitante": "WDWDD"
+  },
+  {
+   "id": "401879145",
+   "data": "2027-02-10T19:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "388",
+   "visitante": "364",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "DLLWL",
+   "forma_visitante": "WWDLL"
+  },
+  {
    "id": "401878707",
-   "data": "2027-02-10T20:00Z",
+   "data": "2027-02-10T19:30Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "368",
@@ -3318,7 +3342,7 @@
   },
   {
    "id": "401879144",
-   "data": "2027-02-10T20:00Z",
+   "data": "2027-02-10T19:30Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "370",
@@ -3329,44 +3353,8 @@
    "forma_visitante": "DDDDW"
   },
   {
-   "id": "401879143",
-   "data": "2027-02-10T20:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "306",
-   "visitante": "366",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LWWDW",
-   "forma_visitante": "DLDLW"
-  },
-  {
-   "id": "401878706",
-   "data": "2027-02-10T20:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "373",
-   "visitante": "359",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLLLD",
-   "forma_visitante": "WWLDD"
-  },
-  {
-   "id": "401879142",
-   "data": "2027-02-10T20:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "360",
-   "visitante": "331",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLDWL",
-   "forma_visitante": "WDWDD"
-  },
-  {
    "id": "401879141",
-   "data": "2027-02-10T20:00Z",
+   "data": "2027-02-10T19:30Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "361",
@@ -3378,7 +3366,7 @@
   },
   {
    "id": "401879140",
-   "data": "2027-02-10T20:00Z",
+   "data": "2027-02-10T20:15Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "367",
@@ -3387,6 +3375,30 @@
    "gols_visitante": null,
    "forma_mandante": "LLDDW",
    "forma_visitante": "WWDLD"
+  },
+  {
+   "id": "401878706",
+   "data": "2027-02-11T20:00Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "373",
+   "visitante": "359",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLLLD",
+   "forma_visitante": "WWLDD"
+  },
+  {
+   "id": "401878705",
+   "data": "2027-02-20T12:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "359",
+   "visitante": "370",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "WWLDD",
+   "forma_visitante": "LLDDL"
   },
   {
    "id": "401879139",
@@ -3401,18 +3413,6 @@
    "forma_visitante": "DWWDD"
   },
   {
-   "id": "401878705",
-   "data": "2027-02-20T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "359",
-   "visitante": "370",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "WWLDD",
-   "forma_visitante": "LLDDL"
-  },
-  {
    "id": "401879138",
    "data": "2027-02-20T15:00Z",
    "horario_definido": true,
@@ -3423,18 +3423,6 @@
    "gols_visitante": null,
    "forma_mandante": "DWDDW",
    "forma_visitante": "DLLWL"
-  },
-  {
-   "id": "401879137",
-   "data": "2027-02-20T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "331",
-   "visitante": "367",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "WDWDD",
-   "forma_visitante": "LLDDW"
   },
   {
    "id": "401878704",
@@ -3461,42 +3449,6 @@
    "forma_visitante": "WWDDW"
   },
   {
-   "id": "401878703",
-   "data": "2027-02-20T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "364",
-   "visitante": "306",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "WWDLL",
-   "forma_visitante": "LWWDW"
-  },
-  {
-   "id": "401879135",
-   "data": "2027-02-20T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "382",
-   "visitante": "361",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "WWDLD",
-   "forma_visitante": "DWLWW"
-  },
-  {
-   "id": "401879134",
-   "data": "2027-02-20T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "393",
-   "visitante": "360",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "DDDDW",
-   "forma_visitante": "LLDWL"
-  },
-  {
    "id": "401878702",
    "data": "2027-02-20T15:00Z",
    "horario_definido": true,
@@ -3509,16 +3461,76 @@
    "forma_visitante": "DWLDL"
   },
   {
-   "id": "401879133",
-   "data": "2027-02-27T15:00Z",
+   "id": "401879135",
+   "data": "2027-02-20T17:30Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
-   "mandante": "362",
-   "visitante": "363",
+   "mandante": "382",
+   "visitante": "361",
    "gols_mandante": null,
    "gols_visitante": null,
-   "forma_mandante": "WWDDW",
-   "forma_visitante": "LDWWL"
+   "forma_mandante": "WWDLD",
+   "forma_visitante": "DWLWW"
+  },
+  {
+   "id": "401878703",
+   "data": "2027-02-21T14:00Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "364",
+   "visitante": "306",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "WWDLL",
+   "forma_visitante": "LWWDW"
+  },
+  {
+   "id": "401879134",
+   "data": "2027-02-21T16:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "393",
+   "visitante": "360",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "DDDDW",
+   "forma_visitante": "LLDWL"
+  },
+  {
+   "id": "401879137",
+   "data": "2027-02-22T20:00Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "331",
+   "visitante": "367",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "WDWDD",
+   "forma_visitante": "LLDDW"
+  },
+  {
+   "id": "401878699",
+   "data": "2027-02-26T20:00Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "370",
+   "visitante": "357",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLDDL",
+   "forma_visitante": "WDWLW"
+  },
+  {
+   "id": "401878698",
+   "data": "2027-02-27T12:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "306",
+   "visitante": "382",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LWWDW",
+   "forma_visitante": "WWDLD"
   },
   {
    "id": "401879132",
@@ -3557,30 +3569,6 @@
    "forma_visitante": "DDDDW"
   },
   {
-   "id": "401878699",
-   "data": "2027-02-27T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "370",
-   "visitante": "357",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLDDL",
-   "forma_visitante": "WDWLW"
-  },
-  {
-   "id": "401878698",
-   "data": "2027-02-27T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "306",
-   "visitante": "382",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LWWDW",
-   "forma_visitante": "WWDLD"
-  },
-  {
    "id": "401879131",
    "data": "2027-02-27T15:00Z",
    "horario_definido": true,
@@ -3591,18 +3579,6 @@
    "gols_visitante": null,
    "forma_mandante": "LLLLD",
    "forma_visitante": "WDWDD"
-  },
-  {
-   "id": "401878697",
-   "data": "2027-02-27T15:00Z",
-   "horario_definido": true,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "360",
-   "visitante": "359",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLDWL",
-   "forma_visitante": "WWLDD"
   },
   {
    "id": "401879130",
@@ -3618,7 +3594,7 @@
   },
   {
    "id": "401879129",
-   "data": "2027-02-27T15:00Z",
+   "data": "2027-02-27T17:30Z",
    "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "367",
@@ -3627,6 +3603,30 @@
    "gols_visitante": null,
    "forma_mandante": "LLDDW",
    "forma_visitante": "WWDLL"
+  },
+  {
+   "id": "401879133",
+   "data": "2027-02-28T14:00Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "362",
+   "visitante": "363",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "WWDDW",
+   "forma_visitante": "LDWWL"
+  },
+  {
+   "id": "401878697",
+   "data": "2027-02-28T16:30Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "360",
+   "visitante": "359",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLDWL",
+   "forma_visitante": "WWLDD"
   },
   {
    "id": "401879128",
