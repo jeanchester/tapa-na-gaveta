@@ -1,0 +1,280 @@
+{
+ "observacao": "Libertadores e Sul-Americana 2027. Confrontos, datas e potes são os da Conmebol; edite aqui quando mudarem. h manda a ida e a manda a volta; \"V:E1\" é o vencedor do confronto E1 e \"P:G1\" o perdedor. resultados: placares de verdade, por perna ({\"E1i\":[1,0],\"E1v\":[2,2]}); penaltis: {\"E1\":\"h\"} quando o agregado empatou. rank é a posição no ranking de clubes da Conmebol de 14/12/2026 (define os potes da Sul-Americana e o mando da Fase 3). forca é a pontuação do FootballDatabase, de 20/12/2026, na escala do Elo.",
+ "atualizado": "2026-12-22",
+ "regras": {
+  "desempate": [
+   "pontos",
+   "confronto_direto",
+   "saldo",
+   "gols_pro",
+   "sorteio"
+  ],
+  "obs": "Critérios de grupo e regras de sorteio iguais aos de 2026: o regulamento de 2027 ainda não detalha mudanças. Sem gol fora e sem prorrogação no mata-mata: agregado empatado vai para os pênaltis (na final há prorrogação antes)."
+ },
+ "rodadas": [
+  "2027-04-06",
+  "2027-04-13",
+  "2027-04-27",
+  "2027-05-04",
+  "2027-05-18",
+  "2027-05-25"
+ ],
+ "mata": {
+  "playoff": [
+   "2027-07-20",
+   "2027-07-27"
+  ],
+  "oitavas": [
+   "2027-08-10",
+   "2027-08-17"
+  ],
+  "quartas": [
+   "2027-09-07",
+   "2027-09-14"
+  ],
+  "semi": [
+   "2027-10-12",
+   "2027-10-19"
+  ]
+ },
+ "paises": {
+  "ARG": "Argentina",
+  "BOL": "Bolívia",
+  "BRA": "Brasil",
+  "CHI": "Chile",
+  "COL": "Colômbia",
+  "ECU": "Equador",
+  "PAR": "Paraguai",
+  "PER": "Peru",
+  "URU": "Uruguai",
+  "VEN": "Venezuela"
+ },
+ "libertadores": {
+  "nome": "Libertadores 2027",
+  "curto": "Libertadores",
+  "fases": [
+   { "id": "E", "nome": "Fase 1", "confrontos": [ { "id": "E1", "h": "real_potosi", "a": "melgar", "ida": "2027-02-02", "volta": "2027-02-09" },
+     { "id": "E2", "h": "la_guaira", "a": "nacional", "ida": "2027-02-04", "volta": "2027-02-11" },
+     { "id": "E3", "h": "recoleta", "a": "u_catolica_ecu", "ida": "2027-02-03", "volta": "2027-02-10" }
+    ]
+   },
+   { "id": "C", "nome": "Fase 2", "confrontos": [ { "id": "C1", "h": "coquimbo", "a": "america_cali", "ida": "2027-02-17", "volta": "2027-02-24" },
+     { "id": "C2", "h": "V:E1", "a": "athletico", "ida": "2027-02-16", "volta": "2027-02-23" },
+     { "id": "C3", "h": "V:E2", "a": "tachira", "ida": "2027-02-17", "volta": "2027-02-24" },
+     { "id": "C4", "h": "aucas", "a": "torque", "ida": "2027-02-18", "volta": "2027-02-25" },
+     { "id": "C5", "h": "V:E3", "a": "libertad", "ida": "2027-02-16", "volta": "2027-02-23" },
+     { "id": "C6", "h": "riv_mendoza", "a": "strongest", "ida": "2027-02-16", "volta": "2027-02-23" },
+     { "id": "C7", "h": "huancayo", "a": "atl_nacional", "ida": "2027-02-18", "volta": "2027-02-25" },
+     { "id": "C8", "h": "everton_chi", "a": "santos", "ida": "2027-02-16", "volta": "2027-02-23" }
+    ]
+   },
+   { "id": "G", "nome": "Fase 3", "mando": "ranking", "confrontos": [ { "id": "G1", "h": "V:C1", "a": "V:C8", "ida": "2027-03-02", "volta": "2027-03-09" },
+     { "id": "G2", "h": "V:C2", "a": "V:C7", "ida": "2027-03-02", "volta": "2027-03-09" },
+     { "id": "G3", "h": "V:C3", "a": "V:C6", "ida": "2027-03-02", "volta": "2027-03-09" },
+     { "id": "G4", "h": "V:C4", "a": "V:C5", "ida": "2027-03-02", "volta": "2027-03-09" }
+    ]
+   }
+  ],
+  "potes": [
+   [
+    "palmeiras",
+    "flamengo",
+    "boca",
+    "river",
+    "penarol",
+    "fluminense",
+    "delvalle",
+    "olimpia"
+   ],
+   [
+    "gremio",
+    "bolivar",
+    "cruzeiro",
+    "colocolo",
+    "universitario",
+    "junior",
+    "rosario",
+    "alianza_lima"
+   ],
+   [
+    "u_chile",
+    "santa_fe",
+    "argentinos",
+    "always_ready",
+    "platense",
+    "bahia",
+    "carabobo",
+    "liverpool_uru"
+   ],
+   [
+    "nacional_par",
+    "macara",
+    "metropolitanos",
+    "belgrano",
+    "V:G1",
+    "V:G2",
+    "V:G3",
+    "V:G4"
+   ]
+  ],
+  "cabeca": "palmeiras",
+  "livres_pais": [
+   "V:G1",
+   "V:G2",
+   "V:G3",
+   "V:G4"
+  ],
+  "final": {
+   "data": "2027-11-27"
+  }
+ },
+ "sulamericana": {
+  "nome": "Sul-Americana 2027",
+  "curto": "Sul-Americana",
+  "fases": [
+   { "id": "S", "nome": "Fase preliminar", "confrontos": [ { "id": "S1", "h": "nacional_potosi", "a": "aurora", "ida": "2027-02-24", "volta": "2027-03-03" },
+     { "id": "S2", "h": "guabira", "a": "oriente", "ida": "2027-02-25", "volta": "2027-03-04" },
+     { "id": "S3", "h": "u_catolica_chi", "a": "la_serena", "ida": "2027-02-25", "volta": "2027-03-04" },
+     { "id": "S4", "h": "nublense", "a": "limache", "ida": "2027-02-23", "volta": "2027-03-02" },
+     { "id": "S5", "h": "medellin", "a": "once_caldas", "ida": "2027-02-23", "volta": "2027-03-02" },
+     { "id": "S6", "h": "cali", "a": "bucaramanga", "ida": "2027-02-25", "volta": "2027-03-04" },
+     { "id": "S7", "h": "libertad_ecu", "a": "ldu", "ida": "2027-02-23", "volta": "2027-03-02" },
+     { "id": "S8", "h": "guayaquil_city", "a": "barcelona_ecu", "ida": "2027-02-24", "volta": "2027-03-03" },
+     { "id": "S9", "h": "guarani_par", "a": "cerro", "ida": "2027-02-24", "volta": "2027-03-03" },
+     { "id": "S10", "h": "ameliano", "a": "trinidense", "ida": "2027-02-23", "volta": "2027-03-02" },
+     { "id": "S11", "h": "cienciano", "a": "cristal", "ida": "2027-02-24", "volta": "2027-03-03" },
+     { "id": "S12", "h": "cusco", "a": "garcilaso", "ida": "2027-02-25", "volta": "2027-03-04" },
+     { "id": "S13", "h": "wanderers_uru", "a": "maldonado", "ida": "2027-02-25", "volta": "2027-03-04" },
+     { "id": "S14", "h": "albion", "a": "racing_uru", "ida": "2027-02-24", "volta": "2027-03-03" },
+     { "id": "S15", "h": "ucv", "a": "portuguesa_ven", "ida": "2027-02-25", "volta": "2027-03-04" },
+     { "id": "S16", "h": "estudiantes_merida", "a": "puerto_cabello", "ida": "2027-02-23", "volta": "2027-03-02" }
+    ]
+   }
+  ],
+  "diretos": [
+   "estudiantes",
+   "lanus",
+   "velez",
+   "gimnasia",
+   "barracas",
+   "instituto",
+   "atleticomg",
+   "sp",
+   "corinthians",
+   "bragantino",
+   "vasco",
+   "coritiba"
+  ],
+  "vindos": [
+   "P:G1",
+   "P:G2",
+   "P:G3",
+   "P:G4"
+  ],
+  "final": {
+   "data": "2027-11-20"
+  }
+ },
+ "resultados": {},
+ "penaltis": {},
+ "times": [
+  { "id": "palmeiras", "nome": "Palmeiras", "sigla": "PAL", "pais": "BRA", "rank": 1, "forca": 1763, "escudo": "palmeiras" },
+  { "id": "flamengo", "nome": "Flamengo", "sigla": "FLA", "pais": "BRA", "rank": 2, "forca": 1865, "escudo": "flamengo" },
+  { "id": "boca", "nome": "Boca Juniors", "sigla": "BOC", "pais": "ARG", "rank": 3, "forca": 1734, "escudo": "boca" },
+  { "id": "river", "nome": "River Plate", "sigla": "RIV", "pais": "ARG", "rank": 4, "forca": 1673, "escudo": "river" },
+  { "id": "penarol", "nome": "Peñarol", "sigla": "PEÑ", "pais": "URU", "rank": 6, "forca": 1564, "escudo": "penarol" },
+  { "id": "fluminense", "nome": "Fluminense", "sigla": "FLU", "pais": "BRA", "rank": 8, "forca": 1678, "escudo": "fluminense" },
+  { "id": "delvalle", "nome": "Independiente del Valle", "sigla": "IDV", "pais": "ECU", "rank": 13, "forca": 1689, "escudo": "delvalle" },
+  { "id": "olimpia", "nome": "Olimpia", "sigla": "OLI", "pais": "PAR", "rank": 14, "forca": 1582, "escudo": "olimpia" },
+  { "id": "gremio", "nome": "Grêmio", "sigla": "GRE", "pais": "BRA", "rank": 18, "forca": 1568, "escudo": "gremio" },
+  { "id": "bolivar", "nome": "Bolívar", "sigla": "BOL", "pais": "BOL", "rank": 21, "forca": 1605, "escudo": "bolivar" },
+  { "id": "cruzeiro", "nome": "Cruzeiro", "sigla": "CRU", "pais": "BRA", "rank": 25, "forca": 1760, "escudo": "cruzeiro" },
+  { "id": "colocolo", "nome": "Colo-Colo", "sigla": "COL", "pais": "CHI", "rank": 26, "forca": 1567, "escudo": "colocolo" },
+  { "id": "universitario", "nome": "Universitario", "sigla": "UNI", "pais": "PER", "rank": 32, "forca": 1554, "escudo": "universitario" },
+  { "id": "junior", "nome": "Junior", "sigla": "JUN", "pais": "COL", "rank": 36, "forca": 1497, "escudo": "junior" },
+  { "id": "rosario", "nome": "Rosario Central", "sigla": "ROS", "pais": "ARG", "rank": 40, "forca": 1695, "escudo": "rosario" },
+  { "id": "alianza_lima", "nome": "Alianza Lima", "sigla": "ALI", "pais": "PER", "rank": 41, "forca": 1572, "escudo": "alianza_lima" },
+  { "id": "u_chile", "nome": "Universidad de Chile", "sigla": "UCH", "pais": "CHI", "rank": 42, "forca": 1568, "escudo": "u_chile" },
+  { "id": "santa_fe", "nome": "Santa Fe", "sigla": "SFE", "pais": "COL", "rank": 45, "forca": 1577, "escudo": "santa_fe" },
+  { "id": "argentinos", "nome": "Argentinos Juniors", "sigla": "ARJ", "pais": "ARG", "rank": 54, "forca": 1618, "escudo": "argentinos" },
+  { "id": "always_ready", "nome": "Always Ready", "sigla": "ALW", "pais": "BOL", "rank": 62, "forca": 1564, "escudo": "always_ready" },
+  { "id": "platense", "nome": "Platense", "sigla": "PLA", "pais": "ARG", "rank": 66, "forca": 1519, "escudo": "platense" },
+  { "id": "bahia", "nome": "Bahia", "sigla": "BAH", "pais": "BRA", "rank": 67, "forca": 1633, "escudo": "bahia" },
+  { "id": "carabobo", "nome": "Carabobo", "sigla": "CAR", "pais": "VEN", "rank": 89, "forca": 1403, "escudo": "carabobo" },
+  { "id": "liverpool_uru", "nome": "Liverpool", "sigla": "LIV", "pais": "URU", "rank": 94, "forca": 1509, "escudo": "liverpool_uru" },
+  { "id": "nacional_par", "nome": "Nacional", "sigla": "NAC", "pais": "PAR", "rank": 102, "forca": 1515, "escudo": "nacional_par" },
+  { "id": "macara", "nome": "Macará", "sigla": "MAC", "pais": "ECU", "rank": 104, "forca": 1553, "escudo": "macara" },
+  { "id": "metropolitanos", "nome": "Metropolitanos", "sigla": "MET", "pais": "VEN", "rank": 106, "forca": 1318, "escudo": "metropolitanos" },
+  { "id": "belgrano", "nome": "Belgrano", "sigla": "BEL", "pais": "ARG", "rank": 118, "forca": 1605, "escudo": "belgrano" },
+  { "id": "real_potosi", "nome": "Real Potosí", "sigla": "RPO", "pais": "BOL", "rank": 206, "forca": 1301, "escudo": "real_potosi" },
+  { "id": "melgar", "nome": "Melgar", "sigla": "MEL", "pais": "PER", "rank": 57, "forca": 1497, "escudo": "melgar" },
+  { "id": "la_guaira", "nome": "La Guaira", "sigla": "LAG", "pais": "VEN", "rank": 90, "forca": 1380, "escudo": "la_guaira" },
+  { "id": "nacional", "nome": "Nacional", "sigla": "NAL", "pais": "URU", "rank": 10, "forca": 1540, "escudo": "nacional" },
+  { "id": "recoleta", "nome": "Recoleta", "sigla": "REC", "pais": "PAR", "rank": 116, "forca": 1361, "escudo": "recoleta" },
+  { "id": "u_catolica_ecu", "nome": "Universidad Católica", "sigla": "UCE", "pais": "ECU", "rank": 65, "forca": 1533, "escudo": "u_catolica_ecu" },
+  { "id": "coquimbo", "nome": "Coquimbo Unido", "sigla": "COQ", "pais": "CHI", "rank": 61, "forca": 1526, "escudo": "coquimbo" },
+  { "id": "america_cali", "nome": "América de Cali", "sigla": "AME", "pais": "COL", "rank": 33, "forca": 1552, "escudo": "america_cali" },
+  { "id": "athletico", "nome": "Athletico", "sigla": "CAP", "pais": "BRA", "rank": 19, "forca": 1588, "escudo": "athletico" },
+  { "id": "tachira", "nome": "Deportivo Táchira", "sigla": "TAC", "pais": "VEN", "rank": 56, "forca": 1408, "escudo": "tachira" },
+  { "id": "aucas", "nome": "Aucas", "sigla": "AUC", "pais": "ECU", "rank": 114, "forca": 1525, "escudo": "aucas" },
+  { "id": "torque", "nome": "Montevideo City Torque", "sigla": "TOR", "pais": "URU", "rank": 59, "forca": 1516, "escudo": "torque" },
+  { "id": "libertad", "nome": "Libertad", "sigla": "LIB", "pais": "PAR", "rank": 23, "forca": 1471, "escudo": "libertad" },
+  { "id": "riv_mendoza", "nome": "Independiente Rivadavia", "sigla": "IRI", "pais": "ARG", "rank": 69, "forca": 1604, "escudo": "riv_mendoza" },
+  { "id": "strongest", "nome": "The Strongest", "sigla": "STR", "pais": "BOL", "rank": 46, "forca": 1534, "escudo": "strongest" },
+  { "id": "huancayo", "nome": "Sport Huancayo", "sigla": "HUA", "pais": "PER", "rank": 161, "forca": 1422, "escudo": "huancayo" },
+  { "id": "atl_nacional", "nome": "Atlético Nacional", "sigla": "ATN", "pais": "COL", "rank": 30, "forca": 1614, "escudo": "atl_nacional" },
+  { "id": "everton_chi", "nome": "Everton", "sigla": "EVE", "pais": "CHI", "rank": 128, "forca": 1431, "escudo": "everton_chi" },
+  { "id": "santos", "nome": "Santos", "sigla": "SAN", "pais": "BRA", "rank": 24, "forca": 1650, "escudo": "santos" },
+  { "id": "estudiantes", "nome": "Estudiantes", "sigla": "EST", "pais": "ARG", "rank": 11, "forca": 1583, "escudo": "estudiantes" },
+  { "id": "lanus", "nome": "Lanús", "sigla": "LAN", "pais": "ARG", "rank": 22, "forca": 1594, "escudo": "lanus" },
+  { "id": "velez", "nome": "Vélez", "sigla": "VEL", "pais": "ARG", "rank": 29, "forca": 1594, "escudo": "velez" },
+  { "id": "gimnasia", "nome": "Gimnasia La Plata", "sigla": "GIM", "pais": "ARG", "rank": 150, "forca": 1603, "escudo": "gimnasia" },
+  { "id": "barracas", "nome": "Barracas Central", "sigla": "BAR", "pais": "ARG", "rank": 158, "forca": 1573, "escudo": "barracas" },
+  { "id": "instituto", "nome": "Instituto", "sigla": "INS", "pais": "ARG", "rank": null, "forca": 1595, "escudo": "instituto" },
+  { "id": "atleticomg", "nome": "Atlético-MG", "sigla": "CAM", "pais": "BRA", "rank": 5, "forca": 1576, "escudo": "atleticomg" },
+  { "id": "sp", "nome": "São Paulo", "sigla": "SAO", "pais": "BRA", "rank": 7, "forca": 1585, "escudo": "sp" },
+  { "id": "corinthians", "nome": "Corinthians", "sigla": "COR", "pais": "BRA", "rank": 15, "forca": 1611, "escudo": "corinthians" },
+  { "id": "bragantino", "nome": "Bragantino", "sigla": "RBB", "pais": "BRA", "rank": 39, "forca": 1602, "escudo": "bragantino" },
+  { "id": "vasco", "nome": "Vasco", "sigla": "VAS", "pais": "BRA", "rank": 44, "forca": 1645, "escudo": "vasco" },
+  { "id": "coritiba", "nome": "Coritiba", "sigla": "CFC", "pais": "BRA", "rank": 198, "forca": 1536, "escudo": "coritiba" },
+  { "id": "nacional_potosi", "nome": "Nacional Potosí", "sigla": "NPO", "pais": "BOL", "rank": 101, "forca": 1418, "escudo": "nacional_potosi" },
+  { "id": "aurora", "nome": "Aurora", "sigla": "AUR", "pais": "BOL", "rank": 216, "forca": 1383, "escudo": "aurora" },
+  { "id": "guabira", "nome": "Guabirá", "sigla": "GUA", "pais": "BOL", "rank": 177, "forca": 1354, "escudo": "guabira" },
+  { "id": "oriente", "nome": "Oriente Petrolero", "sigla": "ORI", "pais": "BOL", "rank": 98, "forca": 1342, "escudo": "oriente" },
+  { "id": "u_catolica_chi", "nome": "Universidad Católica", "sigla": "UCA", "pais": "CHI", "rank": 31, "forca": 1543, "escudo": "u_catolica_chi" },
+  { "id": "la_serena", "nome": "La Serena", "sigla": "LSE", "pais": "CHI", "rank": null, "forca": 1373, "escudo": "la_serena" },
+  { "id": "nublense", "nome": "Ñublense", "sigla": "ÑUB", "pais": "CHI", "rank": 112, "forca": 1401, "escudo": "nublense" },
+  { "id": "limache", "nome": "Limache", "sigla": "LIM", "pais": "CHI", "rank": null, "forca": 1394, "escudo": "limache" },
+  { "id": "medellin", "nome": "Independiente Medellín", "sigla": "DIM", "pais": "COL", "rank": 43, "forca": 1533, "escudo": "medellin" },
+  { "id": "once_caldas", "nome": "Once Caldas", "sigla": "ONC", "pais": "COL", "rank": 60, "forca": 1497, "escudo": "once_caldas" },
+  { "id": "cali", "nome": "Deportivo Cali", "sigla": "CAL", "pais": "COL", "rank": 55, "forca": 1460, "escudo": "cali" },
+  { "id": "bucaramanga", "nome": "Bucaramanga", "sigla": "BUC", "pais": "COL", "rank": 95, "forca": 1547, "escudo": "bucaramanga" },
+  { "id": "libertad_ecu", "nome": "Libertad", "sigla": "LOJ", "pais": "ECU", "rank": 255, "forca": 1355, "escudo": "libertad_ecu" },
+  { "id": "ldu", "nome": "LDU", "sigla": "LDU", "pais": "ECU", "rank": 9, "forca": 1643, "escudo": "ldu" },
+  { "id": "guayaquil_city", "nome": "Guayaquil City", "sigla": "GYC", "pais": "ECU", "rank": 265, "forca": 1396, "escudo": "guayaquil_city" },
+  { "id": "barcelona_ecu", "nome": "Barcelona", "sigla": "BSC", "pais": "ECU", "rank": 28, "forca": 1510, "escudo": "barcelona_ecu" },
+  { "id": "guarani_par", "nome": "Guaraní", "sigla": "GUI", "pais": "PAR", "rank": 49, "forca": 1489, "escudo": "guarani_par" },
+  { "id": "cerro", "nome": "Cerro Porteño", "sigla": "CER", "pais": "PAR", "rank": 17, "forca": 1524, "escudo": "cerro" },
+  { "id": "ameliano", "nome": "Sportivo Ameliano", "sigla": "AML", "pais": "PAR", "rank": 111, "forca": 1369, "escudo": "ameliano" },
+  { "id": "trinidense", "nome": "Sportivo Trinidense", "sigla": "TRI", "pais": "PAR", "rank": 165, "forca": 1463, "escudo": "trinidense" },
+  { "id": "cienciano", "nome": "Cienciano", "sigla": "CIE", "pais": "PER", "rank": 58, "forca": 1434, "escudo": "cienciano" },
+  { "id": "cristal", "nome": "Sporting Cristal", "sigla": "CRI", "pais": "PER", "rank": 34, "forca": 1494, "escudo": "cristal" },
+  { "id": "cusco", "nome": "Cusco", "sigla": "CUS", "pais": "PER", "rank": 124, "forca": 1429, "escudo": "cusco" },
+  { "id": "garcilaso", "nome": "Deportivo Garcilaso", "sigla": "GAR", "pais": "PER", "rank": 142, "forca": 1456, "escudo": "garcilaso" },
+  { "id": "wanderers_uru", "nome": "Wanderers", "sigla": "WAN", "pais": "URU", "rank": 110, "forca": 1351, "escudo": "wanderers_uru" },
+  { "id": "maldonado", "nome": "Deportivo Maldonado", "sigla": "MAL", "pais": "URU", "rank": 246, "forca": 1415, "escudo": "maldonado" },
+  { "id": "albion", "nome": "Albion", "sigla": "ALB", "pais": "URU", "rank": null, "forca": 1375, "escudo": "albion" },
+  { "id": "racing_uru", "nome": "Racing", "sigla": "RAC", "pais": "URU", "rank": 93, "forca": 1461, "escudo": "racing_uru" },
+  { "id": "ucv", "nome": "Universidad Central", "sigla": "UCV", "pais": "VEN", "rank": 88, "forca": 1350, "escudo": "ucv" },
+  { "id": "portuguesa_ven", "nome": "Portuguesa", "sigla": "POR", "pais": "VEN", "rank": 129, "forca": 1280, "escudo": "portuguesa_ven" },
+  { "id": "estudiantes_merida", "nome": "Estudiantes de Mérida", "sigla": "ESM", "pais": "VEN", "rank": 115, "forca": 1265, "escudo": "estudiantes_merida" },
+  { "id": "puerto_cabello", "nome": "Puerto Cabello", "sigla": "PCA", "pais": "VEN", "rank": 92, "forca": 1348, "escudo": "puerto_cabello" }
+ ],
+ "fontes": [
+  "https://gol.conmebol.com/libertadores/es/noticias/conmebol-libertadores-2027-calendario-fases-1-y-2",
+  "https://en.wikipedia.org/wiki/2027_Copa_Libertadores_qualifying_stages",
+  "https://en.wikipedia.org/wiki/2027_Copa_Sudamericana_first_stage",
+  "https://www.montevideo.com.uy/Deportes/Conmebol-publico-su-ranking-con-311-clubes--Como-son-los-bombos-para-la-Libertadores--uc985622",
+  "https://footballdatabase.com/ranking/south-america/1 (CC BY-SA 4.0)"
+ ]
+}
