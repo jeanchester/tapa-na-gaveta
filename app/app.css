@@ -1411,6 +1411,7 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 
 /* ===================================================================== Libertadores e Sul-Americana 2027 (#/libertadores) */
 .cp-topo { display: contents; }
+.cp-topo > .page-head { padding-top: 0; }
 .cp-barra .btn:not(.sel-time) { width: 44px; padding: 0; flex: none; }
 .cp-barra .btn > span { display: none; }
 .cp-seg { position: sticky; top: var(--topo-fixo, 0px); z-index: 6; background: var(--bg); margin: 0 -16px; padding: 0 16px; }
@@ -1419,12 +1420,14 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 .cp-acoes .btn.primario, .capa-in .btn.primario { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 .cp-conta { flex: 1 0 100%; font-size: 13px; color: var(--ink-3); font-weight: 600; }
 .cp-nota { margin: 6px 2px 14px; }
+.cp-chega + .cp-nota, .cp-direto + .cp-nota { margin-top: 18px; }
 #cp-painel h3 { font: 800 14px/1.2 var(--f-text); color: var(--ink-2); margin: 20px 0 8px; }
 @media (min-width: 900px) {
   .cp-barra .btn:not(.sel-time) { width: auto; padding: 0 16px; }
   .cp-barra .btn > span { display: inline; }
   .cp-acoes .btn { flex: 0 0 auto; }
   .cp-conta { flex: 0 1 auto; margin-left: auto; }
+  .cp-seg { margin: 0; padding: 0; position: static; }
   .cp-seg button { flex: 0 0 auto; padding: 0 2px; margin-right: 26px; }
 }
 /* um confronto: um time por linha, ida e volta em colunas, como no placar agregado da TV */
@@ -1438,14 +1441,18 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 .mm-col i { width: 36px; text-align: center; font-style: normal; }
 .mm-l { display: flex; align-items: center; gap: 8px; min-height: 40px; }
 .mm-l .crest { width: 26px; height: 26px; }
-.mm-n { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 5px; line-height: 1.15; }
+.mm-n { flex: 1; min-width: 0; line-height: 1.15; }
 .mm-n b { font-size: 14px; font-weight: 700; min-width: 0; }
-.mm-n small, .cp-chega small, .cp-direto small, .cp-potes small, .gr small { flex: none; font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
+.np { min-width: 0; line-height: 1.15; }
+.np b { font-weight: 700; }
+:is(.mm-n, .np) small { font-size: 10.5px; font-weight: 700; color: var(--ink-3); }
 .vaga { font-size: 13px; font-weight: 600; color: var(--ink-3); line-height: 1.2; }
 .mm-v { flex: none; width: 26px; height: 26px; border: 1.5px dashed var(--line-2); border-radius: 50%; }
 input.gol { flex: none; width: 36px; height: 34px; padding: 0; text-align: center; font: 900 17px/1 var(--f-num); color: var(--ink); background: var(--input-bg); border: 1.5px solid var(--line-2); border-radius: var(--r-sm); }
 input.gol:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 194, 61, .45); }
 input.gol:not([value=""]) { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+/* o que saiu da simulação fica neutro: dourado é só o placar que o torcedor pôs */
+input.gol.sim:not([value=""]) { background: var(--input-bg); border: 1.5px dashed var(--line-2); color: var(--ink); }
 input.gol:disabled { background: var(--surface-2); border-color: transparent; color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }
 .mm-l input + input { margin-left: -4px; }
 .mm-c { flex: none; width: 44px; text-align: right; font-size: 13px; font-weight: 700; color: var(--ink-2); }
@@ -1459,7 +1466,9 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
 .mm-pen span { flex: 1 1 100%; }
 .mm-pen button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 1.5px solid var(--line-2); border-radius: var(--r); font-weight: 800; color: var(--ink); }
 .mm-pen button .crest { width: 20px; height: 20px; }
-.mm-pen button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.mm.unico .mm-c { width: 64px; }
+.mm-pen button.sim[aria-pressed="true"] { background: var(--surface-2); border: 1.5px dashed var(--ink-3); }
+.mm-pen button:not(.sim)[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 /* a chave: no computador, cada confronto na linha de quem ele alimenta; o colchete liga as duas pontas */
 @media (min-width: 900px) {
   .mm-chave { display: grid; gap: 10px 30px; align-items: center; }
@@ -1474,6 +1483,7 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
   .mm-chave.c4 input.gol { width: 30px; }
   .mm-chave.c4 .mm-col i { width: 30px; }
   .mm-chave.c4 .mm-c { width: 40px; font-size: 12px; }
+  .mm-chave.c4 .unico .mm-c { width: 60px; }
   .mm-chave.c4 .mm-col { margin-right: 46px; }
   .mm-chave.c4 .mm header { font-size: 11px; gap: 0 4px; }
 }
@@ -1484,10 +1494,9 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
 :is(.cp-chega, .cp-direto, .cp-potes) li.meu { background: var(--gold-soft); }
 .cp-direto { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 .cp-direto li { display: flex; align-items: center; gap: 8px; min-height: 38px; border-bottom: 1px solid var(--line); font-size: 14px; }
-.cp-direto b { min-width: 0; line-height: 1.15; }
 .cp-potes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; }
 .cp-potes ul { list-style: none; margin: 0; padding: 0; }
-.cp-potes li { display: flex; align-items: center; gap: 7px; min-height: 38px; border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.15; }
+.cp-potes li { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.15; }
 .cp-potes li .crest, .cp-direto .crest, .cp-chega .crest { width: 24px; height: 24px; }
 .cp-paises, .cp-lado { display: grid; gap: 0 20px; }
 .cp-lado { gap: 8px 20px; }
@@ -1499,7 +1508,7 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
   .cp-potes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 /* grupos */
-.cp-grupos { display: grid; gap: 14px; margin-top: 10px; align-items: start; }
+.cp-grupos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 10px; align-items: start; }
 @media (min-width: 700px) { .cp-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
 @media (min-width: 1100px) { .cp-grupos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .gr .tbl-box { padding: 0 12px 0 0; }
@@ -1513,7 +1522,7 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
 .gr .mm-v { width: 24px; height: 24px; }
 .gr-c { width: 48px; }
 .gr .tbl td.gr-c { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
-.gr-abre { display: flex; align-items: center; gap: 8px; width: calc(100% - 4px); margin-left: 16px; min-height: 44px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.gr-abre { display: flex; align-items: center; gap: 8px; width: calc(100% - 16px); margin-left: 16px; min-height: 44px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .gr-abre small { margin-left: auto; }
 .gr-abre svg { width: 18px; height: 18px; transition: transform var(--t-ui) var(--ease-out); }
 .gr-abre[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -1533,9 +1542,21 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
 .sorteando tr.oculto > * { visibility: hidden; }
 .sorteando tr.caiu th > div { animation: cp-cai 320ms var(--ease-out) both; }
 @keyframes cp-cai { from { opacity: 0; transform: translateY(-14px) scale(1.06); } to { opacity: 1; transform: none; } }
-.sorteando .gr-abre, .sorteando .gr-jogos { opacity: .35; pointer-events: none; }
+.sorteando .gr-abre, .sorteando .gr-jogos { display: none; }
+.cp-grupos { scroll-margin-top: calc(var(--topo-fixo, 0px) + 52px); }
+/* no celular, durante o sorteio, os oito grupos cabem juntos: dois por linha, só posição, escudo e nome */
+@media (max-width: 699px) {
+  .cp-grupos.sorteando { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sorteando .tbl :is(thead, td:not(.pos)), .sorteando .np small { display: none; }
+  .sorteando .gr-cap { font-size: 14px; padding: 9px 0 5px 12px; }
+  .sorteando .gr .tbl-box, .sorteando .tbl-box { padding-right: 6px; }
+  .sorteando .tbl :is(td.pos, tbody th) { height: 31px; }
+  .sorteando .tbl td.pos { width: 26px; padding-left: 12px; font-size: 12px; }
+  .sorteando .np b { font-size: 12.5px; }
+  .sorteando .tbl .crest { width: 20px; height: 20px; }
+}
 .cp-campeao { display: flex; align-items: center; gap: 16px; margin: 12px 0 4px; padding: 16px; border-radius: var(--r-lg); background: var(--head-bg); color: var(--head-ink); }
 .cp-campeao img.crest { width: 72px; height: 72px; padding: 7px; background: #fff; border-radius: var(--r); }
 .cp-campeao b { display: block; font: 900 26px/1.05 var(--f-num); letter-spacing: -.02em; }
 .cp-campeao span { display: block; margin-top: 4px; font-size: 14px; color: rgba(244,246,251,.8); }
-@media (max-width: 359px) { .mm { padding-left: 8px; padding-right: 8px; } input.gol { width: 32px; } .mm-col i { width: 32px; } .mm-l { gap: 6px; } .mm-c { width: 40px; } .mm-col { margin-right: 46px; } }
+@media (max-width: 359px) { .cp-campeao { gap: 12px; } .cp-campeao img.crest { width: 60px; height: 60px; } .cp-campeao b { font-size: 21px; overflow-wrap: anywhere; } .mm { padding-left: 8px; padding-right: 8px; } input.gol { width: 32px; } .mm-col i { width: 32px; } .mm-l { gap: 6px; } .mm-c { width: 40px; } .mm-col { margin-right: 46px; } }

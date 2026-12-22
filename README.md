@@ -18,6 +18,7 @@ python serve.py                          # http://localhost:8780/   (?offline us
 
 ```bash
 node tools/testar-core.js                # regras do simulador: tabela, desempates, modelo, Monte Carlo, link, "o que precisa", ESPN
+node tools/testar-copas.js               # Libertadores e Sul-Americana 2027: mata-mata, sorteio dos grupos, chances, link
 node tools/testar-milhao.js              # regras do Jogo do Milhão e as 1.007 perguntas
 node tools/calibrar.js                   # calibração do modelo de probabilidade (Brier nos jogos disputados)
 python tools/capturas.py site --pagina   # todas as telas em 320, 390 e 1280 px, claro e escuro (+ conferências)
@@ -40,11 +41,13 @@ app/compartilhar.js        imagens em canvas e envio (navigator.share; sem supor
 app/video.js               vídeo da tabela mudando placar a placar (canvas + MediaRecorder)
 shared/simulador-core.js   regras puras do simulador (navegador, Worker e Node)
 shared/simulador-worker.js Monte Carlo e "o que o meu time precisa" fora da tela
+shared/copas-core.js       Libertadores e Sul-Americana 2027: confrontos, sorteio, grupos, chances e link (puro)
 shared/espn.js             ESPN ao vivo → cache do aparelho → retrato publicado
 shared/elencos.js          elencos do Você Escala (GitHub do Julio) no formato da aba de escalação
 shared/regras-brasileirao-2026.json   desempates e zonas (edite aqui quando as vagas mudarem)
 shared/fonts  shared/vendor            Archivo (site), Manrope e Big Shoulders (jogos), OFL; Matter.js 0.19 (MIT)
 jogos/draft  jogos/milhao  jogos/fast  cada jogo isolado, aberto num <iframe>
+dados/copas-2027.json      clubes, confrontos, potes e datas das copas; `resultados` recebe os placares de verdade à mão
 dados/                     reservas: brasileirao-2026.json, elencos-escalacao.json (+ as fontes delas)
 midia/escudos  icones  og  escudos, ícones dos apps e imagens de compartilhamento
 tools/                     build, testes, capturas, calibração, imagens og, porte do Draft
@@ -55,7 +58,7 @@ ferramentas/baixar_espn.py gera dados/brasileirao-2026.json
 ```
 
 Chaves salvas no aparelho (são contrato, não renomear): `tng.tema`, `tng.placares`, `tng.cenarios`,
-`tng.prefs`, `tng.espn.cache`, `tng.escalacoes`, `tng.elencos.cache`, `tng.milhao.*`, `tng.fast.*`
+`tng.prefs`, `tng.espn.cache`, `tng.escalacoes`, `tng.elencos.cache`, `tng.copas2027`, `tng.milhao.*`, `tng.fast.*`
 (e as do Draft, `dez.*`). As da versão em arquivo único (`tng-rascunho-v1/v2`, `tng-cenarios-v1/v2`)
 são lidas uma vez, convertidas para `tng.placares`, `tng.cenarios` e `tng.prefs` e apagadas.
 

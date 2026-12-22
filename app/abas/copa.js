@@ -23,7 +23,8 @@
 
   const nome = (t) => st.D.times[t].nome;
   const time = (t) => st.D.times[t];
-  const crest = (t, cls) => '<img class="' + (cls || 'crest') + '" data-n="' + esc(time(t).sigla) + '" src="midia/escudos/' + esc(time(t).escudo) + '.png" alt="" width="28" height="28" loading="lazy">';
+  const crest = (t, cls) => (!time(t).escudo ? '<span class="' + (cls || 'crest') + ' disco" aria-hidden="true">' + esc(time(t).sigla) + '</span>' : '<img class="' + (cls || 'crest') + '" data-n="' + esc(time(t).sigla) + '" src="midia/escudos/' + esc(time(t).escudo) + '.png" alt="" width="28" height="28" loading="lazy">');
+  const np = (t) => '<span class="np"><b>' + esc(nome(t)) + '</b> <small>' + time(t).pais + '</small></span>';
   const pct = (x) => (x <= 0 ? '0%' : x >= 1 ? '100%' : x < 0.01 ? '<1%' : x > 0.99 ? '>99%' : Math.round(100 * x) + '%');
   const dia = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
   const doc = () => st.D.doc;
@@ -53,7 +54,7 @@
         const c = K().chegar(st.D, R, id), ts = Object.keys(c).sort((a, b) => c[b] - c[a]);
         return nome(ts[0]) + ', ' + nome(ts[1]) + ' ou mais ' + (ts.length - 2);
       }
-      return 'Vencedor de ' + nomeConf(id);
+      return 'Sai ' + ({ O: 'das oitavas', Q: 'das quartas', S: 'da semifinal' }[id[1]] || 'do playoff');
     }
     if (op === 'P:') return 'Eliminado na Fase 3 da Libertadores';
     if (/^[123]:/.test(ref)) return ref[0] + 'º do Grupo ' + ref[3];
@@ -64,7 +65,7 @@
     const f = st.D.fases[st.D.defs[id].copa].find((x) => x.id === st.D.defs[id].fase), n = id.replace(/^\D+/, '');
     return ({ Oitavas: 'oitavas ', Quartas: 'quartas ', Semifinais: 'semifinal ', Playoff: 'playoff ' }[f.nome] || f.nome + ' ') + n;
   }
-  const campo = (ch, lado, v, quem, real) => '<input class="gol num" type="text" inputmode="numeric" maxlength="2" autocomplete="off" data-c="' + ch + '" data-l="' + lado + '" aria-label="Gols: ' + esc(quem) + '" value="' + (v == null ? '' : v) + '"' + (real ? ' disabled' : '') + '>';
+  const campo = (ch, lado, v, quem, real) => '<input class="gol num' + (st.E.sim[ch] ? ' sim' : '') + '" type="text" inputmode="numeric" maxlength="2" autocomplete="off" data-c="' + ch + '" data-l="' + lado + '" aria-label="Gols: ' + esc(quem) + '" value="' + (v == null ? '' : v) + '"' + (real ? ' disabled' : '') + '>';
   // gols de um jogo como estão na tela: o placar completo ou o que já foi digitado de um lado só
   const gols = (ch) => R.placar(ch) || st.parcial[ch] || [null, null];
 
@@ -78,15 +79,15 @@
       const passa = x.vencedor && x.vencedor === t, sai = x.vencedor && !passa, q = t ? nome(t) : '';
       const fim = passa ? '<b class="mm-fim">' + (op.campeao ? 'campeão' : 'passa') + '</b>' : sai ? '' : ph == null ? '' : '<span class="num">' + pct(ehH ? ph : 1 - ph) + '</span>';
       return '<div class="mm-l' + (passa ? ' passa' : sai ? ' sai' : '') + (t && t === st.meu ? ' meu' : '') + '">' +
-        (t ? crest(t) + '<span class="mm-n"><b>' + esc(q) + '</b><small>' + time(t).pais + (x.penaltis && passa ? ', nos pênaltis' : '') + '</small></span>'
+        (t ? crest(t) + '<span class="mm-n"><b>' + esc(q) + '</b> <small>' + time(t).pais + (x.penaltis && passa ? ', nos pênaltis' : '') + '</small></span>'
           : '<i class="mm-v" aria-hidden="true"></i><span class="mm-n vaga">' + esc(rotulo(ref)) + '</span>') +
         (certo ? campo(id + 'i', ehH ? 0 : 1, i[ehH ? 0 : 1], q + (x.unico ? '' : ', ida'), x.realIda) + (x.unico ? '' : campo(id + 'v', ehH ? 1 : 0, v[ehH ? 1 : 0], q + ', volta', x.realVolta)) : '') +
         '<span class="mm-c">' + fim + '</span></div>';
     };
     const pen = x.empatado && !(doc().penaltis || {})[id] ? '<div class="mm-pen"><span>Empatou: quem passa nos pênaltis?</span>' + [['h', x.h], ['a', x.a]].map(([l, t]) =>
-      '<button type="button" data-a="pen" data-id="' + id + '" data-v="' + l + '" aria-pressed="' + (x.penaltis === l) + '">' + crest(t) + esc(time(t).sigla) + '</button>').join('') + '</div>' : '';
+      '<button type="button" data-a="pen" data-id="' + id + '" data-v="' + l + '"' + (st.E.sim[id] ? ' class="sim"' : '') + ' aria-pressed="' + (x.penaltis === l) + '">' + crest(t) + esc(time(t).sigla) + '</button>').join('') + '</div>' : '';
     return '<article class="mm' + (certo ? '' : ' espera') + (x.unico ? ' unico' : '') + (meu ? ' do-meu' : '') + (op.cls ? ' ' + op.cls : '') + '" data-k="' + id + '"' + (op.estilo ? ' style="' + op.estilo + '"' : '') + ' aria-label="' + esc(nomeConf(id)) + '">' +
-      '<header><span class="num">' + (x.unico ? 'Jogo único, ' + dia(x.dIda) : 'Ida ' + dia(x.dIda) + ', volta ' + dia(x.dVolta)) + '</span>' +
+      '<header><span class="num">' + (x.unico ? 'Jogo único, ' + dia(x.dIda) : dia(x.dIda) + ' e ' + dia(x.dVolta)) + '</span>' +
       (certo && !(x.realIda && (x.realVolta || x.unico)) ? '<button type="button" class="mm-dado" data-a="sortear-conf" data-id="' + id + '">Sortear</button>' : '') +
       (certo && !x.unico ? '<span class="mm-col" aria-hidden="true"><i>ida</i><i>volta</i></span>' : '') + '</header>' +
       linha(x.h, x.rh, true) + linha(x.a, x.ra, false) + pen + '</article>';
@@ -115,15 +116,15 @@
       ['G1', 'G2', 'G3', 'G4'].forEach((g) => { const c = K().chegar(st.D, R, g, memo); Object.keys(c).forEach((t) => xs.push([t, c[t]])); });
       xs.sort((a, b) => b[1] - a[1]);
       h += '<div class="sec-title"><h2>Quem chega aos grupos</h2><small>quem cai na Fase 3 vai para a Sul-Americana</small></div><ol class="cp-chega">' + xs.map(([t, p]) =>
-        '<li class="' + (t === st.meu ? 'meu' : '') + (p <= 0 ? ' fora' : '') + '" data-k="ch-' + t + '">' + crest(t) + '<b>' + esc(nome(t)) + '</b><small>' + time(t).pais + '</small><span class="num">' + pct(p) + '</span></li>').join('') + '</ol>';
+        '<li class="' + (t === st.meu ? 'meu' : '') + (p <= 0 ? ' fora' : '') + '" data-k="ch-' + t + '">' + crest(t) + np(t) + '<span class="num">' + pct(p) + '</span></li>').join('') + '</ol>';
     } else {
       const ps = {};
       copaDoc('S').fases[0].confrontos.forEach((c) => { const p = time(c.h).pais; (ps[p] = ps[p] || []).push(c.id); });
       h += '<div class="cp-paises">' + Object.keys(ps).map((p) => '<section><h3>' + esc(doc().paises[p]) + '</h3>' + ps[p].map((id) => confrontoHtml(id)).join('') + '</section>').join('') + '</div>';
       h += '<div class="sec-title"><h2>Já estão nos grupos</h2><small>mais os quatro eliminados na Fase 3 da Libertadores</small></div><ul class="cp-direto">' +
-        copaDoc('S').diretos.slice().sort((a, b) => (time(b).pais === 'BRA') - (time(a).pais === 'BRA')).map((t) => '<li' + (t === st.meu ? ' class="meu"' : '') + '>' + crest(t) + '<b>' + esc(nome(t)) + '</b><small>' + time(t).pais + '</small></li>').join('') + '</ul>';
+        copaDoc('S').diretos.slice().sort((a, b) => (time(b).pais === 'BRA') - (time(a).pais === 'BRA')).map((t) => '<li' + (t === st.meu ? ' class="meu"' : '') + '>' + crest(t) + np(t) + '</li>').join('') + '</ul>';
     }
-    return h;
+    return h + '<p class="nota cp-nota">Confrontos, datas e potes são os da Conmebol. A chance sai da força de cada clube no <a href="https://footballdatabase.com/ranking/south-america/1" target="_blank" rel="noopener">FootballDatabase</a> (CC BY-SA 4.0) e do mando de campo; altitude e desfalques não entram na conta.</p>';
   }
 
   // ================================================================== grupos
@@ -132,7 +133,7 @@
     if (!ps) return '<p class="nota">Os potes da Sul-Americana dependem da prévia das duas copas: o sorteio preenche pelas chances o que você ainda não chutou, e dá para mudar depois.</p>';
     return '<div class="cp-potes">' + ps.map((p, n) => '<section><h3>Pote ' + (n + 1) + '</h3><ul>' + p.map((ref) => {
       const t = R.vaga(ref);
-      return t ? '<li' + (t === st.meu ? ' class="meu"' : '') + '>' + crest(t) + '<b>' + esc(nome(t)) + '</b><small>' + time(t).pais + '</small></li>' : '<li class="vaga"><i class="mm-v"></i><span>' + esc(rotulo(ref)) + '</span></li>';
+      return t ? '<li' + (t === st.meu ? ' class="meu"' : '') + '>' + crest(t) + np(t) + '</li>' : '<li class="vaga"><i class="mm-v"></i><span>' + esc(rotulo(ref)) + '</span></li>';
     }).join('') + '</ul></section>').join('') + '</div>';
   }
   const ZONA = { L: ['lib', 'lib', 'sula', ''], S: ['lib', 'pre', '', ''] };
@@ -142,7 +143,7 @@
     const linhas = g.tab.map((x, p) => {
       const t = g.times[x.i], z = ZONA[g.copa][p], c = ch && ch[x.i][0] + ch[x.i][1];
       return '<tr class="' + (t && t === st.meu ? 'meu ' : '') + (p < 3 && ZONA[g.copa][p + 1] !== z ? 'corte' : '') + '" data-k="' + k + x.i + '"><td class="pos" style="--zc:' + (z ? 'var(--z-' + z + ')' : 'transparent') + '">' + (p + 1) + '</td>' +
-        '<th scope="row" class="t"><div>' + (t ? crest(t) + '<span>' + esc(nome(t)) + '</span><small>' + time(t).pais + '</small>' : '<i class="mm-v"></i><span class="vaga">' + esc(rotulo(g.refs[x.i])) + '</span>') + '</div></th>' +
+        '<th scope="row" class="t"><div>' + (t ? crest(t) + np(t) : '<i class="mm-v"></i><span class="vaga">' + esc(rotulo(g.refs[x.i])) + '</span>') + '</div></th>' +
         '<td class="pts">' + x.pts + '</td><td>' + x.j + '</td><td class="sg">' + (x.sg > 0 ? '+' : x.sg < 0 ? '−' : '') + Math.abs(x.sg) + '</td><td class="gr-c">' + (g.completo ? (p < 2 ? 'passa' : '') : c == null ? '' : pct(c)) + '</td></tr>';
     }).join('');
     const jogos = K().RODADAS.map((_, n) => {
@@ -185,7 +186,7 @@
     }
     let h = '<div class="cp-acoes">' + (!s.oitavas ? btn('sortear-o', ICON.bola, 'Sortear as oitavas', 'primario')
       : s.campeao ? btn('partilhar', ICON.partilha, 'Compartilhar', 'primario') : btn('simular-m', ICON.play, 'Simular até a final', 'primario')) + (s.oitavas ? btn('sortear-o', ICON.bola, 'Sortear as oitavas de novo') : '') + '</div>';
-    if (s.campeao) h += '<div class="cp-campeao"><img src="midia/escudos/hd/' + esc(time(s.campeao).escudo) + '.webp" class="crest" data-n="' + esc(time(s.campeao).sigla) + '" alt="" width="72" height="72"><div><b>' + esc(nome(s.campeao)) + '</b><span>campeão da ' + esc(copaDoc(k).curto) + ' na sua simulação</span></div></div>';
+    if (s.campeao) h += '<div class="cp-campeao">' + (time(s.campeao).escudo ? '<img src="midia/escudos/hd/' + esc(time(s.campeao).escudo) + '.webp" class="crest" data-n="' + esc(time(s.campeao).sigla) + '" alt="" width="72" height="72">' : crest(s.campeao)) + '<div><b>' + esc(nome(s.campeao)) + '</b><span>campeão da ' + esc(copaDoc(k).curto) + ' na sua simulação</span></div></div>';
     if (k === 'S') h += '<div class="sec-title"><h2>Playoff</h2><small>2º de grupo contra 3º da Libertadores</small></div><div class="cp-lado">' + [1, 2, 3, 4, 5, 6, 7, 8].map((n) => confrontoHtml('SP' + n)).join('') + '</div><div class="sec-title"><h2>Das oitavas à final</h2></div>';
     h += chaveHtml([
       { nome: 'Oitavas', itens: [1, 8, 4, 5, 2, 7, 3, 6].map((n, i) => [k + 'O' + n, i + 1, 1]) },
@@ -203,15 +204,19 @@
     else if (s.gruposFim) frase = 'Grupos completos. <b>Hora do mata-mata.</b>';
     else if (s.grupos) frase = 'Grupos sorteados. Faltam <b class="num">' + (96 - s.jogos) + '</b> jogos.';
     else if (!s.faltaPrevia) frase = 'Prévia completa. <b>Hora de sortear os grupos.</b>';
-    else frase = k === 'L' ? 'A prévia já tem confrontos: começa em 2 de fevereiro. Chute os placares e sorteie os grupos.' : 'A prévia já tem confrontos: começa em 23 de fevereiro. Chute os placares e sorteie os grupos.';
+    else {
+      const d = [].concat.apply([], copaDoc(k).fases.map((f) => f.confrontos.map((c) => c.ida))).sort()[0], hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+      frase = (d > hoje ? 'A prévia já tem confrontos: começa em ' + +d.slice(8) + ' de ' + ['janeiro', 'fevereiro', 'março'][+d.slice(5, 7) - 1] + '.' : 'A prévia já começou.') + ' Chute os placares e sorteie os grupos.';
+    }
     const br = doc().times.filter((t) => t.pais === 'BRA').map((t) => t.id);
     let res;
     if (s.campeao) res = '<div class="rs-lider"><small>Campeão na sua simulação</small><div class="rs-time"><span class="rs-placa g">' + crest(s.campeao) + '</span><div><b>' + esc(nome(s.campeao)) + '</b></div></div></div>';
     else if (k === 'L') {
       const memo = {}, c = {};
       ['G1', 'G2', 'G3', 'G4'].forEach((g) => Object.assign(c, K().chegar(st.D, R, g, memo)));
-      res = '<div class="rs-grupos"><div><small>Brasileiros nos grupos</small><div class="rs-crs">' + br.filter((t) => [].concat.apply([], copaDoc('L').potes).indexOf(t) >= 0).map((t) => '<span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span>').join('') + '</div></div>' +
-        '<div><small>Na prévia, a chance de chegar</small><div class="rs-crs">' + br.filter((t) => c[t] != null).map((t) => '<span class="rs-fav"><span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span><b class="num">' + pct(c[t]) + '</b></span>').join('') + '</div></div></div>';
+      const naPrevia = br.filter((t) => c[t] > 0 && c[t] < 1);
+      res = '<div class="rs-grupos"><div><small>Brasileiros nos grupos</small><div class="rs-crs">' + br.filter((t) => c[t] >= 1 || [].concat.apply([], copaDoc('L').potes).indexOf(t) >= 0).map((t) => '<span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span>').join('') + '</div></div>' +
+        (naPrevia.length ? '<div><small>Na prévia, a chance de chegar</small><div class="rs-crs">' + naPrevia.map((t) => '<span class="rs-fav"><span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span><b class="num">' + pct(c[t]) + '</b></span>').join('') + '</div></div>' : '') + '</div>';
     } else res = '<div class="rs-grupos"><div><small>Brasileiros nos grupos</small><div class="rs-crs">' + copaDoc('S').diretos.filter((t) => time(t).pais === 'BRA').map((t) => '<span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span>').join('') + '</div></div></div>';
     return '<div class="page-head"><h1>' + esc(copaDoc(k).nome) + '</h1><p>' + frase + '</p></div><div class="resumo">' + res + '</div>';
   }
@@ -287,7 +292,8 @@
     st.parcial = {};
     salvar(); redesenhar();
     const m = typeof msg === 'function' ? msg() : msg;
-    if (m) aviso(m, { rotulo: 'Desfazer', acao: () => { pararRevela(); st.E = antes; st.aba = aba; st.parcial = {}; salvar(); redesenhar(); } });
+    const avisar = () => m && aviso(m, { rotulo: 'Desfazer', acao: () => { pararRevela(); st.E = antes; st.aba = aba; st.parcial = {}; salvar(); redesenhar(); } });
+    if (st.revelando) st.revelando.avisar = avisar; else avisar();     // durante o sorteio nada cobre os grupos
   }
   function mudar(fn) {
     const caiu = K().mudar(st.D, st.E, fn);
@@ -317,7 +323,7 @@
     'sortear-g': () => {
       pararRevela();
       const k = st.copa, falta = situacao(k).faltaPrevia + (k === 'S' ? situacao('L').faltaPrevia : 0);
-      agir(() => { sortearG(k, sorte()); st.abertos = {}; const m = st.meu && gruposDe2(k).find((g) => g.times.indexOf(st.meu) >= 0); st.abertos[k + (m ? m.letra : 'A')] = true; revelar(k); },
+      agir(() => { sortearG(k, sorte()); const m = st.meu && gruposDe2(k).find((g) => g.times.indexOf(st.meu) >= 0); abrirGrupos(m ? m.letra : 'A'); revelar(k); },
         () => (falta ? 'Prévia completada pelas chances e grupos sorteados' : 'Grupos sorteados'));
     },
     'simular-g': () => { agir(() => { K().preencher(st.D, st.E, sorte(), daCopa(st.copa, 'previa')); K().preencher(st.D, st.E, sorte(), daCopa(st.copa, 'grupos')); }, 'Jogos simulados pelas chances'); },
@@ -336,13 +342,18 @@
         K().preencher(st.D, e, r, (c) => c.conf === id);
       });
     },
-    pen: (b) => mudar((e) => { if (e.pen[b.dataset.id] === b.dataset.v) delete e.pen[b.dataset.id]; else e.pen[b.dataset.id] = b.dataset.v; }),
+    pen: (b) => mudar((e) => { delete e.sim[b.dataset.id]; if (e.pen[b.dataset.id] === b.dataset.v) delete e.pen[b.dataset.id]; else e.pen[b.dataset.id] = b.dataset.v; }),
     abrir: (b) => { const g = b.dataset.g; st.abertos[g] = !st.abertos[g]; redesenhar(); },
-    limpar: () => { pararRevela(); agir(() => { st.E = K().vazio(); st.aba = { L: 'previa', S: 'previa' }; st.abertos = {}; }, 'Libertadores e Sul-Americana do zero'); },
+    limpar: () => { pararRevela(); agir(() => { st.E = K().vazio(); st.aba = { L: 'previa', S: 'previa' }; abrirGrupos('A'); }, 'Libertadores e Sul-Americana do zero'); },
     usar: () => { st.alheio = false; salvar(); montar(); aviso('Agora é seu: pode mudar à vontade'); },
     'voltar-meu': () => { location.hash = '#/' + ROTA[st.copa]; },
     partilhar: () => abrirPartilhar(),
   };
+  // com duas ou três colunas, os jogos de todos os grupos já abertos; no celular, os de um só
+  function abrirGrupos(l) {
+    st.abertos = {};
+    (window.matchMedia('(min-width: 700px)').matches ? K().LETRAS.split('') : [l]).forEach((x) => { st.abertos['L' + x] = st.abertos['S' + x] = true; });
+  }
   const gruposDe2 = (k) => { const q = K().resolver(st.D, st.E); return K().LETRAS.split('').map((l) => q.grupo(k, l)); };
 
   // ================================================================== o sorteio na tela
@@ -356,6 +367,7 @@
       const fila = [];
       for (let p = 0; p < 4; p++) K().LETRAS.split('').forEach((l) => { const tr = el.querySelector('tr[data-k="' + k + l + p + '"]'); if (tr) fila.push(tr); });
       el.classList.add('sorteando');
+      if (el.getBoundingClientRect().bottom > window.innerHeight) el.scrollIntoView({ block: 'start' });   // no celular, os oito grupos na mesma tela
       fila.forEach((tr) => tr.classList.add('oculto'));
       let i = 0, passo = 95;
       const prox = () => {
@@ -371,11 +383,13 @@
   }
   function pararRevela() {
     if (!st.revelando) return;
-    clearTimeout(st.revelando.t); st.revelando = null;
+    const { t, avisar } = st.revelando;
+    clearTimeout(t); st.revelando = null;
     if (!st.view) return;
     st.view.querySelectorAll('.sorteando').forEach((e) => e.classList.remove('sorteando'));
     st.view.querySelectorAll('.oculto, .caiu').forEach((e) => e.classList.remove('oculto', 'caiu'));
     redesenhar();
+    if (avisar) avisar();
   }
 
   // ================================================================== digitação
@@ -386,7 +400,7 @@
     p[l] = v === '' ? null : Math.min(15, +v);
     const cheio = p[0] != null && p[1] != null;
     if (cheio) delete st.parcial[ch]; else st.parcial[ch] = p;
-    mudar((e) => { if (cheio) e.p[ch] = p; else delete e.p[ch]; });
+    mudar((e) => { delete e.sim[ch]; if (cheio) e.p[ch] = p; else delete e.p[ch]; });
     if (v === '') return;
     if (cheio && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { /* sem vibração */ } }
     proximoCampo(ch, l);
@@ -394,7 +408,7 @@
   // o foco segue o jogo: o outro time, depois a volta, depois o próximo confronto sem placar
   function proximoCampo(ch, l) {
     const acha = (c, q) => st.view.querySelector('input.gol[data-c="' + c + '"][data-l="' + q + '"]');
-    const vago = (c) => [0, 1].map((q) => acha(c, q)).find((x) => x && !x.disabled && x.value === '');
+    const vago = (c) => (/v$/.test(c) ? [1, 0] : [0, 1]).map((q) => acha(c, q)).find((x) => x && !x.disabled && x.value === '');
     let alvo = vago(ch);
     if (!alvo && /i$/.test(ch)) alvo = vago(ch.slice(0, -1) + 'v');
     if (!alvo) {
@@ -439,7 +453,7 @@
 
   const W = 1080, H = 1350;
   function base(S, titulo, ts) {
-    return Promise.all([S.fontes()].concat(ts.map((t) => S.imagem('midia/escudos/hd/' + time(t).escudo + '.webp')))).then((res) => {
+    return Promise.all([S.fontes()].concat(ts.map((t) => (time(t).escudo ? S.imagem('midia/escudos/hd/' + time(t).escudo + '.webp') : null)))).then((res) => {
       const im = {}; ts.forEach((t, i) => { im[t] = res[i + 1]; });
       const c = S.canvas(W, H), x = c.getContext('2d');
       S.moldura(x, W, H, titulo, copaDoc().nome, 'Simule a sua em');
@@ -451,26 +465,28 @@
     const x = b.x;
     x.save();
     if (apaga) x.globalAlpha = 0.32;
-    if (t && b.im[t]) b.S.escudoPlaca(x, b.im[t], px, py, l);
+    if (t && b.im[t]) { x.fillStyle = '#fff'; x.beginPath(); if (x.roundRect) x.roundRect(px, py, l, l, l * 0.16); else x.rect(px, py, l, l); x.fill(); const m = l * 0.09; x.drawImage(b.im[t], px + m, py + m, l - 2 * m, l - 2 * m); }
     else {
       x.fillStyle = t ? '#fff' : 'rgba(255,255,255,.1)'; x.fillRect(px, py, l, l);
       if (t) { x.fillStyle = '#0b1640'; x.textAlign = 'center'; x.font = '800 ' + Math.round(l * 0.34) + 'px Archivo'; x.fillText(time(t).sigla, px + l / 2, py + l * 0.62); }
     }
     x.restore();
   }
+  // Nacional do Uruguai e do Paraguai, Universidad Católica do Chile e do Equador: na imagem, o país desempata
+  const nomeImg = (t) => nome(t) + (st.D.doc.times.some((o) => o.id !== t && o.nome === nome(t)) ? ' (' + time(t).pais + ')' : '');
   const IMAGEM = {
     previa(S) {
       const xs = previas(st.copa), ts = []; xs.forEach((c) => [c.h, c.a].forEach((t) => { if (t && ts.indexOf(t) < 0) ts.push(t); }));
       return base(S, 'Minha prévia', ts).then((b) => {
-        const x = b.x, y0 = 330, lh = 112, cw = 462;
+        const x = b.x, y0 = 326, lh = 106, cw = 462;
         xs.forEach((c, i) => {
           const px = 64 + (i % 2) * (cw + 28), py = y0 + Math.floor(i / 2) * lh;
           x.fillStyle = 'rgba(255,255,255,.05)'; x.fillRect(px, py, cw, lh - 12);
           [[c.h, 0], [c.a, 1]].forEach(([t, l]) => {
-            const y = py + 8 + l * 43, sai = c.vencedor && c.vencedor !== t;
+            const y = py + 6 + l * 43, sai = c.vencedor && c.vencedor !== t;
             placa(b, t, px + 12, y, 38, sai);
             x.textAlign = 'left'; x.fillStyle = sai ? 'rgba(244,246,251,.5)' : '#f4f6fb';
-            S.textoCabe(x, t ? nome(t) : rotulo(l ? c.ra : c.rh), px + 62, y + 28, 300, c.vencedor === t && t ? '800' : '600', 25);
+            S.textoCabe(x, t ? nomeImg(t) : rotulo(l ? c.ra : c.rh), px + 62, y + 28, 300, c.vencedor === t && t ? '800' : '600', 25);
             if (c.agregado) { x.textAlign = 'right'; x.font = '900 28px "Archivo Largo"'; x.fillStyle = sai ? 'rgba(244,246,251,.5)' : S.COR.giz; x.fillText(c.agregado[l] + (c.penaltis && !sai ? '*' : ''), px + cw - 16, y + 29); }
           });
         });
@@ -491,7 +507,7 @@
             if (t && t === st.meu) { x.fillStyle = 'rgba(255,194,61,.28)'; x.fillRect(px, y - 2, cw, 43); }
             if (z) { x.fillStyle = S.COR.zonas[z]; x.fillRect(px, y - 2, 6, 43); }
             placa(b, t, px + 18, y + 2, 34);
-            x.textAlign = 'left'; x.fillStyle = '#f4f6fb'; S.textoCabe(x, t ? nome(t) : rotulo(g.refs[q.i]), px + 66, y + 29, jogou ? 310 : 370, '700', 26);
+            x.textAlign = 'left'; x.fillStyle = '#f4f6fb'; S.textoCabe(x, t ? nomeImg(t) : rotulo(g.refs[q.i]), px + 66, y + 29, jogou ? 310 : 370, '700', 26);
             if (jogou) { x.textAlign = 'right'; x.font = '900 26px "Archivo Largo"'; x.fillText(String(q.pts), px + cw - 18, y + 29); }
           });
         });
@@ -526,7 +542,7 @@
           no(k + 'S' + s, X(2), Ys);
         });
         const f = R.confronto(k + 'F1'), cx = W / 2, cy = y0 + 130;
-        x.textAlign = 'center'; x.fillStyle = 'rgba(244,246,251,.75)'; x.font = '700 26px Archivo'; x.fillText('Final', cx, cy - 78);
+        x.textAlign = 'center'; x.fillStyle = 'rgba(244,246,251,.75)'; x.font = '700 26px Archivo'; x.fillText(f.penaltis ? 'Final, nos pênaltis' : 'Final', cx, cy - 78);
         [[f.h, -1, 0], [f.a, 1, 1]].forEach(([t, d, i]) => { placa(b, t, cx + (d < 0 ? -104 : 16), cy - 50, 88, f.vencedor && f.vencedor !== t); if (f.agregado) { x.fillStyle = f.vencedor === t ? S.COR.giz : 'rgba(244,246,251,.7)'; x.textAlign = 'center'; x.font = '900 34px "Archivo Largo"'; x.fillText(String(f.agregado[i]), cx + d * 60, cy + 80); } });
         if (camp) { placa(b, camp, cx - 85, y0 + alt - 260, 170); x.fillStyle = S.COR.giz; x.textAlign = 'center'; x.font = '900 34px "Archivo Largo"'; S.textoCabe(x, nome(camp), cx, y0 + alt - 40, 330, '900', 34); }
         return b.c;
@@ -546,7 +562,7 @@
         st.E = K().vazio(); st.meu = (g && D.times[g.meu] && g.meu) || ''; st.alheio = false; st.parcial = {}; st.revelando = null;
         if (g && g.E && g.E.p && g.E.g) {        // o que está guardado passa pelo mesmo filtro do link: o que não encaixa sai
           const lido = K().decodificar(D, K().codificar(D, Object.assign(K().vazio(), g.E)));
-          if (lido) st.E = lido;
+          if (lido) { st.E = lido; Object.keys(g.E.sim || {}).forEach((ch) => { if (lido.p[ch] || lido.pen[ch]) lido.sim[ch] = 1; }); }
         }
         if (ctx && ctx.c) { const e = K().decodificar(D, ctx.c); if (e) { st.E = e; st.alheio = true; } else aviso('Esse link está incompleto'); }
         st.copa = k; st.view = view;
@@ -554,7 +570,7 @@
         const s = situacao(k);
         if (ctx && ctx.c) st.aba[k] = s.oitavas ? 'mata' : s.grupos ? 'grupos' : 'previa';
         if (ctx && /^(previa|grupos|mata)$/.test(ctx.aba || '')) st.aba[k] = ctx.aba;
-        if (!Object.keys(st.abertos).length) { st.abertos.LA = st.abertos.SA = true; }
+        if (!Object.keys(st.abertos).length) abrirGrupos('A');
         document.title = copaDoc(k).nome + ': simulador e sorteio dos grupos · Tapa na Gaveta';
         montar();
         view.onclick = (e) => {

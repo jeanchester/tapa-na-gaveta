@@ -53,7 +53,7 @@
       }).catch(() => null)).concat(copas()))).then((xs) => {
       xs = [].concat.apply([], xs);
       const box = view.querySelector('#ini-ligas');
-      xs = xs.filter(Boolean).sort((a, b) => (a.j.data < b.j.data ? -1 : 1));
+      xs = xs.filter(Boolean).sort((a, b) => !!b.href - !!a.href || (a.j.data < b.j.data ? -1 : 1));     // as copas dos brasileiros primeiro
       if (!box || !xs.length) return;
       const time = (t) => (t.escudo ? '<img class="crest" src="midia/escudos/' + esc(t.escudo) + '.png" alt="" width="28" height="28" loading="lazy">' : '');
       box.querySelector('ul').innerHTML = xs.map((x) =>
@@ -90,7 +90,7 @@
         '<section class="sim-topo ini-topo"><div class="page-head">' +
         '<h1>A tabela do jeito que você acha que vai terminar</h1>' +
         // enquanto a Série A 2027 não tem calendário, o palpite dela é a porta de entrada
-        '<div class="ini-cta"><a class="btn primario" href="#/palpite">Montar a Série A 2027' + SETA + '</a><a class="link-btn claro" href="#/simulador">Ver a de 2026</a></div></div></section>' +
+        '<div class="ini-cta"><a class="btn primario" href="#/palpite">Montar a Série A 2027' + SETA + '</a><a class="link-btn claro" href="#/libertadores">Sortear a Libertadores</a></div></div></section>' +
         '<div class="ini-corpo"><section><div class="sec-title"><h2 id="ini-quadro-t">Escolha o seu time</h2><small>toque no seu time</small></div>' +
         '<ol class="ini-quadro" id="ini-quadro">' + T.TIMES_RODAPE.map(([slug]) => casa(slug, 0, '')).join('') + '</ol><div class="legenda" id="ini-legenda"></div></section>' +
         '<section class="ini-ligas" id="ini-ligas" hidden><div class="sec-title"><h2>Onde tem jogo para simular</h2></div><ul></ul></section></div>' +

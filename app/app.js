@@ -445,7 +445,7 @@
       fetch('shared/competicoes.json').then((r) => r.json()).then((c) => {
         listaComps = c.lista;
         const nav = $('.sim-topo .comp-sel[data-falta]');
-        if (nav) { nav.removeAttribute('data-falta'); nav.insertAdjacentHTML('beforeend', ligas(c.lista)); }
+        if (nav) { nav.removeAttribute('data-falta'); nav.removeAttribute('data-rolada'); nav.insertAdjacentHTML('beforeend', ligas(c.lista)); }
       }).catch(() => { /* sem a lista: ficam as de 2027 */ });
     }
     return '<nav class="comp-sel" aria-label="Competição"' + (listaComps ? '' : ' data-falta') + '>' + DE_2027.map(([id, n, bd]) => chip('#/' + id, id, bd, n)).join('') + (listaComps ? ligas(listaComps) : '') + '</nav>';

@@ -8,8 +8,8 @@ rotina (e serve também para rodar à mão).
 
 1. **Preparar.** Clonar o repositório, `python serve.py` em segundo plano (porta 8780), `pip install playwright`
    e `playwright install chromium` se faltar.
-2. **Testes do núcleo.** `node tools/testar-core.js` e `node tools/testar-milhao.js`. Falha aqui trava a
-   publicação (o workflow roda os dois), então é a primeira coisa a consertar.
+2. **Testes do núcleo.** `node tools/testar-core.js`, `node tools/testar-copas.js` e `node tools/testar-milhao.js`. Falha aqui trava a
+   publicação (o workflow roda os três), então é a primeira coisa a consertar.
 3. **Auditoria completa.** `python tools/auditar.py` (celular 390 px e computador 1280 px, todas as
    competições, todos os times). O relatório sai em `tools/saida/auditoria.md`. Ela confere console,
    requisições, layout, colunas das tabelas, zonas do regulamento, preencher, sortear, revelar,
@@ -26,7 +26,9 @@ rotina (e serve também para rodar à mão).
    - **Tem cuidado?** Os princípios de `docs/CRAFT.md`: o primeiro palpite sem rolar, cada toque com
      consequência visível, nada cobrindo o texto no fim da revelação, nada se mexendo sem motivo.
 5. **Dados.** Conferir se `dados/*.json` está atualizado (campo `baixado_em`), se o workflow
-   `atualizar-dados.yml` está rodando e se algum jogo terminou e ainda aparece como em aberto.
+   `atualizar-dados.yml` está rodando e se algum jogo terminou e ainda aparece como em aberto. Libertadores e
+   Sul-Americana 2027 (a partir de 02/02/2027): os placares de verdade entram à mão em `resultados` de
+   `dados/copas-2027.json`, com fonte conferida; ver `docs/ELIMINATORIAS.md`, seção 6.
 6. **Consertar o que é seguro.** Defeito claro, correção pequena: corrigir numa branch `refino-AAAA-MM-DD`,
    rodar os testes e a auditoria de novo, abrir PR (nunca mergear sozinho). Mudança de visual grande,
    texto de análise e qualquer coisa que mude regra do campeonato ficam como ideia, não como correção.

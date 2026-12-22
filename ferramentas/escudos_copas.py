@@ -75,14 +75,14 @@ def main():
         achou = next((x for n in nomes for x in por_pais[t['pais']] if n in x['nomes']), None)
         # nas copas o mesmo nome serve para dois países (Nacional, Libertad): só vale o nome que não se repete
         achou = achou or next((c[0] for n in nomes for c in [[x for x in copas if n in x['nomes']]] if len({x['id'] for x in c}) == 1), None)
-        png = os.path.join(RAIZ, 'midia', 'escudos', t['escudo'] + '.png')
+        png = os.path.join(RAIZ, 'midia', 'escudos', t['id'] + '.png')      # sem escudo na ESPN: "escudo" fica null e o site mostra a sigla
         if achou and achou['id'] in usados:      # dois clubes com o mesmo nome (Universidad Católica): não repete o escudo
             print(t['id'], 'e', usados[achou['id']], 'acharam o mesmo time na ESPN:', achou['nome'])
             achou = None
         if not achou or not achou['logo']:
             faltam.append(t['id'])
             continue
-        usados[achou['id']] = t['id']
+        usados[achou['id']] = t['escudo'] = t['id']
         t['espn'], t['logo_espn'] = achou['id'], achou['logo']
         print(t['id'], '->', achou['id'], achou['nome'])
         if os.path.exists(png):

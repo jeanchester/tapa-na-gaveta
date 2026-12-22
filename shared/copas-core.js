@@ -2,7 +2,8 @@
    Usa o modelo de placares do shared/simulador-core.js. Testes: node tools/testar-copas.js
 
    Tudo parte de dados/copas-2027.json (doc) e do estado do torcedor:
-     E = { p: { chave: [gols mandante, gols visitante] }, pen: { confronto: 'h' | 'a' },
+     E = { p: { chave: [gols mandante, gols visitante] }, sim: { chave: 1 } (os que saíram da simulação),
+           pen: { confronto: 'h' | 'a' },
            g: { L: null | 8 grupos de 4, S: idem }, oit: { L: null | 8 pares, S: idem } }
    As duas copas moram no mesmo estado porque se cruzam: quem cai na Fase 3 da Libertadores vai para os
    grupos da Sul-Americana, e o 3º de cada grupo da Libertadores joga o playoff da Sul-Americana.
@@ -22,7 +23,7 @@
   // rodada a rodada, pelo pote de cada um (o primeiro joga em casa): a tabela da Conmebol
   const RODADAS = [['42', '31'], ['23', '14'], ['21', '43'], ['32', '41'], ['12', '34'], ['13', '24']];
   const NOME_COPA = { L: 'libertadores', S: 'sulamericana' };
-  const vazio = () => ({ p: {}, pen: {}, g: { L: null, S: null }, oit: { L: null, S: null } });
+  const vazio = () => ({ p: {}, sim: {}, pen: {}, g: { L: null, S: null }, oit: { L: null, S: null } });
   const clonar = (E) => JSON.parse(JSON.stringify(E));
 
   // ================================================================== preparar
@@ -181,6 +182,7 @@
       });
       if (!mexeu) break;
     }
+    Object.keys(E.sim || {}).forEach((ch) => { if (!E.p[ch] && !E.pen[ch]) delete E.sim[ch]; });
     return caiu;
   }
   function pais(D, R, ref) { const t = R.vaga(ref); return t ? D.times[t].pais : null; }
@@ -256,13 +258,14 @@
         const d = dupla(R, c);
         if (!d) return;
         E.p[c.chave] = C.amostrarCrivel(D.prob(d[0], d[1], c.conf && D.defs[c.conf].unico), r);
+        E.sim[c.chave] = 1;
         pos++;
       });
       const R2 = resolver(D, E);
       Object.keys(D.defs).forEach((id) => {
         if (filtro && !filtro({ conf: id, copa: D.defs[id].copa, etapa: previa(D, id) ? 'previa' : 'mata' })) return;
         const x = R2.confronto(id);
-        if (x.empatado && !x.penaltis) { E.pen[id] = r() < 0.5 ? 'h' : 'a'; pos++; }
+        if (x.empatado && !x.penaltis) { E.pen[id] = r() < 0.5 ? 'h' : 'a'; E.sim[id] = 1; pos++; }
       });
       n += pos;
       if (!pos) break;

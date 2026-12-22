@@ -13,6 +13,8 @@ O que confere, em 390 px (celular) e 1280 px (computador):
   - navegação: cada aba, cada visual, cada competição, cada time (rota própria), cada link do topo e do
     rodapé, voltar do navegador, link de cenário, compartilhar (imagens geradas não podem sair em branco),
     revelação da tabela, preencher e sortear placares;
+  - Libertadores e Sul-Americana 2027: prévia, sorteio dos grupos (4 por grupo, país), mata-mata até o
+    campeão, link do torneio e as três imagens;
   - acabamento (docs/CRAFT.md): o primeiro jogo do simulador inteiro na primeira tela do celular, com e
     sem time escolhido; CSS sem `transition: all`, sem `ease-in`, sem `scale(0)`, com no máximo três raios
     (fora a pílula, círculos e ícones de app) e sem degradê decorativo novo; o mesmo nome para "simular o
@@ -582,6 +584,71 @@ def paginas(pg, larg):
         ruim('voltar', f'voltar do navegador foi para {pg.evaluate("location.hash")}')
 
 
+def copas(pg, larg):
+    """Libertadores e Sul-Americana 2027: da prévia ao campeão, desfazer, link e as três imagens."""
+    for copa in ('libertadores', 'sulamericana'):
+        onde = f'#/{copa} {larg}px'
+        if not abrir(pg, f'#/{copa}', onde):
+            continue
+        pg.evaluate("localStorage.removeItem('tng.copas2027')")
+        abrir(pg, f'#/{copa}', onde)
+        n = pg.evaluate("document.querySelectorAll('.mm').length")
+        if n != (15 if copa == 'libertadores' else 16):
+            ruim(onde, f'prévia com {n} confrontos')
+        alto = pg.evaluate("(() => { const e = document.querySelector('.mm input.gol'); return e ? e.getBoundingClientRect().bottom : 9999; })()")
+        if larg < 700 and alto > 844:
+            ruim(onde, f'o primeiro placar da prévia fica fora da primeira tela ({int(alto)}px)')
+        layout(pg, onde + ' prévia', larg)
+        # um placar digitado muda a chance e avança o foco
+        campo = pg.locator('.mm input.gol').first
+        campo.click()
+        pg.keyboard.type('3')
+        if not pg.evaluate("document.activeElement.matches('input.gol') && document.activeElement.value === ''"):
+            ruim(onde, 'depois de digitar um gol o foco não foi para o próximo campo')
+        clicar(pg, '[data-aba=grupos]')
+        clicar(pg, '[data-a=sortear-g]')
+        pg.wait_for_timeout(300)
+        errados = pg.evaluate("""(() => { const s = window.TNG_COPA, k = s.copa, g = s.E.g[k], P = (r) => r;
+            if (!g) return ['sem sorteio'];
+            const xs = [...document.querySelectorAll('.gr')].map(e => [...e.querySelectorAll('tbody .np small')].map(x => x.textContent.trim()));
+            const out = []; xs.forEach((p, i) => { if (p.length !== 4) out.push('grupo ' + (i + 1) + ' com ' + p.length + ' times'); });
+            if (k === 'S') xs.forEach((p, i) => { if (new Set(p).size !== p.length) out.push('país repetido no grupo ' + (i + 1)); });
+            return xs.length === 8 ? out : ['são ' + xs.length + ' grupos']; })()""")
+        if errados:
+            ruim(onde, f'sorteio dos grupos: {errados[:3]}')
+        if pg.evaluate("document.querySelector('#aviso button') === null"):
+            ruim(onde, 'o sorteio não oferece desfazer')
+        layout(pg, onde + ' grupos', larg)
+        clicar(pg, '[data-a=simular-g]')
+        pg.wait_for_timeout(200)
+        clicar(pg, '[data-aba=mata]')
+        clicar(pg, '[data-a=ate-mata]') if pg.query_selector('[data-a=ate-mata]') else clicar(pg, '[data-a=sortear-o]')
+        pg.wait_for_timeout(200)
+        clicar(pg, '[data-a=simular-m]')
+        pg.wait_for_timeout(300)
+        if pg.evaluate("document.querySelector('.cp-campeao b') === null"):
+            ruim(onde, 'simular até a final não chegou a um campeão')
+        layout(pg, onde + ' mata-mata', larg)
+        clicar(pg, '.cp-barra [data-a=partilhar]')
+        pg.wait_for_timeout(300)
+        link = pg.evaluate("(document.querySelector('.link-linha input') || {}).value || ''")
+        campeao = pg.evaluate("document.querySelector('.cp-campeao b').textContent")
+        for q in ('mata', 'grupos', 'previa'):
+            pg.evaluate("window.TNG_IMAGEM = null")
+            clicar(pg, f'[data-j={q}]')
+            try:
+                pg.wait_for_function('window.TNG_IMAGEM', timeout=9000)
+                if not imagem_ok(pg):
+                    ruim(onde, f'imagem "{q}" saiu em branco')
+            except Exception:  # noqa: BLE001
+                ruim(onde, f'imagem "{q}" não foi gerada')
+        if '?c=' not in link or not abrir(pg, f'#/{copa}?c=' + link.split('?c=')[1], onde + ' link'):
+            ruim(onde, 'o link do torneio não abre')
+        elif pg.evaluate("(document.querySelector('.cp-campeao b') || {}).textContent") != campeao:
+            ruim(onde, 'o link do torneio abre com outro campeão')
+        pg.evaluate("localStorage.removeItem('tng.copas2027')")
+
+
 def build_ok():
     # o workflow de publicação roda o build depois dos testes: se ele quebra, o site para de ser publicado
     # (21 a 22/11/2026: "{{rodada 35}}: rodada sem jogos" nas análises). Aqui a falha aparece antes.
@@ -615,6 +682,7 @@ def main():
             pg.on('requestfailed', lambda r: ruim('requisição', f'falhou {r.url[:100]}') if r.url.startswith(BASE) and r.method != 'HEAD' else None)
             pg.on('response', lambda r: ruim('requisição', f'{r.status} {r.url[:100]}') if r.url.startswith(BASE) and r.status >= 400 and r.request.method != 'HEAD' else None)
             paginas(pg, larg)
+            copas(pg, larg)
             craft_tela(pg, larg, alt)
             tela_inicial(pg, larg)
             sem_jogo_e_nomes(pg, larg)
