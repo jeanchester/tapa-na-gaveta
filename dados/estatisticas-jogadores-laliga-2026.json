@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T18:44:26",
+ "atualizado": "2026-12-22T02:36:36",
  "artilheiros": [
   {
    "nome": "Raphinha",
@@ -786,6 +786,12 @@
    "n": 4
   },
   {
+   "nome": "Nico Williams",
+   "time": "93",
+   "escudo": "athletic",
+   "n": 4
+  },
+  {
    "nome": "Orri Óskarsson",
    "time": "89",
    "escudo": "sociedad",
@@ -906,12 +912,6 @@
    "n": 3
   },
   {
-   "nome": "Nico Williams",
-   "time": "93",
-   "escudo": "athletic",
-   "n": 3
-  },
-  {
    "nome": "Nicolas Pépé",
    "time": "102",
    "escudo": "villarreal",
@@ -933,6 +933,12 @@
    "nome": "Petar Ratkov",
    "time": "1538",
    "escudo": "levante",
+   "n": 3
+  },
+  {
+   "nome": "Robert Navarro",
+   "time": "93",
+   "escudo": "athletic",
    "n": 3
   },
   {
@@ -1110,15 +1116,15 @@
    "n": 2
   },
   {
-   "nome": "Robbie Ure",
-   "time": "243",
-   "escudo": "sevilla",
+   "nome": "Nelson Deossa",
+   "time": "244",
+   "escudo": "betis",
    "n": 2
   },
   {
-   "nome": "Robert Navarro",
-   "time": "93",
-   "escudo": "athletic",
+   "nome": "Robbie Ure",
+   "time": "243",
+   "escudo": "sevilla",
    "n": 2
   },
   {
@@ -1603,12 +1609,6 @@
   },
   {
    "nome": "Natan",
-   "time": "244",
-   "escudo": "betis",
-   "n": 1
-  },
-  {
-   "nome": "Nelson Deossa",
    "time": "244",
    "escudo": "betis",
    "n": 1
@@ -2138,6 +2138,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Aymeric Laporte",
+    "time": "93",
+    "escudo": "athletic",
+    "amarelos": 2,
+    "vermelhos": 1
+   },
+   {
     "nome": "David Larrubia",
     "time": "99",
     "escudo": "malaga",
@@ -2208,6 +2215,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Iñaki Williams",
+    "time": "93",
+    "escudo": "athletic",
+    "amarelos": 2,
+    "vermelhos": 1
+   },
+   {
     "nome": "Javi Guerra",
     "time": "94",
     "escudo": "valencia",
@@ -2241,6 +2255,13 @@
     "escudo": "real_madrid",
     "amarelos": 2,
     "vermelhos": 1
+   },
+   {
+    "nome": "Junior Firpo",
+    "time": "244",
+    "escudo": "betis",
+    "amarelos": 4,
+    "vermelhos": 0
    },
    {
     "nome": "Kiko Femenía",
@@ -2402,13 +2423,6 @@
     "escudo": "alaves",
     "amarelos": 3,
     "vermelhos": 0
-   },
-   {
-    "nome": "Aymeric Laporte",
-    "time": "93",
-    "escudo": "athletic",
-    "amarelos": 1,
-    "vermelhos": 1
    },
    {
     "nome": "Aïssa Mandi",
@@ -2586,13 +2600,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Junior Firpo",
-    "time": "244",
-    "escudo": "betis",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Luis Rioja",
     "time": "94",
     "escudo": "valencia",
@@ -2645,6 +2652,20 @@
     "nome": "Morten Hjulmand",
     "time": "1068",
     "escudo": "atletico",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Natan",
+    "time": "244",
+    "escudo": "betis",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Nelson Deossa",
+    "time": "244",
+    "escudo": "betis",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -3041,13 +3062,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Iñaki Williams",
-    "time": "93",
-    "escudo": "athletic",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Javi Galán",
     "time": "85",
     "escudo": "celta",
@@ -3221,20 +3235,6 @@
     "escudo": "levante",
     "amarelos": 0,
     "vermelhos": 1
-   },
-   {
-    "nome": "Natan",
-    "time": "244",
-    "escudo": "betis",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Nelson Deossa",
-    "time": "244",
-    "escudo": "betis",
-    "amarelos": 2,
-    "vermelhos": 0
    },
    {
     "nome": "Nico Williams",
