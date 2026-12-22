@@ -71,7 +71,7 @@
       (rotulo ? '<small>' + esc(rotulo) + '</small>' : '') + '</div>';
   }
   // artilheiros e garçons: 10 primeiros, "ver todos" e filtro por time
-  const vj = { time: '', todos: {} };
+  const vj = { time: '', todos: {}, fim: false };
   function jogadoresHtml(J, L) {
     if (!J) return '';
     const porEscudo = {}, porId = {};
@@ -92,13 +92,13 @@
       if (!xs.length) return vj.time ? '<section class="ranking-j"><div class="sec-title"><h2>' + titulo + '</h2></div><p class="nota">Ninguém deste time na lista.</p></section>' : '';
       const todos = vj.todos[chave] || vj.time, mostra = todos ? xs : xs.slice(0, 10);
       let pos = 0, ant = null;
-      return '<section class="ranking-j"><div class="sec-title"><h2>' + titulo + '</h2></div><ol>' + mostra.map((x, k) => {
+      return '<section class="ranking-j"><div class="sec-title"><h2>' + titulo + '</h2><small>' + unid + '</small></div><ol>' + mostra.map((x, k) => {
         if (x.n !== ant) { pos = k + 1; ant = x.n; }
         const t = timeDe(x);
-        return '<li' + (pos === 1 ? ' class="um"' : '') + '><span class="rk">' + pos + '</span>' + (t ? crest(t) : '<i class="crest"></i>') + '<span class="rk-nome"><b>' + esc(x.nome) + '</b><small>' + esc(t ? nome(t) : '') + '</small></span><b class="num">' + x.n + '</b><small class="rk-u">' + (x.n === 1 ? unid[0] : unid[1]) + '</small></li>';
+        return '<li' + (pos === 1 ? ' class="um"' : '') + '><span class="rk">' + pos + '</span>' + (t ? crest(t) : '<i class="crest"></i>') + '<span class="rk-nome"><b>' + esc(x.nome) + '</b><small>' + esc(t ? nome(t) : '') + '</small></span><b class="num">' + x.n + '</b></li>';
       }).join('') + '</ol>' + (!vj.time && xs.length > 10 ? '<button class="link-btn mais-j" data-mais="' + chave + '">' + (vj.todos[chave] ? 'Ver só os 10 primeiros' : 'Ver todos (' + xs.length + ')') + '</button>' : '') + '</section>';
     };
-    const html = lista('art', 'Artilheiros', J.artilheiros, ['gol', 'gols']) + lista('ass', 'Garçons', J.assistencias, ['assist.', 'assist.']) + cartoesHtml(J, timeDe);
+    const html = lista('art', 'Artilheiros', J.artilheiros, 'gols') + lista('ass', 'Garçons', J.assistencias, 'assistências') + cartoesHtml(J, timeDe);
     if (!html && !vj.time) return '';
     const opcoes = L.times.slice().sort((a, b) => nome(a).localeCompare(nome(b), 'pt-BR'));
     return '<div id="jogadores"><label class="btn sel-time filtro-j"><select data-jt aria-label="Filtrar por time"><option value="">Todos os times</option>' +
@@ -116,7 +116,8 @@
     const linha = (x, dir) => { const t = timeDe(x); return '<li>' + crest(t) + '<span class="rk-nome"><b>' + esc(x.nome) + '</b><small>' + esc(nome(t)) + (dir ? ', ' + dir : '') + '</small></span>' + T.cartoes(x) + '</li>'; };
     const susp = xs.filter((x) => x.suspenso), pend = xs.filter((x) => x.pendurado);
     let html = '';
-    if (C.limite_amarelos) {
+    // campeonato encerrado: não há próximo jogo para ficar suspenso nem pendurado
+    if (C.limite_amarelos && !vj.fim) {
       html += '<section class="ranking-j cart"><div class="sec-title"><h2>Suspensos</h2><small>fora do próximo jogo</small></div>' +
         (susp.length ? '<ul>' + susp.map((x) => linha(x, 'fora ' + quando(x.proximo))).join('') + '</ul>' : '<p class="nota">Ninguém ' + (vj.time ? 'deste time ' : '') + 'suspenso para a próxima rodada.</p>') + '</section>';
       html += '<section class="ranking-j cart"><div class="sec-title"><h2>Pendurados</h2><small>mais um amarelo e fica fora</small></div>' +
@@ -157,6 +158,8 @@
         document.title = 'Estatísticas · ' + comp.rotulo + ' · Tapa na Gaveta';
         const chips = cs.length > 1 ? '<nav class="comp-sel claro" aria-label="Competição">' + cs.map((c) => '<a href="#/estatisticas' + (c.id === 'seriea' ? '' : '/' + c.id) + '"' + (c.id === comp.id ? ' aria-current="page"' : '') + '>' + window.TNG.bandeira(c.id) + esc(c.curto) + '</a>').join('') + '</nav>' : '';
         const rotaSim = '#/simulador' + (ehA ? '' : '/' + comp.id);
+        // sem jogo a fazer, os textos falam no passado (na fase de liga o mata-mata ainda vem depois)
+        const fim = vj.fim = !comp.fase_de_liga && L.jogos.length > 0 && L.jogos.every((j) => j.feito);
         const E = calcular(L);
         const casaFora = E.s.slice().sort((a, b) => (b.casa.pts / Math.max(1, b.casa.j)) - (a.casa.pts / Math.max(1, a.casa.j)));
         const atq = E.s.slice().sort((a, b) => b.total.gp / b.total.j - a.total.gp / a.total.j);
@@ -171,8 +174,8 @@
           '<div class="destaques">' +
           '<div class="dq"><b class="num">' + dec(E.gols / E.n) + '</b><span>gols por jogo</span></div>' +
           '<div class="dq"><b class="num">' + pct(E.vm / E.n) + '</b><span>de vitórias dos mandantes (' + pct(E.emp / E.n) + ' de empates)</span></div>' +
-          '<div class="dq"><b class="num">' + invicto.invicto + '</b><span>jogos sem perder: ' + esc(nome(invicto.t)) + ', a maior invencibilidade atual</span></div>' +
-          '<div class="dq"><b class="num">' + jejum.semVencer + '</b><span>jogos sem vencer: ' + esc(nome(jejum.t)) + ', o maior jejum atual</span></div></div>' +
+          '<div class="dq"><b class="num">' + invicto.invicto + '</b><span>jogos sem perder: ' + esc(nome(invicto.t)) + ', a maior invencibilidade ' + (fim ? 'no fim do campeonato' : 'atual') + '</span></div>' +
+          '<div class="dq"><b class="num">' + jejum.semVencer + '</b><span>jogos sem vencer: ' + esc(nome(jejum.t)) + ', o maior jejum ' + (fim ? 'no fim do campeonato' : 'atual') + '</span></div></div>' +
           jogadoresHtml(jog, L) + bolaDePrataHtml(bp, L) +
           '<div class="sec-title"><h2>Times em números</h2></div><div class="podios">' +
           podio('Melhor ataque', E.s.slice().sort((a, b) => b.total.gp - a.total.gp), (x) => x.total.gp, 'gols marcados') +
@@ -193,12 +196,12 @@
           '<thead><tr><th class="t" scope="col">Time</th><th scope="col">Marca</th><th scope="col">Sofre</th></tr></thead><tbody>' +
           atq.map((x) => { const a = x.total.gp / x.total.j, d = x.total.gc / x.total.j; return '<tr><th scope="row" class="t"><div>' + crest(x.t) + '<span>' + esc(nome(x.t)) + '</span></div></th><td>' + dec(a) + barra(a, maxAt) + '</td><td class="sofre">' + dec(d) + barra(d, maxDf) + '</td></tr>'; }).join('') +
           '</tbody></table></div></section></div>' +
-          '<div class="sec-title"><h2>Quem chega embalado</h2><small>pontos nos últimos 5 jogos</small></div><div class="tbl-box estreita"><table class="tbl est"><caption class="sr">Forma recente</caption>' +
+          '<div class="sec-title"><h2>Quem ' + (fim ? 'terminou' : 'chega') + ' embalado</h2><small>pontos nos últimos 5 jogos</small></div><div class="tbl-box estreita"><table class="tbl est"><caption class="sr">Forma recente</caption>' +
           '<thead><tr><th class="t" scope="col">Time</th><th scope="col">Pontos</th><th scope="col">Últimos</th><th class="hide-s" scope="col">Sem perder</th></tr></thead><tbody>' +
           forma.map((x) => '<tr><th scope="row" class="t"><div>' + crest(x.t) + '<span>' + esc(nome(x.t)) + '</span></div></th><td class="pts">' + x.forma5 + '</td><td><span class="forma" role="img" aria-label="Últimos jogos: ' + x.u5.map((r) => F[r]).join(', ') + '">' + x.u5.map((r) => '<i class="' + r + '"></i>').join('') + '</span></td><td class="hide-s">' + x.invicto + '</td></tr>').join('') +
           '</tbody></table></div>' +
           '<p class="nota">Aproveitamento: pontos ganhos divididos pelos pontos disputados. "Sem perder" conta os jogos seguidos sem derrota, do mais recente para trás.</p>' +
-          '<p><a class="btn" href="' + rotaSim + '">Simular os jogos que faltam</a></p>';
+          '<p><a class="btn" href="' + rotaSim + '">' + (!fim ? 'Simular os jogos que faltam' : comp.id === 'serieb' ? 'Ver como terminou' : 'Ver a tabela final') + '</a></p>';
         // filtro por time e "ver todos" redesenham só a parte dos jogadores
         const redesenhar = () => { const el = view.querySelector('#jogadores'); if (el) el.outerHTML = jogadoresHtml(jog, L); };
         view.onchange = (e) => { if (e.target.matches('[data-jt]')) { vj.time = e.target.value; redesenhar(); } };

@@ -113,6 +113,20 @@ def layout(pg, onde, larg):
       }).filter(Boolean)""")
     if po_desalinhado:
         ruim(onde, f'playoff: {po_desalinhado[0]}')
+    # sigla pela metade ("B" para o B04 da Bundesliga) e título de seção vazando da caixa (nome comprido de time)
+    curtas = pg.evaluate("[...document.querySelectorAll('abbr.sig')].filter(e => e.textContent.trim().length < 3).map(e => e.textContent + ' (' + e.title + ')')")
+    if curtas:
+        ruim(onde, f'sigla com menos de 3 letras: {sorted(set(curtas))[:5]}')
+    vazando = pg.evaluate("""[...document.querySelectorAll('.sec-title h2')].filter(h => h.offsetParent
+        && h.getBoundingClientRect().right > h.parentElement.getBoundingClientRect().right + 1).map(h => h.textContent.trim())""")
+    if vazando:
+        ruim(onde, f'título vazando para fora da tela: {vazando[:3]}')
+    # a competição aberta tem de estar à vista na fileira (no celular, a Premier ficava escondida à direita)
+    fora = pg.evaluate("""[...document.querySelectorAll('.comp-sel a[aria-current="page"]')].filter(a => {
+        const r = a.getBoundingClientRect(), n = a.parentElement.getBoundingClientRect();
+        return a.offsetParent && (r.left < Math.max(0, n.left) - 1 || r.right > Math.min(innerWidth, n.right) + 1); }).map(a => a.textContent.trim())""")
+    if fora:
+        ruim(onde, f'competição aberta fora da vista na fileira: {fora[0]}')
     escudos = pg.evaluate("""[...document.querySelectorAll('img.crest, img.rv-crest')]
         .filter(i => i.offsetParent && i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src'))""")
     if escudos:
@@ -161,6 +175,58 @@ def craft_tela(pg, larg, alt):
         fundo = pg.evaluate("(() => { const j = document.querySelector('.jogo'); return j ? Math.round(j.getBoundingClientRect().bottom) : null; })()")
         if fundo is not None and fundo > alt:
             ruim(f'acabamento {rota} {larg}px', f'o primeiro jogo termina em {fundo} px, abaixo da primeira tela ({alt} px)')
+
+
+def sem_jogo_e_nomes(pg, larg):
+    """Série A encerrada: a Escalação não marca pendurado nem suspenso. Nos pódios das Estatísticas, nome nunca cortado."""
+    liga = json.load(open(os.path.join(RAIZ, 'dados/brasileirao-2026.json')))
+    onde = f'escalação sem jogo a fazer {larg}px'
+    if all(j.get('gols_mandante') is not None for j in liga['jogos']) and abrir(pg, '#/escalacao', onde):
+        pg.wait_for_timeout(1500)  # os cartões chegam depois da tela
+        n = pg.evaluate("document.querySelectorAll('#conteudo .cartoes, #conteudo [data-e=cartoes]').length")
+        if n:
+            ruim(onde, f'campeonato encerrado ainda mostra cartões de pendurado ou suspenso ({n})')
+        passos.append(f'{onde}: conferida')
+    for rota in ('#/estatisticas', '#/estatisticas/serieb'):
+        if not abrir(pg, rota, f'pódios {rota}'):
+            continue
+        cortados = pg.evaluate("""[...document.querySelectorAll('.podio li span')]
+            .filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).textOverflow === 'ellipsis')
+            .map(e => e.textContent.trim())""")
+        if cortados:
+            ruim(f'pódios {rota} {larg}px', f'nome de time cortado: {sorted(set(cortados))[:5]}')
+
+
+def botao_do_time(pg, larg):
+    """No celular, o "só os jogos / todos os jogos" do cartão do time tem de mostrar a lista, de qualquer aba."""
+    if larg > 500 or not abrir(pg, '#/simulador/corinthians', f'botão do time {larg}px'):
+        return
+    clicar(pg, '.seg-cel [data-aba="tabela"]')
+    clicar(pg, '.meu-acoes [data-a="so-meus"]')
+    pg.wait_for_timeout(300)
+    if pg.evaluate("getComputedStyle(document.querySelector('.col-jogos')).display === 'none'"):
+        ruim(f'botão do time {larg}px', 'tocar no botão de jogos do cartão do time na aba Tabela não mostra nada')
+
+
+def tela_inicial(pg, larg):
+    """O quadro dos 20 na ordem da tabela, inteiro na primeira tela do celular, e as ligas com jogo a fazer."""
+    onde = f'início {larg}px'
+    if not abrir(pg, '#/', onde):
+        return
+    q = pg.evaluate("""[...document.querySelectorAll('#ini-quadro a')].map(a => ({ pos: a.querySelector('.iq-pos').textContent, fundo: a.getBoundingClientRect().bottom,
+        vaza: a.querySelector('b').getBoundingClientRect().right > a.getBoundingClientRect().right + 1 ? a.textContent : '' }))""")
+    if [x['pos'] for x in q] != [f'{k}º' for k in range(1, 21)]:
+        ruim(onde, 'o quadro dos 20 não está na ordem da tabela')
+    vaza = [x['vaza'] for x in q if x['vaza']]
+    if vaza:
+        ruim(onde, f'nome de time vazando da casa: {vaza[:3]}')
+    if larg == 390 and q and q[-1]['fundo'] > 844:
+        ruim(onde, f'o quadro dos 20 termina em {q[-1]["fundo"]:.0f} px, abaixo da primeira tela')
+    pg.evaluate("document.querySelector('#ini-marco').scrollIntoView()")
+    pg.wait_for_timeout(1200)
+    if not pg.evaluate("document.querySelectorAll('#ini-ligas li').length"):
+        ideia(onde, 'nenhuma liga com jogo a fazer na tela inicial')
+    layout(pg, onde, larg)
 
 
 def craft_rotulos(pg):
@@ -339,6 +405,12 @@ def simulador(pg, comp, larg, times):
             if not pg.evaluate("!!document.querySelector('.meu-heroi')"):
                 ruim(o2, 'sem o cartão do time')
             layout(pg, o2, larg)
+    # o time de nome mais comprido, na aba "o que precisa": o título tem de quebrar a linha
+    longo = pg.evaluate("window.TNG_SIM ? [...TNG_SIM.L.times].sort((a, b) => b.nome.length - a.nome.length)[0].slug : null")
+    if longo and abrir(pg, f'{base}/{longo}', f'{onde} time {longo}'):
+        clicar(pg, 'button[data-aba="chances"]')
+        pg.wait_for_timeout(900)
+        layout(pg, f'{onde} time {longo}, o que precisa', larg)
 
 
 def playoff_encerrado(pg, base, onde, larg, times):
@@ -406,6 +478,19 @@ def encerrado(pg, base, onde, larg, times):
             ruim(o2, dif)
 
 
+def estatisticas_fim(pg, cid, larg):
+    """Pontos corridos encerrados: Estatísticas não fala de próxima rodada nem de sequência "atual"."""
+    onde = f'estatísticas {cid} {larg}px'
+    if not abrir(pg, '#/estatisticas' + ('' if cid == 'seriea' else '/' + cid), onde):
+        return
+    s = pg.evaluate("""(() => { const t = document.querySelector('#conteudo').innerText;
+        return [/Pendurados/.test(t) && '"Pendurados"', /Suspensos/.test(t) && '"Suspensos"', /jogos que faltam/i.test(t) && '"jogos que faltam"',
+          /(invencibilidade|jejum) atual/.test(t) && 'sequência "atual"', /chega embalado/i.test(t) && '"chega embalado"'].filter(Boolean); })()""")
+    if s:
+        ruim(onde, f'campeonato encerrado ainda mostra {s}')
+    passos.append(f'{onde}: campeonato encerrado')
+
+
 def imagem_ok(pg):
     """A imagem gerada (window.TNG_IMAGEM) não pode ser lisa: precisa de pelo menos 4 cores distintas."""
     return pg.evaluate("""(() => {
@@ -414,6 +499,51 @@ def imagem_ok(pg):
         for (let i = 0; i < d.length; i += 4 * 997) s.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2]);
         return s.size >= 4;
     })()""")
+
+
+def encaixe(b):
+    """Celular: título da rodada ou semana dentro da meia coluna dos jogos, nome do jogo inteiro na barra e,
+    nas páginas publicadas (dist/), nome de time sem entrar na coluna dos pontos."""
+    comps = json.load(open(os.path.join(RAIZ, 'shared/competicoes.json')))['lista']
+    dist = os.path.join(RAIZ, 'dist')
+
+    def servir(rota):
+        caminho = os.path.join(dist, rota.request.url.split('//', 1)[1].split('/', 1)[1].split('?')[0])
+        if os.path.isdir(caminho):
+            caminho = os.path.join(caminho, 'index.html')
+        if os.path.isfile(caminho):
+            rota.fulfill(path=caminho)
+        else:
+            rota.fulfill(status=404)
+
+    for larg in (320, 390):
+        ctx = b.new_context(viewport={'width': larg, 'height': 844}, reduced_motion='reduce')
+        ctx.route('http://dist.tng/**', servir)
+        pg = ctx.new_page()
+        for c in comps:
+            onde = f'{c["id"]} {larg}px'
+            if not abrir(pg, '#/simulador' + ('' if c['id'] == 'seriea' else '/' + c['id']), onde):
+                continue
+            fora = pg.evaluate("""[...document.querySelectorAll('.col-jogos .sec-title h2')].filter(h => {
+                if (!h.offsetParent) return false; const r = document.createRange(); r.selectNodeContents(h);
+                return r.getBoundingClientRect().right > h.closest('.col-jogos').getBoundingClientRect().right + 1; }).map(h => h.textContent)""")
+            if fora:
+                ruim(onde, f'título da lista de jogos sai da coluna: {fora[:3]}')
+        for jogo in ('draft', 'milhao', 'fast'):
+            onde = f'barra do jogo {jogo} {larg}px'
+            if abrir(pg, '#/jogos/' + jogo, onde) and pg.evaluate("(() => { const e = document.querySelector('.jogo-barra b'); return !!e && e.scrollWidth > e.clientWidth + 1; })()"):
+                ruim(onde, 'nome do jogo cortado')
+        for rota in ('brasileirao-2026/', 'simulador/flamengo/'):
+            if not os.path.isfile(os.path.join(dist, rota, 'index.html')):
+                continue
+            pg.goto('http://dist.tng/' + rota)
+            pg.wait_for_timeout(500)
+            sobre = pg.evaluate("""[...document.querySelectorAll('table.tab td.esq a')]
+                .filter(a => a.getBoundingClientRect().right > a.closest('td').getBoundingClientRect().right + 1).map(a => a.textContent)""")
+            if sobre:
+                ruim(f'página {rota} {larg}px', f'nome de time entra na coluna dos pontos: {sorted(set(sobre))[:4]}')
+        ctx.close()
+    passos.append('encaixe no celular (320 e 390 px): conferido')
 
 
 def paginas(pg, larg):
@@ -461,6 +591,12 @@ def build_ok():
         ruim('build', 'node tools/build.js falhou, o site não seria publicado: ' + (msg[0].strip() if msg else (r.stderr or r.stdout).strip()[-160:]))
     else:
         passos.append('build de publicação: ok')
+        # quadro de análise com o campeonato encerrado não pode falar em jogo que falta
+        pasta = os.path.join(RAIZ, 'dist', 'analises')
+        for slug in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+            arq = os.path.join(pasta, slug, 'index.html')
+            if os.path.isfile(arq) and 'faltam 0 jogos' in open(arq, encoding='utf-8').read():
+                ruim(f'análise {slug}', 'quadro diz "faltam 0 jogos"')
 
 
 def main():
@@ -480,6 +616,9 @@ def main():
             pg.on('response', lambda r: ruim('requisição', f'{r.status} {r.url[:100]}') if r.url.startswith(BASE) and r.status >= 400 and r.request.method != 'HEAD' else None)
             paginas(pg, larg)
             craft_tela(pg, larg, alt)
+            tela_inicial(pg, larg)
+            sem_jogo_e_nomes(pg, larg)
+            botao_do_time(pg, larg)
             for c in comps:
                 dados = os.path.join(RAIZ, c['dados'])
                 if not os.path.exists(dados):
@@ -500,10 +639,13 @@ def main():
                     simulador(pg, c2, larg, amostra if larg == TELAS[0][0] else amostra[:3])
                 except Exception as e:  # noqa: BLE001
                     ruim(f'{c["id"]} {larg}px', f'o roteiro de navegação parou: {str(e)[:120]}')
+                if feitos == len(liga['jogos']) and not c.get('fase_de_liga'):
+                    estatisticas_fim(pg, c['id'], larg)
             ctx.close()
         ctx = b.new_context(reduced_motion='reduce')
         craft_rotulos(ctx.new_page())
         ctx.close()
+        encaixe(b)
         b.close()
     craft_css()
     linhas = ['# Auditoria do site', '', f'{time.strftime("%d/%m/%Y %H:%M")} · {int(time.time() - inicio)} s · telas {", ".join(str(t[0]) for t in TELAS)} px', '']

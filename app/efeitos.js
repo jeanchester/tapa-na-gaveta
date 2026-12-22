@@ -1,6 +1,5 @@
 /* Efeitos de movimento do site (sem dependências).
-   - campo de pontos atrás do topo do simulador (canvas 2D, meio-campo e áreas desenhados com pontos
-     mais fortes); parado, só se mexe quando o cursor passa e afasta os pontos
+   - fileira de competições que abre rolada até a competição da tela
    - topo que encolhe e ganha vidro ao rolar
    - blocos que sobem suavemente quando entram na tela
    - números de destaque que contam quando aparecem
@@ -33,85 +32,16 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirTopo);
   medirTopo();
 
-  // ---------------------------------------------------------------- campo de pontos
-  function campo(host) {
-    if (host.querySelector('canvas.campo-pontos')) return;
-    const cv = document.createElement('canvas');
-    cv.className = 'campo-pontos';
-    cv.setAttribute('aria-hidden', 'true');
-    host.prepend(cv);
-    const ctx = cv.getContext('2d');
-    if (!ctx) return;
-    let W = 0, H = 0, dpr = 1, pontos = [], visivel = true, raf = 0, ultimo = 0;
-    const mouse = { x: -9999, y: -9999 };
-    const PASSO = 16;
-
-    // linhas do campo, em coordenadas 0..1 (meio-campo, círculo, grandes áreas, marcas do pênalti)
-    function naLinha(u, v, asp) {
-      const d = 0.012;
-      const cx = (u - 0.5) * asp, cy = v - 0.5;
-      if (Math.abs(u - 0.5) < d / asp * 1.2) return 1;                                   // meio-campo
-      if (Math.abs(Math.hypot(cx, cy) - 0.28) < d * 1.4) return 1;                        // círculo central
-      if (Math.abs(u - 0.5) * asp < 0.012 && Math.abs(cy) < 0.012) return 1;              // centro
-      for (const lado of [0, 1]) {
-        const x0 = lado ? 1 - 0.13 : 0.13;                                                // linha da grande área
-        if (Math.abs(u - x0) < d / asp * 1.2 && Math.abs(cy) < 0.32) return 1;
-        if (Math.abs(cy) - 0.32 < d && Math.abs(cy) - 0.32 > -d && (lado ? u > x0 : u < x0)) return 1;
-      }
-      return 0;
-    }
-    function medir() {
-      const r = host.getBoundingClientRect();
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-      cv.width = W * dpr; cv.height = H * dpr;
-      cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      pontos = [];
-      const asp = W / H;
-      for (let y = PASSO / 2; y < H; y += PASSO) {
-        for (let x = PASSO / 2; x < W; x += PASSO) {
-          const u = x / W, v = y / H;
-          pontos.push({ x, y, l: naLinha(u, v, asp) });
-        }
-      }
-      desenhar(performance.now());
-    }
-    function desenhar(t) {
-      ctx.clearRect(0, 0, W, H);
-      for (let i = 0; i < pontos.length; i++) {
-        const p = pontos[i];
-        // campo parado: o movimento só existe quando responde ao cursor
-        const onda = 0.5;
-        let r = p.l ? 1.5 + onda * 0.9 : 0.6 + onda * 0.75;
-        let dx = 0, dy = 0;
-        const mx = p.x - mouse.x, my = p.y - mouse.y, d2 = mx * mx + my * my;
-        if (d2 < 14400) {                         // até 120 px do cursor: os pontos se afastam e crescem
-          const f = 1 - Math.sqrt(d2) / 120;
-          dx = mx * f * 0.22; dy = my * f * 0.22; r += f * 1.4;
-        }
-        ctx.fillStyle = 'rgba(174,184,218,' + (p.l ? 0.28 + onda * 0.3 : 0.07 + onda * 0.12) + ')';
-        ctx.beginPath(); ctx.arc(p.x + dx, p.y + dy, r, 0, 6.2832); ctx.fill();
-      }
-    }
-    function quadro(t) {
-      raf = 0;
-      if (!visivel || document.hidden || parado() || !host.isConnected || mouse.x < -999) return;
-      if (t - ultimo > 33) { ultimo = t; desenhar(t); }          // ~30 quadros por segundo bastam
-      raf = requestAnimationFrame(quadro);
-    }
-    const ligar = () => { if (!raf && !parado()) raf = requestAnimationFrame(quadro); };
-    new ResizeObserver(medir).observe(host);
-    new IntersectionObserver((es) => { visivel = es[0].isIntersecting; if (visivel) ligar(); }).observe(host);
-    document.addEventListener('visibilitychange', ligar);
-    host.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = host.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; if (parado()) desenhar(0); else ligar(); });
-    host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; desenhar(0); });
-    medir();
-    ligar();
+  // ---------------------------------------------------------------- fileira de competições
+  // abre já rolada até a competição da tela (no celular, a Premier ficava escondida à direita)
+  function mostrarAtual(nav) {
+    nav.dataset.rolada = '1';
+    const a = nav.querySelector('[aria-current="page"]');
+    if (a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.offsetLeft - 56;
   }
 
   // ---------------------------------------------------------------- entrada suave dos blocos
-  const ALVOS = '.sim-cols .jogo, .rodadas, .sec-title, .painel-lado > *, .destaques .dq, .marcos li, .est-cols section, .jogo-card, .escala-grid > *, .foot-col, .foot-marca, .podio, .ranking-j li';
+  const ALVOS = '.sim-cols .jogos, .rodadas, .sec-title, .painel-lado > *, .destaques .dq, .marcos li, .est-cols section, .jogo-card, .escala-grid > *, .foot-col, .foot-marca, .podio, .ranking-j li';
   let io = null;
   function preparar(raiz) {
     if (parado() || !('IntersectionObserver' in window)) return;
@@ -156,8 +86,7 @@
 
   // ---------------------------------------------------------------- liga tudo a cada tela nova
   function aplicar() {
-    const topo = document.querySelector('.sim-topo');
-    if (topo) campo(topo);
+    document.querySelectorAll('.comp-sel:not([data-rolada])').forEach(mostrarAtual);
     preparar(document);
   }
   const conteudo = document.getElementById('conteudo');
