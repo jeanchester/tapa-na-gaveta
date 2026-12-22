@@ -23,7 +23,7 @@ LIGAS = {'ARG': 'arg.1', 'BOL': 'bol.1', 'BRA': 'bra.1', 'CHI': 'chi.1', 'COL': 
 OUTROS = {
     'boca': ['boca juniors'], 'junior': ['junior', 'atletico junior', 'junior de barranquilla'], 'santa_fe': ['santa fe', 'independiente santa fe'],
     'universitario': ['universitario', 'universitario de deportes'], 'nacional_par': ['nacional asuncion', 'club nacional', 'nacional'],
-    'nacional': ['nacional', 'club nacional'], 'la_guaira': ['deportivo la guaira', 'la guaira'], 'u_catolica_ecu': ['universidad catolica (ecuador)', 'universidad catolica', 'universidad catolica quito', 'universidad catolica del ecuador'],
+    'nacional': ['nacional', 'club nacional'], 'la_guaira': ['deportivo la guaira', 'la guaira'], 'u_catolica_ecu': ['universidad catolica (quito)', 'universidad catolica (ecuador)', 'universidad catolica del ecuador'],
     'torque': ['montevideo city torque', 'city torque', 'torque'], 'riv_mendoza': ['independiente rivadavia'], 'athletico': ['athletico-pr', 'athletico paranaense'],
     'huancayo': ['sport huancayo'], 'estudiantes': ['estudiantes de la plata', 'estudiantes'], 'velez': ['velez sarsfield', 'velez'],
     'gimnasia': ['gimnasia la plata', 'gimnasia y esgrima la plata', 'gimnasia (lp)'], 'instituto': ['instituto', 'instituto (cordoba)', 'instituto cordoba'],
@@ -38,6 +38,7 @@ OUTROS = {
     'liverpool_uru': ['liverpool (uru)', 'liverpool montevideo', 'liverpool', 'liverpool fc'], 'everton_chi': ['everton cd', 'everton', 'everton de vina del mar'], 'libertad': ['libertad', 'club libertad'],
     'colocolo': ['colo colo', 'colo-colo'], 'america_cali': ['america de cali'], 'cali': ['deportivo cali'], 'melgar': ['melgar', 'fbc melgar'], 'coquimbo': ['coquimbo unido'],
     'racing': ['racing club'], 'metropolitanos': ['metropolitanos', 'metropolitanos fc'], 'carabobo': ['carabobo', 'carabobo fc'], 'oriente': ['oriente petrolero'],
+    'recoleta': ['deportivo recoleta', 'recoleta'], 'guayaquil_city': ['guayaquil city fc', 'guayaquil city'],
     'gremio': ['gremio'], 'bolivar': ['bolivar', 'club bolivar'], 'albion': ['albion', 'albion fc'], 'maldonado': ['deportivo maldonado', 'maldonado'],
 }
 
@@ -68,16 +69,20 @@ def main():
     doc = json.load(open(ARQ, encoding='utf-8'))
     por_pais = {p: lista(l) for p, l in LIGAS.items()}
     copas = lista('conmebol.libertadores') + lista('conmebol.sudamericana')
-    faltam = []
+    faltam, usados = [], {}
     for t in doc['times']:
-        nomes = [simples(t['nome'])] + OUTROS.get(t['id'], [])
+        nomes = OUTROS.get(t['id']) or [simples(t['nome'])]
         achou = next((x for n in nomes for x in por_pais[t['pais']] if n in x['nomes']), None)
         # nas copas o mesmo nome serve para dois países (Nacional, Libertad): só vale o nome que não se repete
         achou = achou or next((c[0] for n in nomes for c in [[x for x in copas if n in x['nomes']]] if len({x['id'] for x in c}) == 1), None)
         png = os.path.join(RAIZ, 'midia', 'escudos', t['escudo'] + '.png')
+        if achou and achou['id'] in usados:      # dois clubes com o mesmo nome (Universidad Católica): não repete o escudo
+            print(t['id'], 'e', usados[achou['id']], 'acharam o mesmo time na ESPN:', achou['nome'])
+            achou = None
         if not achou or not achou['logo']:
             faltam.append(t['id'])
             continue
+        usados[achou['id']] = t['id']
         t['espn'], t['logo_espn'] = achou['id'], achou['logo']
         print(t['id'], '->', achou['id'], achou['nome'])
         if os.path.exists(png):
