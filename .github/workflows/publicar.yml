@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - run: node tools/testar-core.js && node tools/testar-milhao.js
+      - run: node tools/testar-core.js && node tools/testar-copas.js && node tools/testar-milhao.js
       # ADSENSE_ID: ID do editor do AdSense (padrão: o da conta do Tapa na Gaveta)
       # GA_ID: ID de medição do Google Analytics (padrão: o da propriedade Tapa na Gaveta)
       - run: node tools/build.js --release --site "${{ vars.SITE_URL || 'https://jeanchester.github.io/tapa-na-gaveta' }}" --adsense "${{ vars.ADSENSE_ID || 'ca-pub-1665055635227173' }}" --ga "${{ vars.GA_ID || 'G-WDE9EJNEG3' }}"

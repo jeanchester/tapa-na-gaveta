@@ -1003,7 +1003,7 @@
   }
 
   return {
-    probResultado, pontosEsperados, recorteXg,
+    probResultado, pontosEsperados, recorteXg, b64url, deB64url,
     rng, preparar, condicoes, porPontos, deduzirRodadas, placarDe, estatisticas, tabela, ordenar, confronto, zonaDe, zonasTab, forma,
     PARAMS_PADRAO, PARAMS_FORMA3, modelo, matriz, amostrar, amostrarCrivel, avaliar, MAX_MOSTRAR, NITIDEZ, simularRestantes, monteCarlo, chances,
     codificar, decodificar, decodificarAntigo, playoff, precisaVolta, placaresAntigos, migrarAntigos, LEGADO_V3, objetivos, situacao, jogosRelevantes, enumerar, resumir,

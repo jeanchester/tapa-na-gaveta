@@ -78,7 +78,7 @@
 
   // ---------------------------------------------------------------- tela
   function html() {
-    return '<section class="sim-topo pp-topo"><nav class="comp-sel" aria-label="Competição"><a href="#/palpite" aria-current="page">' + T.bandeira('seriea') + 'Série A 2027</a></nav><div class="page-head">' +
+    return '<section class="sim-topo pp-topo">' + T.fileiraComps('palpite') + '<div class="page-head">' +
       '<h1>Série A 2027</h1>' +
       '<p>Sem jogo marcado ainda, o palpite é direto na tabela: onde cada time termina?</p></div></section>' +
       (st.recebido ? '<p class="pp-recebido">Essa é a tabela de quem te mandou o link. Mexa à vontade para montar a sua.</p>' : '') +
@@ -305,11 +305,6 @@
       document.title = 'Série A 2027: monte a tabela · Tapa na Gaveta';
       view.innerHTML = html();
       desenhar();
-      // as outras competições, na mesma fileira do simulador: quem veio de lá tem como voltar
-      fetch('shared/competicoes.json').then((r) => r.json()).then((c) => {
-        const nav = view.querySelector('.pp-topo .comp-sel');
-        if (nav) nav.insertAdjacentHTML('beforeend', c.lista.map((x) => '<a href="#/simulador' + (x.id === 'seriea' ? '' : '/' + x.id) + '">' + T.bandeira(x.id) + esc(x.curto) + '</a>').join(''));
-      }).catch(() => { /* sem a lista: fica só a Série A 2027 */ });
       const pegar = (ev) => {
         const f = ev.target.closest('.pp-ficha');
         if (f) { armar(ev, f, +f.dataset.k); return; }

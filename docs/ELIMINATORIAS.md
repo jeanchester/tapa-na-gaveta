@@ -77,3 +77,33 @@ página `#/simulador/serieb` vira o playoff:
 - Resultados reais: a página busca o scoreboard da ESPN dos meses do playoff e casa os jogos pelo
   par mandante × visitante a partir de 5 dias antes da ida (`ferramentas/baixar_espn.py` continua
   guardando só os pontos corridos).
+
+## 6. Libertadores e Sul-Americana 2027
+
+Rotas `#/libertadores` e `#/sulamericana` (`app/abas/copa.js`), núcleo em `shared/copas-core.js`, dados em
+`dados/copas-2027.json`. As duas copas são um torneio só no aparelho (`tng.copas2027`), porque uma alimenta a
+outra: quem cai na Fase 3 da Libertadores vai para o pote 4 da Sul-Americana, e os 3ºs dos grupos da
+Libertadores jogam o playoff contra os 2ºs da Sul-Americana.
+
+- **Prévia.** Libertadores em três fases de ida e volta, já com chaves e datas; Sul-Americana com 16 confrontos
+  entre times do mesmo país. Agregado empatado vai para os pênaltis, sem gol fora. A chance de cada time chegar
+  aos grupos é conta exata, somando os caminhos.
+- **Sorteio.** Um time de cada pote por grupo, sem dois do mesmo país, com o campeão no Grupo A. Na
+  Libertadores, quem vem da prévia está livre da regra do país. O que falta da prévia é preenchido pelas
+  chances. O algoritmo volta atrás quando um grupo fica sem saída, então sempre termina.
+- **Grupos.** O sorteio já monta os 96 jogos nas seis datas. Desempate: confronto direto, saldo, gols; no lugar
+  dos cartões, a ordem dos potes.
+- **Mata-mata.** Oitavas sorteadas (1º contra 2º na Libertadores; 1º contra vencedor do playoff na
+  Sul-Americana), chave fixa dali em diante e final em jogo único.
+- **Mexeu num placar que muda o confronto?** Só caem os palpites dos jogos cujos times mudaram.
+- **Placares de verdade.** Vão à mão em `resultados`, por perna, sempre mandante primeiro:
+  `{"E1i":[1,0],"E1v":[2,2]}` (`i` ida, `v` volta), e `penaltis` com quem passou. O placar oficial trava o
+  campo para o torcedor. Ligar a ESPN (`conmebol.libertadores`) é o próximo passo, antes de 02/02/2027.
+- **Depois do sorteio oficial dos grupos (17/03/2027)**, falta decidir como fixar os grupos de verdade; hoje o
+  sorteio é sempre do torcedor.
+- **Força dos clubes.** FootballDatabase (CC BY-SA 4.0, com crédito na página). Altitude não entra: Real
+  Potosí, Bolívar e outros times de altitude ficam subestimados em casa.
+- **Escudos.** `ferramentas/escudos_copas.py`, rodado pelo workflow `escudos-hd.yml`. O Estudiantes de Mérida
+  não tem escudo na ESPN e aparece com a sigla.
+- **O que vem do regulamento de 2026** e precisa ser conferido quando sair o de 2027: regras do sorteio dos
+  grupos, critérios de desempate e mando das quartas em diante.
