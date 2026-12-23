@@ -189,7 +189,7 @@ function gerar(o) {
     else if (meta.agendada) html = '<p class="aviso-rascunho">Agendada para ' + esc(dataTxt(meta.data)) + ': até lá não aparece no Google nem na lista de análises.</p>' + html;
     const p = { caminho: 'analises/' + slug + '/', og: meta.og || 'simulador', titulo: meta.titulo, descricao: meta.descricao, data: meta.data, autor: meta.autor, lastmod: meta.atualizado || meta.data, tipo: noticia ? 'noticia' : 'analise' };
     const ld = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': noticia ? 'NewsArticle' : 'Article', headline: meta.titulo, description: meta.descricao, datePublished: meta.data, dateModified: meta.atualizado || meta.data, author: { '@type': 'Person', name: meta.autor }, publisher: { '@type': 'Organization', name: 'Tapa na Gaveta' } }).replace(/</g, '\\u003c') + '</script>';
-    let pagina = casca(p, html, volta, { href: volta + '#/simulador', rotulo: 'Simular' }).replace('</head>', '  ' + ld + '\n</head>');
+    let pagina = casca(p, html, volta, { href: volta + '#/simulador' + (noticia ? '/seriea27' : ''), rotulo: 'Simular' }).replace('</head>', '  ' + ld + '\n</head>');
     if (meta.rascunho || meta.agendada) { pagina = pagina.replace('</head>', '  <meta name="robots" content="noindex, nofollow">\n</head>'); p.semIndice = true; }
     else publicadas.push(p);
     gravar(p.caminho + 'index.html', pagina);

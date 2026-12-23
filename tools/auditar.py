@@ -211,19 +211,24 @@ def botao_do_time(pg, larg):
 
 
 def tela_inicial(pg, larg):
-    """O quadro dos 20 na ordem da tabela, inteiro na primeira tela do celular, e as ligas com jogo a fazer."""
+    """A tela inicial já é a simulação da Série A 2027, com o primeiro jogo à vista, e as seções embaixo."""
     onde = f'início {larg}px'
     if not abrir(pg, '#/', onde):
         return
-    q = pg.evaluate("""[...document.querySelectorAll('#ini-quadro a')].map(a => ({ pos: a.querySelector('.iq-pos').textContent, fundo: a.getBoundingClientRect().bottom,
-        vaza: a.querySelector('b').getBoundingClientRect().right > a.getBoundingClientRect().right + 1 ? a.textContent : '' }))""")
-    if [x['pos'] for x in q] != [f'{k}º' for k in range(1, 21)]:
-        ruim(onde, 'o quadro dos 20 não está na ordem da tabela')
-    vaza = [x['vaza'] for x in q if x['vaza']]
-    if vaza:
-        ruim(onde, f'nome de time vazando da casa: {vaza[:3]}')
-    if larg == 390 and q and q[-1]['fundo'] > 844:
-        ruim(onde, f'o quadro dos 20 termina em {q[-1]["fundo"]:.0f} px, abaixo da primeira tela')
+    q = pg.evaluate("""({ jogo: (document.querySelector('#ini-sim .jogo') || { getBoundingClientRect: () => ({ top: 9999 }) }).getBoundingClientRect().top,
+        linhas: document.querySelectorAll('#ini-sim .tbl tbody tr').length, titulo: (document.querySelector('#ini-sim h1') || {}).textContent })""")
+    if '2027' not in (q['titulo'] or '') or q['linhas'] < 20:
+        ruim(onde, f'a simulação de 2027 não apareceu: {q}')
+    if larg == 390 and q['jogo'] > 844:
+        ruim(onde, f'o primeiro jogo começa em {q["jogo"]:.0f} px, abaixo da primeira tela')
+    # uma rodada por vez: trocar de rodada troca a lista, e as seções de baixo ficam ao alcance
+    n = pg.evaluate("document.querySelectorAll('#ini-sim .jogo').length")
+    pg.evaluate("document.querySelector('#ini-sim .uma-nav .btn').click()")
+    r = pg.evaluate("[document.querySelectorAll('#ini-sim .jogo').length, document.querySelector('#ini-sim #col-jogos .sec-title h2').textContent, document.querySelector('#ini-resto').getBoundingClientRect().top + scrollY]")
+    if n != 10 or r[0] != 10 or 'Rodada 2' not in r[1]:
+        ruim(onde, f'a troca de rodada falhou: {n} jogos, depois {r}')
+    if r[2] > 3200:
+        ruim(onde, f'as seções da tela inicial começam em {r[2]:.0f} px, longe demais')
     pg.evaluate("document.querySelector('#ini-marco').scrollIntoView()")
     pg.wait_for_timeout(1200)
     if not pg.evaluate("document.querySelectorAll('#ini-ligas li').length"):
@@ -551,7 +556,7 @@ def encaixe(b):
 def paginas(pg, larg):
     """Páginas fora do simulador: topo, rodapé, textos, jogos."""
     rotas = ['#/', '#/escalacao', '#/jogos', '#/estatisticas', '#/sobre', '#/privacidade', '#/termos', '#/modelo', '#/desempate', '#/contato',
-             '#/jogos/draft', '#/jogos/milhao', '#/jogos/fast', '#/nao-existe']
+             '#/palpite', '#/palpite/serieb', '#/jogos/draft', '#/jogos/milhao', '#/jogos/fast', '#/nao-existe']
     for r in rotas:
         onde = f'{r} {larg}px'
         if abrir(pg, r, onde):

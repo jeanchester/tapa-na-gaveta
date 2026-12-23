@@ -185,7 +185,7 @@
     ['corinthians', 'do Corinthians'], ['coritiba', 'do Coritiba'], ['cruzeiro', 'do Cruzeiro'], ['flamengo', 'do Flamengo'], ['fluminense', 'do Fluminense'],
     ['gremio', 'do Grêmio'], ['internacional', 'do Internacional'], ['mirassol', 'do Mirassol'], ['palmeiras', 'do Palmeiras'], ['bragantino', 'do Bragantino'],
     ['remo', 'do Remo'], ['santos', 'do Santos'], ['sp', 'do São Paulo'], ['vasco', 'do Vasco'], ['vitoria', 'do Vitória']];
-  const DO_SIMULADOR = ['palpite', 'libertadores', 'sulamericana'];     // telas que acendem "Simulador" no menu
+  const DO_SIMULADOR = ['inicio', 'palpite', 'libertadores', 'sulamericana'];     // telas que acendem "Simulador" no menu
   const MENU = [['simulador', 'Simulador'], ['escalacao', 'Escalação'], ['jogos', 'Jogos'], ['estatisticas', 'Estatísticas']];
   const ABAS = { inicio: 1, simulador: 1, palpite: 1, libertadores: 1, sulamericana: 1, escalacao: 1, jogos: 1, estatisticas: 1, sobre: 1, privacidade: 1, termos: 1, modelo: 1, desempate: 1, contato: 1 };
   // as páginas de texto (textos/*.html) usam o mesmo módulo
@@ -215,7 +215,7 @@
   function desenharTopo() {
     const aba = parse(location.hash).parts[0];
     const nav = (cls) => '<nav class="nav ' + cls + '" aria-label="Seções">' + MENU.map(([id, nome]) =>
-      '<a href="#/' + id + '"' + (id === aba || (id === 'simulador' && DO_SIMULADOR.indexOf(aba) >= 0) ? ' aria-current="page"' : '') + (id === 'estatisticas' ? ' class="so-largo"' : '') + '>' + nome + '</a>').join('') + '</nav>';
+      '<a href="#/' + (id === 'simulador' ? 'simulador/seriea27' : id) + '"' + (id === aba || (id === 'simulador' && DO_SIMULADOR.indexOf(aba) >= 0) ? ' aria-current="page"' : '') + (id === 'estatisticas' ? ' class="so-largo"' : '') + '>' + nome + '</a>').join('') + '</nav>';
     const escuro = escuroAgora();
     $('#topo').innerHTML =
       '<div class="wrap head-row"><a class="marca" href="#/" aria-label="Tapa na Gaveta, início">' + LOGO + '</a>' +
@@ -435,7 +435,7 @@
 
   // fileira de competições das telas do simulador: primeiro o que é de 2027, depois as que têm tabela.
   // ativo: 'palpite', 'libertadores', 'sulamericana' ou o id da competição. Sem a lista na mão, ela entra depois
-  const DE_2027 = [['simulador/seriea27', 'Série A 2027', 'seriea'], ['libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'Sul-Americana', 'sulamericana']];
+  const DE_2027 = [['simulador/seriea27', 'Série A 2027', 'seriea'], ['palpite/serieb', 'Série B 2027', 'serieb'], ['libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'Sul-Americana', 'sulamericana']];
   let listaComps = null;
   function fileiraComps(ativo, comps) {
     const chip = (href, id, bd, n) => '<a href="' + href + '"' + (id === ativo || (id === 'simulador/seriea27' && /^(palpite|seriea27)$/.test(ativo)) ? ' aria-current="page"' : '') + '>' + bandeira(bd) + esc(n) + '</a>';
@@ -451,7 +451,7 @@
     return '<nav class="comp-sel" aria-label="Competição"' + (listaComps ? '' : ' data-falta') + '>' + DE_2027.map(([id, n, bd]) => chip('#/' + id, id, bd, n)).join('') + (listaComps ? ligas(listaComps) : '') + '</nav>';
   }
 
-  window.TNG = { bandeira, fileiraComps, duas, criador, cartoes, comV, VERSAO, CONTATO, contatoHtml, INSTITUCIONAL, MENU, TIMES_RODAPE, ARTIFACT, RELEASE, KEY, loadJson, saveJson, loadStr, saveStr, esc, aviso, aba, render, reportError, APPS, app, playUrl, ICON, parse, script, janela, fecharJanela, enderecoSite, urlBase, LOGO };
+  window.TNG = { carregarAba, bandeira, fileiraComps, duas, criador, cartoes, comV, VERSAO, CONTATO, contatoHtml, INSTITUCIONAL, MENU, TIMES_RODAPE, ARTIFACT, RELEASE, KEY, loadJson, saveJson, loadStr, saveStr, esc, aviso, aba, render, reportError, APPS, app, playUrl, ICON, parse, script, janela, fecharJanela, enderecoSite, urlBase, LOGO };
 
   // link de compartilhamento na raiz (site/?c=...): leva o cenário para a rota do simulador
   try {

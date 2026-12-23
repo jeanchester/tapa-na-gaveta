@@ -1626,3 +1626,11 @@ body.rolou .head { background-color: rgba(11,22,64,.8); -webkit-backdrop-filter:
   :root[data-theme="dark"] { --vidro: #0f1733; --vidro-2: #0f1733; --vidro-3: #0f1733; }
 }
 .meu-heroi .meu-acoes .link-btn { border-color: var(--line-2); }
+/* tela inicial: a simulação com uma rodada por vez, e as seções do site embaixo */
+.rodadas a[aria-current="true"] { background: var(--vidro-2); box-shadow: inset 0 -3px 0 var(--ink); }
+.uma-nav { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
+.uma-nav .btn { flex: 0 1 auto; padding: 0 12px; line-height: 1.15; }
+.uma-nav .btn:last-child { flex: 1 1 auto; }
+.uma-todas { margin: 6px 0 14px; font-size: 13px; }
+.uma-todas a { display: inline-block; padding: 8px 0; color: var(--brand-ink); font-weight: 700; }
+#ini-resto { margin-top: 28px; }

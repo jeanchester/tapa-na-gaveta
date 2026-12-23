@@ -1,4 +1,4 @@
-/* Série A 2027: palpite de posições (#/palpite). Para quem não quer chutar os
+/* Séries A e B de 2027: palpite de posições (#/palpite e #/palpite/serieb). Para quem não quer chutar os
    380 jogos (#/simulador/seriea27), o torcedor monta direto a ordem final: o quadro de 5 x 4 começa vazio (1º a 5º na primeira linha,
    16º a 20º na última) e os 20 escudos ficam num banco embaixo. Arrasta o escudo até a casa (ou toca
    no escudo e depois na casa); numa casa ocupada, quem estava volta para o banco, ou troca de lugar
@@ -9,30 +9,57 @@
   const T = window.TNG;
   const { esc, loadJson, saveJson, aviso } = T;
 
-  // os 20 clubes de 2027: os 16 que ficaram, na ordem final de 2026, e os 4 que subiram da Série B
-  // (Novorizontino e Juventude direto; Vila Nova e Fortaleza pelo playoff). A ordem desta lista é
-  // também a do código do link (cada time é uma letra de "a" a "t") e a do "completar com 2026".
-  const TIMES = [
-    ['flamengo', 'Flamengo'], ['palmeiras', 'Palmeiras'], ['cruzeiro', 'Cruzeiro'], ['fluminense', 'Fluminense'],
-    ['bahia', 'Bahia'], ['athletico', 'Athletico'], ['santos', 'Santos'], ['bragantino', 'Bragantino'],
-    ['vasco', 'Vasco'], ['atleticomg', 'Atlético-MG'], ['sp', 'São Paulo'], ['corinthians', 'Corinthians'],
-    ['coritiba', 'Coritiba'], ['vitoria', 'Vitória'], ['gremio', 'Grêmio'], ['mirassol', 'Mirassol'],
-    ['novorizontino', 'Novorizontino'], ['juventude', 'Juventude'], ['vilanova', 'Vila Nova'], ['fortaleza', 'Fortaleza'],
-  ].map(([slug, nome], k) => ({ slug, nome, k }));
-  const N = TIMES.length;
-  // o banco em ordem alfabética: não sugere ordem nenhuma
-  const BANCO = TIMES.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map((t) => t.k);
-  // vagas de 2027 ainda não divulgadas: as de partida de 2026 (CBF, dez/2025)
-  const ZONAS = [
-    { id: 'lib', nome: 'Libertadores', de: 1, ate: 4 },
-    { id: 'pre', nome: 'Pré-Libertadores', de: 5, ate: 5 },
-    { id: 'sula', nome: 'Sul-Americana', de: 6, ate: 11 },
-    { id: 'rb', nome: 'Rebaixamento', de: 17, ate: 20 },
-  ];
+  // As duas séries de 2027. A ordem de "times" é também a do código do link (cada time é uma letra de
+  // "a" a "t") e a do "completar com 2026": não mudar depois de publicada.
+  const SERIES = {
+    seriea: {
+      nome: 'Série A 2027', rota: '#/palpite', aba: 'palpite', chave: 'tng.palpite2027', arquivo: 'serie-a-2027.png',
+      frase: 'Onde cada time termina? Monte direto a classificação ou <a href="#/simulador/seriea27">simule jogo a jogo</a>.',
+      nota: 'As vagas de 2027 ainda não foram divulgadas pela CBF; as faixas seguem as de partida de 2026 e podem crescer com os campeões das copas. Novorizontino, Juventude, Vila Nova e Fortaleza subiram da Série B.',
+      // os 16 que ficaram, na ordem final de 2026, e os 4 que subiram (Novorizontino e Juventude direto; Vila Nova e Fortaleza pelo playoff)
+      times: [
+        ['flamengo', 'Flamengo'], ['palmeiras', 'Palmeiras'], ['cruzeiro', 'Cruzeiro'], ['fluminense', 'Fluminense'],
+        ['bahia', 'Bahia'], ['athletico', 'Athletico'], ['santos', 'Santos'], ['bragantino', 'Bragantino'],
+        ['vasco', 'Vasco'], ['atleticomg', 'Atlético-MG'], ['sp', 'São Paulo'], ['corinthians', 'Corinthians'],
+        ['coritiba', 'Coritiba'], ['vitoria', 'Vitória'], ['gremio', 'Grêmio'], ['mirassol', 'Mirassol'],
+        ['novorizontino', 'Novorizontino'], ['juventude', 'Juventude'], ['vilanova', 'Vila Nova'], ['fortaleza', 'Fortaleza'],
+      ],
+      // vagas de 2027 ainda não divulgadas: as de partida de 2026 (CBF, dez/2025)
+      zonas: [
+        { id: 'lib', nome: 'Libertadores', de: 1, ate: 4 }, { id: 'pre', nome: 'Pré-Libertadores', de: 5, ate: 5 },
+        { id: 'sula', nome: 'Sul-Americana', de: 6, ate: 11 }, { id: 'rb', nome: 'Rebaixamento', de: 17, ate: 20 },
+      ],
+    },
+    // sem tabela de jogos da CBF até 23/12/2026: só o palpite de posições. Quando sair, vira simulador jogo a jogo como o da Série A
+    serieb: {
+      nome: 'Série B 2027', rota: '#/palpite/serieb', aba: 'palpite/serieb', chave: 'tng.palpite2027b', arquivo: 'serie-b-2027.png',
+      frase: 'Quem sobe e quem cai? A CBF ainda não soltou os jogos, então o palpite é direto na classificação.',
+      nota: 'A Série B começa em 20 de março. O regulamento de 2027 ainda não saiu; as faixas são as de 2026: 1º e 2º sobem direto, do 3º ao 6º vão ao playoff por mais duas vagas e os quatro últimos caem. Botafogo, Internacional, Remo e Chapecoense vieram da Série A; Maringá, Ferroviária, Santa Cruz e Inter de Limeira subiram da Série C.',
+      // os 4 rebaixados e os 12 que ficaram, na ordem final de 2026, e os 4 que subiram da Série C
+      times: [
+        ['botafogo', 'Botafogo'], ['internacional', 'Internacional'], ['remo', 'Remo'], ['chapecoense', 'Chapecoense'],
+        ['criciuma', 'Criciúma'], ['atleticogo', 'Atlético-GO'], ['crb', 'CRB'], ['goias', 'Goiás'],
+        ['sport', 'Sport'], ['operario', 'Operário-PR'], ['saobernardo', 'São Bernardo'], ['botafogosp', 'Botafogo-SP'],
+        ['athleticbr', 'Athletic'], ['cuiaba', 'Cuiabá'], ['nautico', 'Náutico'], ['ceara', 'Ceará'],
+        ['maringa', 'Maringá'], ['ferroviaria', 'Ferroviária'], ['santacruz', 'Santa Cruz'], ['interlimeira', 'Inter de Limeira'],
+      ],
+      zonas: [
+        { id: 'lib', nome: 'Acesso direto', de: 1, ate: 2 }, { id: 'pre', nome: 'Playoff do acesso', de: 3, ate: 6 },
+        { id: 'rb', nome: 'Rebaixamento', de: 17, ate: 20 },
+      ],
+    },
+  };
+  const N = 20;
+  let SERIE, TIMES, BANCO, ZONAS;
+  function usar(id) {
+    SERIE = SERIES[id] || SERIES.seriea;
+    TIMES = SERIE.times.map(([slug, nome], k) => ({ slug, nome, k }));
+    BANCO = TIMES.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')).map((t) => t.k);   // ordem alfabética: não sugere nada
+    ZONAS = SERIE.zonas;
+  }
   const COLS = 5;
   const zonaDe = (pos) => ZONAS.find((z) => pos >= z.de && pos <= z.ate) || null;
   const faixaTxt = (z) => (z.de === z.ate ? z.de + 'º' : z.de + 'º a ' + z.ate + 'º');
-  const CHAVE = 'tng.palpite2027';
   const LETRAS = 'abcdefghijklmnopqrst';
   const vazio = () => new Array(N).fill(-1);
   const codificar = (v) => v.map((k) => LETRAS[k]).join('');
@@ -43,7 +70,7 @@
   }
   // salvo: { vagas: [k ou -1] } (ou { ordem } da primeira versão, sempre completa)
   function lerSalvo() {
-    const s = loadJson(CHAVE, null), v = s && (s.vagas || s.ordem);
+    const s = loadJson(SERIE.chave, null), v = s && (s.vagas || s.ordem);
     if (!Array.isArray(v) || v.length !== N) return null;
     const usados = v.filter((k) => k >= 0);
     return usados.every((k) => k < N) && new Set(usados).size === usados.length ? v.map((k) => (k >= 0 ? k : -1)) : null;
@@ -65,6 +92,11 @@
     vasco: [1.085, 0.473, 0.934], atleticomg: [1.4, 0.606, 0.918], sp: [1.2, 0.406, 0.812], corinthians: [1.248, 0.522, 0.922],
     coritiba: [1.4, 0.604, 0.98], vitoria: [1.255, 0.524, 0.922], gremio: [1.253, 0.533, 0.98], mirassol: [1.206, 0.515, 0.98],
     novorizontino: [1.153, 0.485, 0.918], juventude: [1.373, 0.572, 0.98], vilanova: [1.211, 0.497, 0.934], fortaleza: [1.4, 0.523, 0.832],
+    // Série B 2027
+    botafogo: [1, 0.5, 1], internacional: [1.12, 0.5, 1], remo: [1, 0.5, 1], chapecoense: [1.219, 0.59, 1], criciuma: [1.1, 0.533, 0.758], atleticogo: [1.286, 0.584, 0.996],
+    crb: [1.133, 0.498, 0.992], goias: [1.12, 0.5, 1], sport: [1, 0.5, 1], operario: [1.12, 0.5, 1], saobernardo: [1.133, 0.498, 0.992], botafogosp: [1, 0.5, 1],
+    athleticbr: [1.12, 0.5, 1], cuiaba: [1.004, 0.498, 0.996], nautico: [1.12, 0.5, 1], ceara: [1, 0.5, 1], maringa: [1.12, 0.5, 1], ferroviaria: [1.28, 0.557, 0.91],
+    santacruz: [1.185, 0.5, 0.973], interlimeira: [1, 0.5, 1],
   };
   // escudo em alta (os de 128 px perdem o nome no escudo de alguns clubes); sem ele, cai para o PNG
   const escudo = (t, cls) => {
@@ -74,20 +106,20 @@
   };
   const PARTILHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 
-  function salvar() { saveJson(CHAVE, { vagas: st.vagas }); }
+  function salvar() { saveJson(SERIE.chave, { vagas: st.vagas }); }
 
   // ---------------------------------------------------------------- tela
   function html() {
-    return '<section class="sim-topo pp-topo">' + T.fileiraComps('palpite') + '<div class="page-head">' +
-      '<h1>Série A 2027</h1>' +
-      '<p>Onde cada time termina? Monte direto a classificação ou <a href="#/simulador/seriea27">simule jogo a jogo</a>.</p></div></section>' +
+    return '<section class="sim-topo pp-topo">' + T.fileiraComps(SERIE.aba) + '<div class="page-head">' +
+      '<h1>' + SERIE.nome + '</h1>' +
+      '<p>' + SERIE.frase + '</p></div></section>' +
       (st.recebido ? '<p class="pp-recebido">Essa é a tabela de quem te mandou o link. Mexa à vontade para montar a sua.</p>' : '') +
       '<p class="pp-dica" id="pp-dica">Arraste cada escudo para a posição em que o time termina, ou toque no escudo e depois na casa.</p>' +
       '<div class="pp-area"><div class="pp-esq"><ol class="pp-quadro" id="pp-quadro" aria-describedby="pp-dica"></ol>' +
       '<ul class="pp-legenda">' + ZONAS.map((z) => '<li style="--zc:var(--z-' + z.id + ')"><i></i><b>' + esc(z.nome) + '</b><span>' + faixaTxt(z) + '</span></li>').join('') + '</ul>' +
       '<div class="pp-barra"><button type="button" class="btn primario" data-p="partilhar">' + PARTILHA + 'Compartilhar</button>' +
       '<button type="button" class="link-btn" data-p="recomecar">Recomeçar</button></div>' +
-      '<p class="nota">As vagas de 2027 ainda não foram divulgadas pela CBF; as faixas seguem as de partida de 2026 e podem crescer com os campeões das copas. Novorizontino, Juventude, Vila Nova e Fortaleza subiram da Série B.</p></div>' +
+      '<p class="nota">' + SERIE.nota + '</p></div>' +
       // o banco: no celular, preso no rodapé enquanto faltar time (os escudos rolam de lado e sobem
       // arrastados); no computador, uma coluna ao lado do quadro
       '<div class="pp-bandeja" id="pp-bandeja"><div class="pp-banco-topo"><b id="pp-faltam"></b><button type="button" class="link-btn" data-p="completar">Completar com a de 2026</button></div>' +
@@ -243,7 +275,7 @@
       const S = window.TNGCompartilhar, times = st.vagas.map((k) => TIMES[k]);
       return Promise.all([S.fontes()].concat(times.map((t) => S.imagem('midia/escudos/hd/' + t.slug + '.webp')))).then((res) => {
         const escudos = res.slice(1), W = 1080, H = 1350, c = S.canvas(W, H), ctx = c.getContext('2d');
-        S.moldura(ctx, W, H, 'Minha Série A 2027', 'Onde cada time termina, no meu palpite', 'Faça a sua em');
+        S.moldura(ctx, W, H, 'Minha ' + SERIE.nome, 'Onde cada time termina, no meu palpite', 'Faça a sua em');
         const x0 = 64, gap = 14, cw = (W - 2 * x0 - (COLS - 1) * gap) / COLS, ch = 196, y0 = 316;
         const caixa = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
         times.forEach((t, k) => {
@@ -286,23 +318,25 @@
   function partilhar() {
     const f = faltam();
     if (f) { aviso(f === 1 ? 'Falta 1 time no quadro' : 'Faltam ' + f + ' times no quadro'); return; }
-    const url = T.urlBase() + '#/palpite?o=' + codificar(st.vagas);
+    // no site publicado, o endereço curto traz a prévia certa no WhatsApp (e leva os parâmetros junto)
+    const url = (T.RELEASE && !T.ARTIFACT ? T.urlBase().replace(/index\.html$/, '') + (SERIE.aba === 'palpite' ? 'palpite/' : 'serie-b-2027/') : T.urlBase() + SERIE.rota) + '?o=' + codificar(st.vagas);
     const t = TIMES[st.vagas[0]], r = st.vagas.slice(16).map((k) => TIMES[k].nome);
-    const texto = 'Meu palpite para a Série A 2027: ' + t.nome + ' campeão e ' + r.slice(0, 3).join(', ') + ' e ' + r[3] + ' caindo. Monte o seu:';
-    imagem().then((c) => window.TNGCompartilhar.enviar(c, 'serie-a-2027.png', texto, url))
+    const texto = 'Meu palpite para a ' + SERIE.nome + ': ' + t.nome + ' campeão e ' + r.slice(0, 3).join(', ') + ' e ' + r[3] + ' caindo. Monte o seu:';
+    imagem().then((c) => window.TNGCompartilhar.enviar(c, SERIE.arquivo, texto, url))
       .catch((e) => { T.reportError(e, 'palpite-imagem'); aviso('Não consegui gerar a imagem'); });
   }
 
   // ---------------------------------------------------------------- aba
   T.aba('palpite', {
-    titulo: 'Série A 2027: monte a tabela',
+    titulo: 'Brasileirão 2027: monte a tabela',
     descricao: 'Coloque os 20 times da Série A 2027 na posição em que você acha que cada um termina e mande a imagem para o grupo.',
     render(view, params, ctx) {
+      usar(params && params[0]);
       st.view = view; st.sel = null; arr = null;
       const doLink = decodificar(ctx && ctx.o);
       st.recebido = !!doLink;
       st.vagas = doLink || lerSalvo() || vazio();
-      document.title = 'Série A 2027: monte a tabela · Tapa na Gaveta';
+      document.title = SERIE.nome + ': monte a tabela · Tapa na Gaveta';
       view.innerHTML = html();
       desenhar();
       const pegar = (ev) => {
