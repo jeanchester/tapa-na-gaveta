@@ -409,6 +409,9 @@ def main():
             if (alvo and c['id'] != alvo) or (not alvo and c['id'] == 'seriea'):   # a Série A tem passo próprio
                 continue
             try:
+                if c.get('tabela_fixa'):
+                    atualizar_fixa(c)
+                    continue
                 baixar_liga(c['espn'], c['temporada'], c['dados'], list(meses_de(*c['meses'])), extras=c['id'] == 'seriea', comp=c)
             except Exception as e:  # noqa: BLE001
                 falhas += 1
@@ -419,6 +422,36 @@ def main():
     ano = int(sys.argv[1]) if len(sys.argv) > 1 else datetime.date.today().year
     saida = sys.argv[2] if len(sys.argv) > 2 else os.path.join('dados', f'brasileirao-{ano}.json')
     baixar_liga('bra.1', ano, saida, [(ano, m) for m in range(1, 13)], extras=True)
+
+
+def atualizar_fixa(c):
+    """Competição com a tabela da CBF no repositório: a ESPN só troca data, situação e placar de cada
+    confronto (mandante, visitante). Nenhum jogo entra ou sai, e a rodada continua a da CBF."""
+    with open(c['dados'], encoding='utf-8') as f:
+        d = json.load(f)
+    por = {(j['mandante'], j['visitante']): j for j in d['jogos']}
+    peso = {'STATUS_FULL_TIME': 3, 'STATUS_POSTPONED': 1}
+    vistos, antes = {}, json.dumps(d['jogos'])
+    for a_mes, mes in meses_de(*c['meses']):
+        sb = baixar(f'{BASE}/site/v2/sports/soccer/{c["espn"]}/scoreboard?dates={a_mes}{mes:02d}&limit=300')
+        for ev in sb.get('events', []):
+            k = ev['competitions'][0]
+            casa = next(x for x in k['competitors'] if x['homeAway'] == 'home')
+            fora = next(x for x in k['competitors'] if x['homeAway'] == 'away')
+            par, status = (casa['team']['id'], fora['team']['id']), k['status']['type']['name']
+            if par not in por or peso.get(status, 2) < vistos.get(par, 0):
+                continue
+            vistos[par] = peso.get(status, 2)
+            fim = status == 'STATUS_FULL_TIME'
+            j = por[par]
+            j.pop('ate', None)
+            j.update(id=ev['id'], data=ev['date'], horario_definido=k.get('timeValid', True), status=status,
+                     gols_mandante=int(casa['score']) if fim else None, gols_visitante=int(fora['score']) if fim else None)
+    d['jogos'].sort(key=lambda j: j['data'])
+    if json.dumps(d['jogos']) != antes:
+        d['baixado_em'] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+        gravar(c['dados'], d)
+    print(f'{c["id"]}: {len(vistos)} de {len(por)} jogos encontrados na ESPN')
 
 
 def baixar_liga(LIGA, ano, saida, meses, extras=False, comp=None):

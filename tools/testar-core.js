@@ -450,6 +450,21 @@ grupo('xG baixado (dados/xg-*.json, quando existe)', () => {
   });
 });
 
+grupo('Série A 2027: tabela da CBF', () => {
+  const d = atual('brasileirao-2027.json'), R = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/regras-brasileirao-2027.json'), 'utf8'));
+  const LL = C.preparar(d, R), r = {}, pares = {};
+  d.jogos.forEach((j) => { (r[j.rodada] = r[j.rodada] || []).push(j); pares[j.mandante + '>' + j.visitante] = j.rodada; });
+  ok(LL.n === 20 && d.jogos.length === 380 && Object.keys(pares).length === 380, '20 clubes e 380 confrontos diferentes');
+  ok(Object.keys(r).length === 38 && Object.values(r).every((js) => js.length === 10 && new Set([].concat(...js.map((j) => [j.mandante, j.visitante]))).size === 20), '38 rodadas, cada clube uma vez em cada');
+  ok(d.jogos.every((j) => Math.abs(pares[j.visitante + '>' + j.mandante] - j.rodada) === 19), 'o returno repete o turno com o mando trocado');
+  ok(LL.rodadasConfiaveis && d.times.every((t) => t.elo && t.escudo), 'rodadas confiáveis, força de partida e escudo de todos');
+  const E = require('../shared/espn.js'), j0 = d.jogos.find((j) => j.status === 'STATUS_SCHEDULED');
+  if (j0) {
+    const m = E.mesclar(d, [Object.assign({}, j0, { id: '1', data: '2027-12-20T20:00Z', horario_definido: true, rodada: undefined, ate: undefined })]);
+    ok(m.jogos.length === 380 && m.jogos.find((j) => j.id === '1').rodada === j0.rodada, 'jogo remarcado pela ESPN mantém a rodada da CBF');
+  }
+});
+
 grupo('dados atuais (o que o robô baixou por último)', () => {
   // só o que vale em qualquer momento da temporada; a classificação da ESPN às vezes demora a contar
   // o jogo que acabou de terminar: time com menos jogos na ESPN do que no placar é atraso dela, não erro

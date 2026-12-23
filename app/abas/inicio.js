@@ -89,8 +89,7 @@
       view.innerHTML =
         '<section class="sim-topo ini-topo"><div class="page-head">' +
         '<h1>A tabela do jeito que você acha que vai terminar</h1>' +
-        // enquanto a Série A 2027 não tem calendário, o palpite dela é a porta de entrada
-        '<div class="ini-cta"><a class="btn primario" href="#/palpite">Montar a Série A 2027' + SETA + '</a><a class="link-btn claro" href="#/libertadores">Sortear a Libertadores</a></div></div></section>' +
+        '<div class="ini-cta"><a class="btn primario" href="#/simulador/seriea27">Simular a Série A 2027' + SETA + '</a><a class="link-btn claro" href="#/libertadores">Sortear a Libertadores</a></div></div></section>' +
         '<div class="ini-corpo"><section><div class="sec-title"><h2 id="ini-quadro-t">Escolha o seu time</h2><small>toque no seu time</small></div>' +
         '<ol class="ini-quadro" id="ini-quadro">' + T.TIMES_RODAPE.map(([slug]) => casa(slug, 0, '')).join('') + '</ol><div class="legenda" id="ini-legenda"></div></section>' +
         '<section class="ini-ligas" id="ini-ligas" hidden><div class="sec-title"><h2>Onde tem jogo para simular</h2></div><ul></ul></section></div>' +

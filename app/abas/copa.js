@@ -460,12 +460,12 @@
       return { c, x, im, S };
     });
   }
-  // escudo na placa branca; sem o arquivo, a sigla na placa
+  // escudo solto, com o contorno das outras imagens; sem o arquivo, a sigla numa placa
   function placa(b, t, px, py, l, apaga) {
     const x = b.x;
     x.save();
     if (apaga) x.globalAlpha = 0.32;
-    if (t && b.im[t]) { x.fillStyle = '#fff'; x.beginPath(); if (x.roundRect) x.roundRect(px, py, l, l, l * 0.16); else x.rect(px, py, l, l); x.fill(); const m = l * 0.09; x.drawImage(b.im[t], px + m, py + m, l - 2 * m, l - 2 * m); }
+    if (t && b.im[t]) { const m = l * 0.09; b.S.escudoPlaca(x, b.im[t], px + m, py + m, l - 2 * m); }
     else {
       x.fillStyle = t ? '#fff' : 'rgba(255,255,255,.1)'; x.fillRect(px, py, l, l);
       if (t) { x.fillStyle = '#0b1640'; x.textAlign = 'center'; x.font = '800 ' + Math.round(l * 0.34) + 'px Archivo'; x.fillText(time(t).sigla, px + l / 2, py + l * 0.62); }

@@ -427,7 +427,7 @@
     sula: '<rect width="20" height="14" fill="#0f4fa8"/><path d="M0 14 20 0v14z" fill="#e9edf5"/><circle cx="6" cy="4.6" r="1.7" fill="#e9edf5"/>',
     europa: '<rect width="20" height="14" fill="#1a3a9c"/>' + Array.from({ length: 12 }, (_, k) => '<circle cx="' + (10 + 4.2 * Math.cos(k * Math.PI / 6)).toFixed(2) + '" cy="' + (7 + 4.2 * Math.sin(k * Math.PI / 6)).toFixed(2) + '" r=".75" fill="#ffd23f"/>').join('')
   };
-  const PAIS = { seriea: 'brasil', serieb: 'brasil', premier: 'inglaterra', laliga: 'espanha', italiano: 'italia', bundesliga: 'alemanha', frances: 'franca', champions: 'europa', libertadores: 'liberta', sulamericana: 'sula' };
+  const PAIS = { seriea: 'brasil', seriea27: 'brasil', serieb: 'brasil', premier: 'inglaterra', laliga: 'espanha', italiano: 'italia', bundesliga: 'alemanha', frances: 'franca', champions: 'europa', libertadores: 'liberta', sulamericana: 'sula' };
   function bandeira(id) {
     const b = BANDEIRAS[PAIS[id]];
     return b ? '<svg class="bdr" viewBox="0 0 20 14" aria-hidden="true" focusable="false">' + b + '</svg>' : '';
@@ -435,11 +435,11 @@
 
   // fileira de competições das telas do simulador: primeiro o que é de 2027, depois as que têm tabela.
   // ativo: 'palpite', 'libertadores', 'sulamericana' ou o id da competição. Sem a lista na mão, ela entra depois
-  const DE_2027 = [['palpite', 'Série A 2027', 'seriea'], ['libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'Sul-Americana', 'sulamericana']];
+  const DE_2027 = [['simulador/seriea27', 'Série A 2027', 'seriea'], ['libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'Sul-Americana', 'sulamericana']];
   let listaComps = null;
   function fileiraComps(ativo, comps) {
-    const chip = (href, id, bd, n) => '<a href="' + href + '"' + (id === ativo ? ' aria-current="page"' : '') + '>' + bandeira(bd) + esc(n) + '</a>';
-    const ligas = (cs) => cs.map((c) => chip('#/simulador' + (c.id === 'seriea' ? '' : '/' + c.id), c.id, c.id, c.curto)).join('');
+    const chip = (href, id, bd, n) => '<a href="' + href + '"' + (id === ativo || (id === 'simulador/seriea27' && /^(palpite|seriea27)$/.test(ativo)) ? ' aria-current="page"' : '') + '>' + bandeira(bd) + esc(n) + '</a>';
+    const ligas = (cs) => cs.filter((c) => c.id !== 'seriea27').map((c) => chip('#/simulador' + (c.id === 'seriea' ? '' : '/' + c.id), c.id, c.id, c.curto)).join('');
     if (comps) listaComps = comps;
     else if (!listaComps) {
       fetch('shared/competicoes.json').then((r) => r.json()).then((c) => {

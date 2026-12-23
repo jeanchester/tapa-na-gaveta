@@ -153,12 +153,24 @@
     ctx.fillText(s, x, y);
   }
 
-  // escudo numa placa branca de cantos arredondados: legível no fundo azul-noite das imagens
+  // escudo solto no azul-noite, sem placa: um contorno claro fino separa os que têm preto.
+  // O recorte com contorno fica guardado por imagem e tamanho (o vídeo desenha a cada quadro)
+  const recortes = new Map();
   function escudoPlaca(ctx, img, x, y, s) {
-    const pad = Math.round(s * 0.14), r = Math.round(s * 0.24), X = x - pad, Y = y - pad, W = s + 2 * pad;
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.moveTo(X + r, Y); ctx.arcTo(X + W, Y, X + W, Y + W, r); ctx.arcTo(X + W, Y + W, X, Y + W, r); ctx.arcTo(X, Y + W, X, Y, r); ctx.arcTo(X, Y, X + W, Y, r); ctx.closePath(); ctx.fill();
-    if (img) ctx.drawImage(img, x, y, s, s);
+    if (!img || !img.width) return;
+    const t = Math.round(s * 1.2), f = Math.ceil(t * 0.12), k = img.src + '|' + t;
+    let c = recortes.get(k);
+    if (!c) {
+      c = document.createElement('canvas'); c.width = c.height = t + 2 * f;
+      const g = c.getContext('2d'), r = Math.min(t / img.width, t / img.height), w = img.width * r, h = img.height * r;
+      const p = () => g.drawImage(img, f + (t - w) / 2, f + (t - h) / 2, w, h);
+      g.imageSmoothingQuality = 'high';
+      g.shadowColor = '#fff'; g.shadowBlur = Math.max(1.5, t * 0.022); p(); p();
+      g.shadowColor = 'transparent'; p();
+      if (recortes.size > 400) recortes.clear();
+      recortes.set(k, c);
+    }
+    ctx.drawImage(c, x + s / 2 - t / 2 - f, y + s / 2 - t / 2 - f);
   }
 
   // várias imagens de uma vez: o menu de compartilhar do celular leva todas juntas;

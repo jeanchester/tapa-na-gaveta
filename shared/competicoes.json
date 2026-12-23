@@ -1,5 +1,5 @@
 {
-  "observacao": "Competições do simulador. 'id' vai na rota (#/simulador/<id>/<time>); a Série A é a padrão e não aparece na rota. 'meses' é o intervalo que o ferramentas/baixar_espn.py percorre na ESPN. 'fase_de_liga': só os times da tabela e no máximo 'max_jogos' jogos por time (a Champions tem qualificatórias antes e mata-mata depois). 'elo': guarda a força de cada time (ClubElo) para o modelo, porque cada time só joga 8 vezes. 'xg': xG de cada jogo encerrado (ferramentas/baixar_xg.py), para a classificação por pontos esperados.",
+  "observacao": "Competições do simulador. 'id' vai na rota (#/simulador/<id>/<time>); a Série A é a padrão e não aparece na rota. 'meses' é o intervalo que o ferramentas/baixar_espn.py percorre na ESPN. 'fase_de_liga': só os times da tabela e no máximo 'max_jogos' jogos por time (a Champions tem qualificatórias antes e mata-mata depois). 'elo': guarda a força de cada time (ClubElo) para o modelo, porque cada time só joga 8 vezes. 'xg': xG de cada jogo encerrado (ferramentas/baixar_xg.py), para a classificação por pontos esperados. 'estreia': antes dessa data a competição não aparece nas Estatísticas. 'tabela_fixa': os jogos e as rodadas são os da CBF; o robô só atualiza datas e placares.",
   "lista": [
     {
       "id": "seriea",
@@ -17,6 +17,25 @@
       "pais": "brasil",
       "jogadores": "dados/estatisticas-jogadores.json",
       "xg": "dados/xg-seriea-2026.json"
+    },
+    {
+      "id": "seriea27",
+      "espn": "bra.1",
+      "temporada": 2027,
+      "meses": [
+        "2027-01",
+        "2027-12"
+      ],
+      "nome": "Brasileirão Série A",
+      "curto": "Série A 2027",
+      "rotulo": "Brasileirão 2027",
+      "dados": "dados/brasileirao-2027.json",
+      "regras": "shared/regras-brasileirao-2027.json",
+      "pais": "brasil",
+      "jogadores": "dados/estatisticas-jogadores-2027.json",
+      "xg": "dados/xg-seriea-2027.json",
+      "estreia": "2027-01-29",
+      "tabela_fixa": true
     },
     {
       "id": "serieb",

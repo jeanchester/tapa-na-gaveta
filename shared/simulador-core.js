@@ -40,7 +40,7 @@
       return {
         id: String(j.id), data: j.data, status: j.status, h: idx[j.mandante], a: idx[j.visitante],
         gh: feito ? +j.gols_mandante : null, ga: feito ? +j.gols_visitante : null, feito,
-        horario: j.horario_definido !== false,
+        horario: j.horario_definido !== false, ate: j.ate || null, oficial: j.rodada || null,
       };
     }).sort((x, y) => (x.data < y.data ? -1 : x.data > y.data ? 1 : x.h - y.h));
     const n = times.length;
@@ -88,7 +88,7 @@
     L.jogos.forEach((j) => {
       if (j.feito) { j.rodada = null; return; }
       const r1 = feitos[j.h] + (++prox[j.h]), r2 = feitos[j.a] + (++prox[j.a]);
-      j.rodada = Math.max(r1, r2);
+      j.rodada = j.oficial || Math.max(r1, r2);           // tabela da CBF no retrato: a rodada é a dela
       j.atrasado = j.rodada < maioria || (j.rodada === maioria && !(Date.parse(j.data) - ultimo <= 3 * 864e5));
     });
     // conferência: nenhuma rodada futura pode ter o mesmo time duas vezes

@@ -1,5 +1,5 @@
-/* Série A 2027: palpite de posições (#/palpite). Sem calendário e com 380 jogos pela frente, o
-   torcedor monta direto a ordem final: o quadro de 5 x 4 começa vazio (1º a 5º na primeira linha,
+/* Série A 2027: palpite de posições (#/palpite). Para quem não quer chutar os
+   380 jogos (#/simulador/seriea27), o torcedor monta direto a ordem final: o quadro de 5 x 4 começa vazio (1º a 5º na primeira linha,
    16º a 20º na última) e os 20 escudos ficam num banco embaixo. Arrasta o escudo até a casa (ou toca
    no escudo e depois na casa); numa casa ocupada, quem estava volta para o banco, ou troca de lugar
    se o escudo arrastado já estava no quadro. As faixas (Libertadores, pré, Sul-Americana,
@@ -80,7 +80,7 @@
   function html() {
     return '<section class="sim-topo pp-topo">' + T.fileiraComps('palpite') + '<div class="page-head">' +
       '<h1>Série A 2027</h1>' +
-      '<p>Sem jogo marcado ainda, o palpite é direto na tabela: onde cada time termina?</p></div></section>' +
+      '<p>Onde cada time termina? Monte direto a classificação ou <a href="#/simulador/seriea27">simule jogo a jogo</a>.</p></div></section>' +
       (st.recebido ? '<p class="pp-recebido">Essa é a tabela de quem te mandou o link. Mexa à vontade para montar a sua.</p>' : '') +
       '<p class="pp-dica" id="pp-dica">Arraste cada escudo para a posição em que o time termina, ou toque no escudo e depois na casa.</p>' +
       '<div class="pp-area"><div class="pp-esq"><ol class="pp-quadro" id="pp-quadro" aria-describedby="pp-dica"></ol>' +
