@@ -2,6 +2,8 @@
    Regras em milhao-core.js; aqui só telas, tempo, sons e o que fica salvo (tng.milhao.*). */
 (function () {
   'use strict';
+  // escudos com o nome do clube escrito: na pergunta entra a versão sem o nome (jogos/milhao/escudos/)
+  const SEM_NOME = /^(novorizontino|juventude|vilanova|fortaleza|ceara|londrina|cuiaba|goias|operario)$/;
   const M = window.MilhaoCore;
   const $ = (s, el) => (el || document).querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -136,7 +138,7 @@
       '<section class="mesa"><div class="topo"><div class="degrau"><span>Pergunta ' + (st.i + 1) + ' de 16</span><b>Valendo ' + M.moeda(M.PREMIOS[st.i]) + '</b></div>' +
       '<div class="relogio" id="relogio" role="timer" aria-label="Tempo restante"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><circle class="anda" cx="20" cy="20" r="18"/></svg><b>' + Math.ceil(st.tempo) + '</b></div></div>' +
       '<div class="trilha" aria-hidden="true">' + M.PREMIOS.map((v, k) => '<i class="' + (k < st.i ? 'feita' : k === st.i ? 'atual' : '') + '"></i>').join('') + '</div>' +
-      '<div class="pergunta">' + (p.tipo === 'escudo' ? '<img class="escudo" src="../../midia/escudos/' + esc(p.escudo) + '.png" alt="Escudo">' : '') + '<h1>' + esc(p.pergunta) + '</h1></div>' +
+      '<div class="pergunta">' + (p.tipo === 'escudo' ? '<img class="escudo" src="' + (SEM_NOME.test(p.escudo) ? 'escudos/' : '../../midia/escudos/') + esc(p.escudo) + '.png" alt="Escudo">' : '') + '<h1>' + esc(p.pergunta) + '</h1></div>' +
       '<ol class="alternativas">' + p.alternativas.map((a, k) => {
         let cls = '';
         if (st.eliminadas.indexOf(k) >= 0) cls = 'fora';
