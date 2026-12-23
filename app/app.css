@@ -1564,3 +1564,34 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
 @media (max-width: 359px) { .cp-campeao { gap: 12px; } .cp-campeao img.crest { width: 60px; height: 60px; } .cp-campeao b { font-size: 21px; overflow-wrap: anywhere; } .mm { padding-left: 8px; padding-right: 8px; } input.gol { width: 32px; } .mm-col i { width: 32px; } .mm-l { gap: 6px; } .mm-c { width: 40px; } .mm-col { margin-right: 46px; } }
 /* link dentro da frase do topo (fundo azul-noite nos dois temas) */
 .sim-topo .page-head p a { color: inherit; text-underline-offset: 3px; }
+
+/* ===================================================================== vidro claro
+   O azul-noite numa versão clara: o fundo da área de trabalho ganha o tom e o desenho do campo, e a
+   classificação, o cartão do time e o seletor de rodadas são vidro translúcido por cima dele. */
+:root {
+  --ink-3: #56617f; --bg: #dce5fb; --line: #cbd6f0; --surface-2: #cfdaf5; --input-bg: #e9effd;
+  --vidro: rgba(255,255,255,.52); --vidro-fio: rgba(255,255,255,.85); --vidro-linha: rgba(11,22,64,.09);
+  --vidro-sombra: 0 10px 30px rgba(24,48,130,.14); --campo-a: #b4c8fb; --campo-b: #c6d5fc; --campo-l: rgba(255,255,255,.75);
+}
+:root[data-theme="dark"] { --bg: #0a1230; --line: #1f2a4b; --surface-2: #18213f; --input-bg: #070c22; --vidro: rgba(120,146,235,.13); --vidro-fio: rgba(190,205,255,.2); --vidro-linha: rgba(200,212,255,.1); --vidro-sombra: 0 10px 30px rgba(0,0,0,.35); --campo-a: #1b2f78; --campo-b: #14235a; --campo-l: rgba(140,165,255,.16); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0a1230; --line: #1f2a4b; --surface-2: #18213f; --input-bg: #070c22; --vidro: rgba(120,146,235,.13); --vidro-fio: rgba(190,205,255,.2); --vidro-linha: rgba(200,212,255,.1); --vidro-sombra: 0 10px 30px rgba(0,0,0,.35); --campo-a: #1b2f78; --campo-b: #14235a; --campo-l: rgba(140,165,255,.16); } }
+/* o campo atrás do vidro: dois discos chapados e as linhas do meio-campo, parados enquanto a página rola */
+body:has(.sim-cols)::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(circle at 50% 62%, transparent 118px, var(--campo-l) 119px 121px, transparent 122px),
+  linear-gradient(var(--campo-l), var(--campo-l)) 0 62% / 100% 2px no-repeat,
+  radial-gradient(circle at 96% 48%, var(--campo-a) 169px, transparent 170px),
+  radial-gradient(circle at 4% 88%, var(--campo-b) 209px, transparent 210px); }
+body:has(.sim-cols) { background: transparent; }
+html:has(.sim-cols) { background: var(--bg); }
+.sim-cols #painel-tabela .tbl-box, .sim-cols #painel-chances .tbl-box, .rodadas, .meu-heroi {
+  background: var(--vidro); border: 1px solid var(--vidro-fio);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 var(--vidro-fio), var(--vidro-sombra); }
+.sim-cols :is(#painel-tabela, #painel-chances) .tbl-box :is(td, th) { border-color: var(--vidro-linha); }
+.rodadas a { border-color: var(--vidro-linha); }
+.meu-heroi, .meu-heroi .link-btn, .meu-heroi .mh-sair, .meu-heroi #meu-resumo, .meu-heroi #meu-resumo * { color: var(--ink); }
+.meu-heroi dt { color: var(--ink-2); }
+.meu-heroi .forma i.E { background: var(--ink-3); }
+.meu-heroi .rs-placa img.crest { filter: drop-shadow(0 2px 5px rgba(11,22,64,.22)); }
+@media (prefers-reduced-transparency: reduce) { .sim-cols .tbl-box, .rodadas, .meu-heroi { background: var(--surface) !important; } }
+.meu-heroi .meu-acoes .link-btn { border-color: var(--line-2); }

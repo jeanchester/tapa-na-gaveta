@@ -42,6 +42,9 @@ linha, mandar a imagem no grupo.
 - **Dourado só em duas coisas:** a ação principal da tela (uma por tela) e o que o torcedor escolheu
   (placar, time). Trocar de visão é neutro: competição em branco sobre o azul, Pontos/xG e
   Lista/Cartões num trilho cinza com a opção ativa em relevo (`--thumb`).
+- **Vidro claro (22/12/2026, pedido do Jean).** O topo é azul-noite; a área de trabalho é a versão clara dele
+  (`--bg`) com o campo desenhado atrás. Vidro translúcido (`--vidro`) só na classificação, no cartão do time e no
+  seletor de rodadas. Jogos e campos de placar continuam em fundo sólido, para ler e tocar sem esforço.
 - **Lista é fio, não cartão.** Jogos da rodada numa folha só, ligas e seções da tela inicial em linhas.
   Cartão fica para o que é uma peça sozinha (tabela, confronto, time do torcedor).
 - **A zona é uma faixa contínua** colada na borda da tabela, com o fio mais forte onde ela muda. A mesma
