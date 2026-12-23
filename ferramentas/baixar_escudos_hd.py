@@ -84,13 +84,6 @@ def avulsos():
     if not faltam:
         return achados
     fixos = {'interlimeira': '18963', 'ferroviaria': '18126'}
-    for i in ('17715', '21797'):                    # Maringá: a ESPN às vezes não tem o escudo do time principal
-        try:
-            baixar(f'https://a.espncdn.com/i/teamlogos/soccer/500/{i}.png')
-            fixos['maringa'] = i
-            break
-        except Exception as e:  # noqa: BLE001
-            print('maringa', i, e)
     achados.update({k: f'https://a.espncdn.com/i/teamlogos/soccer/500/{i}.png' for k, i in fixos.items() if k in faltam})
     limpo = lambda t: ''.join(c for c in unicodedata.normalize('NFD', t or '') if unicodedata.category(c) != 'Mn').lower().strip()
 
@@ -124,6 +117,19 @@ def avulsos():
                 for v in x:
                     varrer(v)
         varrer(json.loads(txt))
+    # o Maringá não tem escudo na ESPN: a imagem do verbete do clube na Wikipédia
+    if 'maringa' in faltam and 'maringa' not in achados:
+        for lang, t in (('pt', 'Maringá Futebol Clube'), ('en', 'Maringá Futebol Clube'), ('en', 'Maringá FC'), ('es', 'Maringá Futebol Clube')):
+            try:
+                d = json.loads(pega(f'https://{lang}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages|images&imlimit=50&piprop=thumbnail|name&pithumbsize=500&pilicense=any&titles=' + quote(t)))
+                p = list(d['query']['pages'].values())[0]
+                print('wikipedia', lang, p.get('pageimage'), [x['title'] for x in p.get('images', [])][:12])
+                nome = limpo(p.get('pageimage') or '')
+                if 'maring' in nome and p.get('thumbnail'):
+                    achados['maringa'] = p['thumbnail']['source']
+                    break
+            except Exception as e:  # noqa: BLE001
+                print('wikipedia não veio:', lang, e)
     for s, ns in faltam.items():
         if s in achados:
             continue
