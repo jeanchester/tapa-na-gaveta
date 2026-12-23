@@ -1,4 +1,5 @@
 // Análises: textos escritos pelo grupo, com quadros de dados que se atualizam sozinhos a cada build.
+//   analises/noticias/<AAAA-MM-DD-slug>.md  →  analises/noticias/<...>/  (docs/NOTICIAS.md; quadros de 2027)
 //   analises/<slug>.md  →  analises/<slug>/index.html   (e a lista em analises/index.html)
 // O texto é Markdown simples (veja analises/LEIA-ME.md). Os quadros entram com uma linha {{...}}:
 //   {{tabela 15-20}}          classificação de hoje, do 15º ao 20º (zonas com a regra da Copa do Brasil)
@@ -43,11 +44,21 @@ function gerar(o) {
   const { raiz, gravar, casca, esc } = o;
   const pasta = path.join(raiz, 'analises');
   if (!fs.existsSync(pasta)) return [];
+  const pNot = path.join(pasta, 'noticias');
+  const nots = fs.existsSync(pNot) ? fs.readdirSync(pNot).filter((f) => /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(f)).sort().map((f) => 'noticias/' + f) : [];
   const arqs = fs.readdirSync(pasta).filter((f) => f.endsWith('.md') && !/^LEIA-ME/i.test(f)).sort();
-  if (!arqs.length) return [];
+  if (!arqs.length && !nots.length) return [];
+  const fData = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'long', year: 'numeric' });
+  const dataTxt = (iso) => fData.format(new Date(iso + 'T12:00:00-03:00'));
 
-  const liga = JSON.parse(fs.readFileSync(path.join(raiz, 'dados/brasileirao-2026.json'), 'utf8'));
-  const regras = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/regras-brasileirao-2026.json'), 'utf8'));
+  // os quadros de uma temporada (as análises de 2026 e as notícias de 2027 convivem)
+  const contextos = {};
+  const contexto = (ano) => contextos[ano] || (contextos[ano] = montar(ano));
+  function montar(ano) {
+  const liga = JSON.parse(fs.readFileSync(path.join(raiz, 'dados/brasileirao-' + ano + '.json'), 'utf8'));
+  const regras = JSON.parse(fs.readFileSync(path.join(raiz, 'shared/regras-brasileirao-' + ano + '.json'), 'utf8'));
+  const app = ano === '2026' ? 'simulador/' : 'simulador/seriea27/';                       // rota do simulador (#/...)
+  const pag = (slug) => (ano === '2026' ? 'simulador/' + slug + '/' : '#/' + app + slug);   // página do time
   const L = C.preparar(liga, regras);
   const M = C.modelo(L, C.PARAMS_PADRAO);
   const tab = C.tabela(L, {});
@@ -60,11 +71,9 @@ function gerar(o) {
   const posDe = []; tab.forEach((x, k) => { posDe[x.i] = k + 1; });
   const pct = (p) => (p <= 0 ? '0%' : p >= 1 ? '100%' : p < 0.005 ? '<1%' : p > 0.995 ? '>99%' : Math.round(p * 100) + '%');
   const quando = new Date(liga.baixado_em.length <= 19 ? liga.baixado_em + '-03:00' : liga.baixado_em);
-  const fData = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'long', year: 'numeric' });
   const fHora = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
   const fJogo = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', day: '2-digit', month: '2-digit' });
   const dataDados = fData.format(quando) + ', às ' + fHora.format(quando).replace(':', 'h');
-  const dataTxt = (iso) => fData.format(new Date(iso + 'T12:00:00-03:00'));
 
   // rodada dos jogos já disputados: o k-ésimo jogo feito de cada time (pela data) é a rodada k;
   // no jogo, vale a maior das duas (o adiado de um time entra na rodada a que pertence)
@@ -74,7 +83,7 @@ function gerar(o) {
       .forEach((j) => { rodadaFeita[j.id] = Math.max(++cont[j.h], ++cont[j.a]); }); }
   function quadros(volta) {
     const escudo = (i, t) => L.times[i].escudo ? '<img class="crest" src="' + volta + 'midia/escudos/' + esc(L.times[i].escudo) + '.png" alt="" width="' + t + '" height="' + t + '" loading="lazy">' : '';
-    const link = (i) => '<a href="' + volta + 'simulador/' + L.times[i].slug + '/">' + esc(nome(i)) + '</a>';
+    const link = (i) => '<a href="' + volta + pag(L.times[i].slug) + '">' + esc(nome(i)) + '</a>';
     const nota = fim ? 'O campeonato terminou: os quadros mostram o resultado final, com dados de ' + esc(dataDados) + '.'
       : 'Dados de ' + esc(dataDados) + ', atualizados a cada rodada. Chances em ' + N_SIM.toLocaleString('pt-BR') + ' simulações do <a href="' + volta + 'como-funciona/">modelo do Tapa na Gaveta</a>.';
     return {
@@ -97,7 +106,7 @@ function gerar(o) {
         const v = (c) => (z === 'libertadores' ? (c.lib || 0) + (c.pre || 0) : c[z] || 0);
         const lista = ch.filter((c) => v(c) >= 0.005).sort((a, b) => v(b) - v(a));
         return '<div class="tabela-rola"><table class="tab"><caption>Chance de ' + esc(ZNOME[z]) + '</caption><tbody>' +
-          lista.map((c) => '<tr><td class="esq">' + escudo(c.i, 20) + link(c.i) + ' <small>(' + posDe[c.i] + 'º)</small></td><td class="barra-td"><span class="barra-pct" style="width:' + Math.max(2, Math.round(v(c) * 100)) + '%"></span></td><td><b>' + pct(v(c)) + '</b></td></tr>').join('') +
+          lista.map((c) => '<tr><td class="esq">' + escudo(c.i, 20) + link(c.i) + (L.jogos.some((j) => j.feito) ? ' <small>(' + posDe[c.i] + 'º)</small>' : '') + '</td><td class="barra-td"><span class="barra-pct" style="width:' + Math.max(2, Math.round(v(c) * 100)) + '%"></span></td><td><b>' + pct(v(c)) + '</b></td></tr>').join('') +
           '</tbody></table></div>';
       },
       rodada(arg) {
@@ -127,9 +136,12 @@ function gerar(o) {
       },
       simular(arg) {
         const i = porSigla(arg.trim());
-        return '<p class="cta-simular"><a class="btn primario" href="' + volta + '#/simulador/' + L.times[i].slug + '">' + (fim ? 'Ver a tabela final' : 'Simular os jogos ' + (L.times[i].slug === 'chapecoense' ? 'da ' : 'do ') + esc(nome(i))) + '</a></p>';
+        return '<p class="cta-simular"><a class="btn primario" href="' + volta + '#/' + app + L.times[i].slug + '">' + (fim ? 'Ver a tabela final' : 'Simular os jogos ' + (L.times[i].slug === 'chapecoense' ? 'da ' : 'do ') + esc(nome(i))) + '</a></p>';
       },
     };
+  }
+
+  return { quadros, fim };
   }
 
   // Markdown simples: ## título, parágrafos, - listas, > citação, | tabela |, **negrito**, *itálico*, [link](url)
@@ -159,38 +171,51 @@ function gerar(o) {
   }
 
   const paginas = [], publicadas = [];
-  arqs.forEach((f) => {
-    const slug = f.replace(/\.md$/, ''), arq = path.join('analises', f);
+  arqs.concat(nots).forEach((f) => {
+    // notícia com defeito fica de fora com um aviso no log: a publicação do site não pode parar por ela
+    try { pagina1(f); } catch (e) { if (!/^noticias\//.test(f)) throw e; console.log('::warning::notícia fora do ar, ' + e.message); }
+  });
+  function pagina1(f) {
+    const slug = f.replace(/\.md$/, ''), arq = path.join('analises', f), noticia = /^noticias\//.test(f);
     const { meta, corpo } = lerArtigo(path.join(pasta, f));
-    const volta = '../../', Q = quadros(volta);
+    const { quadros, fim } = contexto(meta.temporada || (noticia ? '2027' : '2026'));
+    const volta = noticia ? '../../../' : '../../', Q = quadros(volta);
     let html = '<h1>' + esc(meta.titulo) + '</h1>' +
       '<p class="assinatura">Por <b>' + esc(meta.autor) + '</b>, ' + esc(dataTxt(meta.data)) + (meta.rodada ? ', rodada ' + esc(meta.rodada) : '') + (meta.atualizado ? ' (atualizado em ' + esc(dataTxt(meta.atualizado)) + ')' : '') + '</p>' +
       md(corpo, Q, arq) +
       // uma nota só, no fim (antes ia embaixo de cada quadro: até 4 vezes a mesma frase na página)
-      '<p class="fonte">O texto é a opinião de quem assina. ' + (Q.usados ? Q.nota + ' ' : '') + 'Os quadros saem dos resultados da ESPN (não oficiais)' + (fim ? '.' : ' e do <a href="' + volta + 'como-funciona/">modelo do simulador</a>; não são dicas de aposta.') + '</p>';
+      '<p class="fonte">' + (noticia ? 'As informações vêm das fontes com link no texto; a leitura é de quem assina. Achou um erro? <a href="' + volta + 'contato/">Avise a gente</a>. ' : 'O texto é a opinião de quem assina. ') + (Q.usados ? Q.nota + ' ' : '') + (noticia && !Q.usados ? '</p>' : 'Os quadros saem dos resultados da ESPN (não oficiais)' + (fim ? '.' : ' e do <a href="' + volta + 'como-funciona/">modelo do simulador</a>; não são dicas de aposta.') + '</p>');
     if (meta.rascunho) html = '<p class="aviso-rascunho">Rascunho: esta página ainda não foi publicada (não aparece no Google nem na lista de análises).</p>' + html;
     else if (meta.agendada) html = '<p class="aviso-rascunho">Agendada para ' + esc(dataTxt(meta.data)) + ': até lá não aparece no Google nem na lista de análises.</p>' + html;
-    const p = { caminho: 'analises/' + slug + '/', og: meta.og || 'simulador', titulo: meta.titulo, descricao: meta.descricao, data: meta.data, autor: meta.autor, lastmod: meta.atualizado || meta.data };
-    const ld = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: meta.titulo, description: meta.descricao, datePublished: meta.data, dateModified: meta.atualizado || meta.data, author: { '@type': 'Person', name: meta.autor }, publisher: { '@type': 'Organization', name: 'Tapa na Gaveta' } }).replace(/</g, '\\u003c') + '</script>';
+    const p = { caminho: 'analises/' + slug + '/', og: meta.og || 'simulador', titulo: meta.titulo, descricao: meta.descricao, data: meta.data, autor: meta.autor, lastmod: meta.atualizado || meta.data, tipo: noticia ? 'noticia' : 'analise' };
+    const ld = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': noticia ? 'NewsArticle' : 'Article', headline: meta.titulo, description: meta.descricao, datePublished: meta.data, dateModified: meta.atualizado || meta.data, author: { '@type': 'Person', name: meta.autor }, publisher: { '@type': 'Organization', name: 'Tapa na Gaveta' } }).replace(/</g, '\\u003c') + '</script>';
     let pagina = casca(p, html, volta, { href: volta + '#/simulador', rotulo: 'Simular' }).replace('</head>', '  ' + ld + '\n</head>');
     if (meta.rascunho || meta.agendada) { pagina = pagina.replace('</head>', '  <meta name="robots" content="noindex, nofollow">\n</head>'); p.semIndice = true; }
     else publicadas.push(p);
     gravar(p.caminho + 'index.html', pagina);
     paginas.push(p);
-  });
+  }
 
   // lista de análises (só as publicadas, da mais nova para a mais antiga)
-  publicadas.sort((a, b) => (a.data < b.data ? 1 : -1));
-  const lista = '<h1>Análises</h1><p class="lead">O Brasileirão, a Série B e a Champions contados por quem faz o simulador: o que cada time precisa, as contas das vagas e do rebaixamento, o balanço da temporada e o que os números mostram que a tabela esconde.</p>' +
-    (publicadas.length ? '<ul class="lista-analises">' + publicadas.map((p) => '<li><a href="../' + p.caminho + '">' + esc(p.titulo) + '</a><span>' + esc(p.descricao) + '</span><small>' + esc(p.autor) + ' · ' + esc(dataTxt(p.data)) + '</small></li>').join('') + '</ul>' : '<p>As primeiras análises saem nos próximos dias.</p>');
-  const idx = { caminho: 'analises/', og: 'simulador', titulo: 'Análises do Brasileirão, da Série B e da Champions', descricao: 'Análises do Tapa na Gaveta: o que cada time precisa, vagas, rebaixamento, o balanço da temporada e os números por trás da tabela.', lastmod: publicadas.length ? publicadas[0].lastmod : undefined };
+  publicadas.sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
+  const noticias = publicadas.filter((p) => p.tipo === 'noticia'), textos = publicadas.filter((p) => p.tipo !== 'noticia');
+  const itens = (ps, volta) => '<ul class="lista-analises">' + ps.map((p) => '<li><a href="' + volta + p.caminho + '">' + esc(p.titulo) + '</a><span>' + esc(p.descricao) + '</span><small>' + esc(p.autor) + ', ' + esc(dataTxt(p.data)) + '</small></li>').join('') + '</ul>';
+  const lista = '<h1>' + (noticias.length ? 'Notícias e análises' : 'Análises') + '</h1><p class="lead">O Brasileirão, a Série B e a Champions contados por quem faz o simulador: o que cada time precisa, as contas das vagas e do rebaixamento, o balanço da temporada e o que os números mostram que a tabela esconde.</p>' +
+    (noticias.length ? '<h2>Notícias</h2>' + itens(noticias.slice(0, 5), '../') + (noticias.length > 5 ? '<p><a href="noticias/">Todas as notícias</a></p>' : '') + '<h2>Análises</h2>' : '') +
+    (textos.length ? itens(textos, '../') : '<p>As primeiras análises saem nos próximos dias.</p>');
+  const idx = { caminho: 'analises/', og: 'simulador', titulo: 'Notícias e análises do Brasileirão', descricao: 'Análises do Tapa na Gaveta: o que cada time precisa, vagas, rebaixamento, o balanço da temporada e os números por trás da tabela.', lastmod: publicadas.length ? publicadas[0].lastmod : undefined };
   // as mais novas, para a tela inicial do site (app/abas/inicio.js) e a home estática (tools/build.js)
-  gravar('analises/lista.json', JSON.stringify(publicadas.slice(0, 6).map((p) => ({ caminho: p.caminho, titulo: p.titulo, descricao: p.descricao, data: p.data, autor: p.autor }))));
+  gravar('analises/lista.json', JSON.stringify(noticias.slice(0, 3).concat(textos.slice(0, 6)).map((p) => ({ tipo: p.tipo, caminho: p.caminho, titulo: p.titulo, descricao: p.descricao, data: p.data, autor: p.autor }))));
   if (!publicadas.length) idx.semIndice = true;
   let pIdx = casca(idx, lista, '../');
   if (!publicadas.length) pIdx = pIdx.replace('</head>', '  <meta name="robots" content="noindex, follow">\n</head>');
   gravar('analises/index.html', pIdx);
   paginas.push(idx);
+  if (noticias.length) {
+    const pn = { caminho: 'analises/noticias/', og: 'simulador', titulo: 'Notícias do Brasileirão', descricao: 'Uma notícia por dia sobre o Brasileirão e os clubes da Série A, com o que ela muda na conta da tabela.', lastmod: noticias[0].lastmod };
+    gravar(pn.caminho + 'index.html', casca(pn, '<h1>Notícias</h1><p class="lead">Uma por dia, sobre o Brasileirão e os clubes da Série A, com o que muda na conta da tabela.</p>' + itens(noticias, '../../'), '../../'));
+    paginas.push(pn);
+  }
   return paginas;
 }
 

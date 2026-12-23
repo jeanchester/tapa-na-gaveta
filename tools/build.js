@@ -125,7 +125,7 @@ function casca(p, corpo, volta, cta) {
   cta = cta || { href: volta + '#/simulador', rotulo: 'Simular' };
   const ir = cta.redirecionarComParametros
     ? '  <script>if (location.search) location.replace("' + volta + cta.redirecionarComParametros + '?" + location.search.slice(1));</script>\n' : '';
-  const nav = [['brasileirao-2026/', 'Brasileirão 2026'], ['analises/', 'Análises']].concat(TEXTOS.map((x) => [x.caminho, x.curto]), [['jogar/draft/', 'Football Draft'], ['jogar/milhao/', 'Jogo do Milhão'], ['jogar/fast/', 'Fast Football']]);
+  const nav = [['brasileirao-2026/', 'Brasileirão 2026'], ['analises/noticias/', 'Notícias'], ['analises/', 'Análises']].concat(TEXTOS.map((x) => [x.caminho, x.curto]), [['jogar/draft/', 'Football Draft'], ['jogar/milhao/', 'Jogo do Milhão'], ['jogar/fast/', 'Fast Football']]);
   // semIndice: página fora do Google (noindex), do sitemap e dos anúncios; continua no ar para quem chega por link
   const robots = p.semIndice ? '  <meta name="robots" content="noindex, follow">\n' : '';
   return '<!doctype html>\n<html lang="pt-BR">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n' + ir + robots + '  ' + meta(p) +
@@ -191,7 +191,7 @@ geradas.forEach((g) => {
     '<p>Dá para simular ' + juntar(competicoes.map(esc)) + '. Também tem estatísticas da temporada, montagem de escalação e três jogos de futebol.</p>' +
     '<p class="cta"><a class="btn primario" href="#/simulador">Abrir o simulador</a></p>' +
     '<h2>Brasileirão 2026</h2>' + campeonato +
-    (ultimas.length ? '<h2>Análises mais recentes</h2><ul class="lista-analises">' + ultimas.map((a) => '<li><a href="' + esc(a.caminho) + '">' + esc(a.titulo) + '</a><span>' + esc(a.descricao) + '</span><small>' + esc(a.autor) + ', ' + esc(dataTxt(a.data)) + '</small></li>').join('') + '</ul><p><a href="analises/">Todas as análises</a></p>' : '') +
+    [['noticia', 'Notícias'], ['analise', 'Análises mais recentes']].map(([tipo, h]) => [h, ultimas.filter((a) => a.tipo === tipo)]).map(([h, xs]) => (xs.length ? '<h2>' + h + '</h2><ul class="lista-analises">' + xs.map((a) => '<li><a href="' + esc(a.caminho) + '">' + esc(a.titulo) + '</a><span>' + esc(a.descricao) + '</span><small>' + esc(a.autor) + ', ' + esc(dataTxt(a.data)) + '</small></li>').join('') + '</ul>' : '')).join('') + (ultimas.length ? '<p><a href="analises/">Todas as notícias e análises</a></p>' : '') +
     '<h2>Os jogos</h2><ul>' +
     '<li><a href="jogar/milhao/">Jogo do Milhão do Futebol</a>: quiz de 16 perguntas, de R$ 1 mil a R$ 1 milhão, com futebol brasileiro, europeu, Copa do Mundo e um modo só de escudos.</li>' +
     '<li><a href="jogar/draft/">Football Draft</a>: sorteie clubes e seleções de várias épocas, escolha um jogador de cada e leve o seu time para uma campanha inteira.</li>' +
@@ -202,7 +202,7 @@ geradas.forEach((g) => {
   if (a < 0 || b < 0) throw new Error('index.html mudou: não achei o <article class="texto"> da página inicial');
   gravar('index.html', h.slice(0, a) + '<article class="texto">' + corpo + h.slice(b));
   const ini = paginas.find((p) => p.caminho === '');
-  if (ini) ini.lastmod = [ultimas.length ? ultimas[0].data : '', ultimaRodada(L)].sort().pop();
+  if (ini) ini.lastmod = [ultimas.map((a) => a.data).sort().pop() || '', ultimaRodada(L)].sort().pop();
   const pan = paginas.find((p) => p.caminho === 'brasileirao-2026/');
   if (pan) pan.lastmod = ultimaRodada(L);
 }
