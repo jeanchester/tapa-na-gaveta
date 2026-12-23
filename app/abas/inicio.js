@@ -97,7 +97,7 @@
         '<div class="sec-title"><h2>Também no site</h2></div>' +
         '<ul class="ini-secoes">' + SECOES.map((s) =>
           '<li><a href="#/' + s.id + '"><span class="is-v">' + s.v + '</span><span class="is-t"><b>' + s.t + '</b><span>' + s.p + '</span></span>' + SETA + '</a></li>').join('') + '</ul>' +
-        '<div class="ini-analises" hidden><div class="sec-title"><h2>Análises</h2></div><ul class="ini-lidas"></ul></div>' +
+        ['noticia', 'analise'].map((t) => '<div class="ini-analises" data-tipo="' + t + '" hidden><div class="sec-title"><h2>' + (t === 'noticia' ? 'Notícias' : 'Análises') + '</h2></div><ul class="ini-lidas"></ul></div>').join('') +
         '<section class="ini-sobre"><div class="ini-sobre-in">' +
         '<h2>Seis amigos, uma calculadora e muita reta final</h2>' +
         '<p>Somos seis amigos, engenheiros civis formados na USP. A gente passava as últimas rodadas fazendo conta no guardanapo: quantos pontos faltam, quem pega quem, o que precisa acontecer. Montamos o simulador que queríamos usar, com dados atualizados todo dia e um modelo de probabilidades aberto.</p>' +
@@ -107,12 +107,14 @@
       // as análises mais novas (analises/lista.json só existe no build publicado; no desenvolvimento
       // e no Artifact o bloco fica escondido, sem pedir um arquivo que não está lá)
       if (T.RELEASE && !T.ARTIFACT) fetch('analises/lista.json').then((r) => (r.ok ? r.json() : [])).then((lista) => {
-        const box = view.querySelector('.ini-analises');
-        if (!box || !lista.length) return;
-        box.querySelector('ul').innerHTML = lista.slice(0, 3).map((a) =>
+        view.querySelectorAll('.ini-analises').forEach((box) => {
+        const deste = lista.filter((a) => (a.tipo || 'analise') === box.dataset.tipo), not = box.dataset.tipo === 'noticia';
+        if (!deste.length) return;
+        box.querySelector('ul').innerHTML = deste.slice(0, 3).map((a) =>
           '<li><a href="' + esc(a.caminho) + '"><b>' + esc(a.titulo) + '</b><p>' + esc(a.descricao) + '</p></a></li>').join('') +
-          '<li><a class="todas" href="analises/"><b>Todas as análises' + SETA + '</b></a></li>';
+          '<li><a class="todas" href="analises/' + (not ? 'noticias/' : '') + '"><b>Todas as ' + (not ? 'notícias' : 'análises') + SETA + '</b></a></li>';
         box.hidden = false;
+        });
       }).catch(() => { /* sem lista: a tela inicial segue sem o bloco */ });
       return () => { if (io) io.disconnect(); };
     },

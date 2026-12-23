@@ -1,5 +1,7 @@
 # Como escrever uma análise
 
+A notícia do dia tem pasta e regras próprias: `analises/noticias/` e `docs/NOTICIAS.md`.
+
 Cada análise é um arquivo `.md` nesta pasta. O nome do arquivo vira o endereço:
 `rodada-35-o-que-cada-time-precisa.md` → tapanagaveta.com.br/analises/rodada-35-o-que-cada-time-precisa/
 
