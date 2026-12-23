@@ -17,7 +17,7 @@
   function carregarComps() {
     if (comps) return Promise.resolve(comps);
     return fetch('shared/competicoes.json').then((r) => r.json()).then((c) => Promise.all(c.lista.map((x) => (x.id === 'seriea' ? true
-      : fetch(x.dados, { method: 'HEAD' }).then((r) => r.ok, () => false)))).then((ok) => (comps = c.lista.filter((x, k) => ok[k]))));
+      : fetch(x.dados, { method: 'HEAD' }).then((r) => r.ok, () => false)))).then((ok) => (comps = c.lista.filter((x, k) => ok[k] && !(x.estreia && Date.now() < Date.parse(x.estreia))))));
   }
   function dados(comp) {
     return Promise.all([T.script('shared/simulador-core.js'), fetch(comp.dados).then((r) => r.json()), fetch(comp.regras).then((r) => r.json())]).then(([, base, regras]) => {

@@ -19,6 +19,7 @@
     santos: ['#ffffff', '#111111'], sp: ['#e30613', '#111111'], botafogo: ['#111111', '#ffffff'], coritiba: ['#00593c', '#ffffff'],
     vasco: ['#111111', '#ffffff'], mirassol: ['#ffd200', '#00843d'], vitoria: ['#e30613', '#111111'], internacional: ['#e30613', '#ffffff'],
     corinthians: ['#111111', '#ffffff'], gremio: ['#0d80bf', '#111111'], remo: ['#0b1f4b', '#ffffff'], chapecoense: ['#00843d', '#ffffff'],
+    novorizontino: ['#ffd200', '#111111'], juventude: ['#00843d', '#ffffff'], vilanova: ['#e30613', '#ffffff'], fortaleza: ['#0047ab', '#e30613'],
   };
   const claro = (c) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114) > 160; };
   // cor que funciona sobre o azul-noite: a principal, a secundária se a principal for clara demais
@@ -64,8 +65,12 @@
   // Série A usa as chaves de sempre; as outras competições ganham um sufixo
   const k_ = (k) => (st.comp && st.comp.id !== 'seriea' ? k + '.' + st.comp.id : k);
   const rotaBase = () => '#/simulador' + (st.comp && st.comp.id !== 'seriea' ? '/' + st.comp.id : '');
-  const TITULO = { seriea: 'Simulador do Brasileirão', serieb: 'Simulador da Série B', premier: 'Simulador da Premier League', laliga: 'Simulador da La Liga', italiano: 'Simulador do Italiano', bundesliga: 'Simulador da Bundesliga', frances: 'Simulador do Francês', champions: 'Simulador da Champions' };
+  const TITULO = { seriea27: 'Simulador do Brasileirão 2027', seriea: 'Simulador do Brasileirão', serieb: 'Simulador da Série B', premier: 'Simulador da Premier League', laliga: 'Simulador da La Liga', italiano: 'Simulador do Italiano', bundesliga: 'Simulador da Bundesliga', frances: 'Simulador do Francês', champions: 'Simulador da Champions' };
   const ehSerieA = () => !st.comp || st.comp.id === 'seriea';
+  // campeonato que ainda não começou: sem líder, sem campanha e sem posição de hoje para mostrar
+  const naoComecou = () => !st.L.jogos.some((j) => j.feito);
+  // "do Brasileirão 2027", "da competição Premier League 2026/27"
+  const daComp = () => (/^Brasileirão/.test(st.comp.rotulo) ? 'do ' : 'da competição ') + st.comp.rotulo;
   // Competição em que o 1º lugar não é título (Champions: fase de liga) e em que a "queda" é eliminação:
   // as frases vêm de regras.primeiro e regras.rotulo_queda; sem elas, as do Brasileirão
   const prim = () => st.regras && st.regras.primeiro;
@@ -121,7 +126,7 @@
       if (ehSerieA()) migrarAntigos();
       // xG dos jogos (classificação por xG): chega depois, sem travar a tela
       st.xg = null;
-      if (comp.xg) json(comp.xg).then((x) => { if (st.comp === comp) { st.xg = x; if (st.view) desenharTabela(); } }).catch(() => {});
+      if (comp.xg && st.L.jogos.some((j) => j.feito)) json(comp.xg).then((x) => { if (st.comp === comp) { st.xg = x; if (st.view) desenharTabela(); } }).catch(() => {});
     });
   }
 
@@ -206,6 +211,9 @@
   const pct = (x) => (x == null ? '–' : x <= 0 ? '–' : x < 0.005 ? '<1%' : x > 0.995 && x < 1 ? '>99%' : Math.round(x * 100) + '%');
   const BR = { timeZone: 'America/Sao_Paulo' };
   const fmtDia = (iso) => new Date(iso).toLocaleDateString('pt-BR', Object.assign({ weekday: 'short', day: '2-digit', month: '2-digit' }, BR)).replace('.', '').replace(/^./, (c) => c.toUpperCase());
+  const fmtDM = (iso) => new Date(iso).toLocaleDateString('pt-BR', Object.assign({ day: '2-digit', month: '2-digit' }, BR));
+  // jogo só com a janela da CBF: "27 ou 28/01", "13 a 15/03"
+  const janela = (j) => { const a = fmtDM(j.data), b = fmtDM(j.ate); return (a.slice(3) === b.slice(3) ? a.slice(0, 2) : a) + (Date.parse(j.ate) - Date.parse(j.data) > 864e5 ? ' a ' : ' ou ') + b; };
   const fmtHora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', Object.assign({ hour: '2-digit', minute: '2-digit' }, BR)).replace(':', 'h');
   const sorteio = () => window.TNGCore.rng((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
   function quandoTxt(iso) {
@@ -234,10 +242,11 @@
     });
     out.sort((a, b) => (a.k === 'atr' ? -1 : b.k === 'atr' ? 1 : a.k < b.k ? -1 : a.k > b.k ? 1 : 0));
     out.forEach((g) => {
-      const d2 = new Date(g.jogos[g.jogos.length - 1].data);
+      const ultima = g.jogos.reduce((m, j) => ((j.ate || j.data) > m ? j.ate || j.data : m), '');     // sem dia marcado, a CBF dá uma janela
+      const d2 = new Date(ultima);
       const dia = (iso) => new Date(iso).toLocaleDateString('pt-BR', Object.assign({ day: 'numeric' }, BR));
       const fim = d2.toLocaleDateString('pt-BR', Object.assign({ day: 'numeric', month: 'long' }, BR));
-      g.periodo = (dia(g.jogos[0].data) === dia(g.jogos[g.jogos.length - 1].data) ? '' : dia(g.jogos[0].data) + ' a ') + fim;
+      g.periodo = (dia(g.jogos[0].data) === dia(ultima) ? '' : new Date(g.jogos[0].data).toLocaleDateString('pt-BR', Object.assign({ day: 'numeric' }, BR, g.jogos[0].data.slice(0, 7) === ultima.slice(0, 7) ? {} : { month: 'long' })) + ' a ') + fim;
       if (g.k === 'atr') g.periodo = 'da rodada ' + g.jogos[0].rodada + ', ' + fim;
     });
     return out;
@@ -324,6 +333,8 @@
       resumoAntes = '';
       return;
     }
+    el.hidden = naoComecou() && !feitos;      // zero a zero para todo mundo: líder e queda seriam só ordem alfabética
+    if (el.hidden) { el.innerHTML = ''; resumoAntes = ''; if (frase) frase.innerHTML = 'São <b class="num">' + tot + '</b> jogos em 38 rodadas. Chute os placares e veja como termina a tabela.' + (st.comp.id === 'seriea27' ? ' Com pressa? <a href="#/palpite">Monte só a classificação</a>.' : ''); return; }
     const tab = tabelaAtual(), lider = st.L.times[tab[0].i], fim = !tot || feitos === tot;
     const lib = st.regras.zonas.find((z) => z.id === 'lib'), rb = st.regras.zonas.find((z) => z.id === 'rb');
     // as faixas da própria tabela (vagas que descem com os campeões das copas), não só a faixa fixa
@@ -378,9 +389,9 @@
       const f5 = window.TNGCore.forma(st.L, {}, meu.i, 5);
       const NOME_F = { V: 'vitória', E: 'empate', D: 'derrota' };
       heroi += '<div class="meu-heroi" style="--clube:' + corDo(meu) + '"><span class="rs-placa g">' + crestHD(meu) + '</span><div class="mh-txt"><b>' + esc(nome(meu)) + '</b>' +
-        '<dl><div><dt>' + (acabou() ? 'Terminou' : 'Hoje') + '</dt><dd class="num">' + real.pos + 'º</dd></div><div><dt>Pontos</dt><dd class="num">' + real.pts + '</dd></div>' +
+        '<dl>' + (naoComecou() ? '' : '<div><dt>' + (acabou() ? 'Terminou' : 'Hoje') + '</dt><dd class="num">' + real.pos + 'º</dd></div><div><dt>Pontos</dt><dd class="num">' + real.pts + '</dd></div>') +
         (acabou() ? '' : '<div><dt>Faltam</dt><dd class="num">' + jogosMeu + '<span class="mh-u">' + (jogosMeu === 1 ? ' jogo' : ' jogos') + '</span></dd></div><div><dt>Em disputa</dt><dd class="num">' + (3 * jogosMeu) + ' pts</dd></div>') +
-        '<div><dt>Últimos 5</dt><dd><span class="forma" role="img" aria-label="' + f5.map((r) => NOME_F[r]).join(', ') + '">' + f5.map((r) => '<i class="' + r + '"></i>').join('') + '</span></dd></div></dl>' +
+        (naoComecou() ? '' : '<div><dt>Últimos 5</dt><dd><span class="forma" role="img" aria-label="' + f5.map((r) => NOME_F[r]).join(', ') + '">' + f5.map((r) => '<i class="' + r + '"></i>').join('') + '</span></dd></div>') + '</dl>' +
         '<span id="meu-resumo"></span></div>' +
         '<div class="meu-acoes">' +
         '<button class="link-btn" data-a="so-meus">' + (st.soMeus ? 'Ver todos os jogos' : 'Só os jogos ' + esc(de_(meu))) + '</button>' +
@@ -405,7 +416,7 @@
       '<button class="btn primario" data-a="partilhar">' + ICON.partilha + 'Compartilhar a tabela</button></div>';
     html += avaliacaoHtml() + anterioresHtml();
     html += '<details class="como"><summary>Como as probabilidades são calculadas</summary>' +
-      (st.L.elo ? '<p>Cada time só joga 8 vezes na fase de liga, pouco para medir a força de cada um. Por isso o ponto de partida é o Elo do ClubElo, uma nota de força que vale para clubes de todas as ligas e já leva em conta a temporada inteira de cada um. Em cima dela entram o ataque e a defesa na Champions (puxados para a média) e o mando de campo. Os gols seguem uma distribuição de Poisson, com um pequeno ajuste para empates.</p>' :
+      (st.comp.id === 'seriea27' ? '<p>Como o campeonato ainda não começou, a força de partida de cada time vem da campanha de 2026 (saldo de gols e pontos), puxada para a média. Quem subiu da Série B sai um pouco atrás. Quando a bola rolar, entram o ataque, a defesa, os pontos e a forma de 2027. Os gols seguem uma distribuição de Poisson, com um pequeno ajuste para empates. Contratações e trocas de técnico não entram na conta.</p>' : st.L.elo ? '<p>Cada time só joga 8 vezes na fase de liga, pouco para medir a força de cada um. Por isso o ponto de partida é o Elo do ClubElo, uma nota de força que vale para clubes de todas as ligas e já leva em conta a temporada inteira de cada um. Em cima dela entram o ataque e a defesa na Champions (puxados para a média) e o mando de campo. Os gols seguem uma distribuição de Poisson, com um pequeno ajuste para empates.</p>' :
       '<p>Cada jogo tem gols esperados para os dois lados, a partir do ataque e da defesa de cada time na temporada (em casa e fora, puxados para a média da liga), da campanha (pontos por jogo) e da forma recente. Os gols seguem uma distribuição de Poisson, com um pequeno ajuste para empates. Os pesos foram escolhidos testando o modelo nos 339 jogos já disputados, sempre só com o que se sabia antes de cada jogo.</p>') +
       (st.regras.modelo && st.regras.modelo.wForma === 0 ? '' : '<fieldset class="opc"><legend>Forma recente</legend>' +
       [5, 3].map((n) => '<label><input type="radio" name="forma" value="' + n + '"' + (st.prefs.forma === n ? ' checked' : '') + '> últimos ' + n + ' jogos</label>').join('') +
@@ -471,7 +482,7 @@
     const seg = (i, w, cor, txt, rot) => '<button type="button" data-r="' + i + '" style="flex:' + Math.max(w, 0.18).toFixed(3) + ';--c:var(' + cor + ')"' + (res === i ? ' class="pick" aria-pressed="true"' : ' aria-pressed="false"') + ' aria-label="' + esc(rot) + ', ' + pct(w) + '. Preencher o placar mais provável">' + txt + '</button>';
     const time = (t) => '<div class="time' + (meu && meu.i === t.i ? ' meu' : '') + '">' + crest(t) + '<span>' + esc(nome(t)) + '</span><abbr class="sig" title="' + esc(nome(t)) + '">' + sig(t) + '</abbr></div>';
     const quando = j.perna ? (j.perna === 'ida' ? 'Ida' : 'Volta') + (j.data ? ', ' + fmtDia(j.data) + (j.horario ? ' às ' + fmtHora(j.data) : '') : '')
-      : j.horario ? fmtDia(j.data) + ' às ' + fmtHora(j.data) : fmtDia(j.data) + ', horário a definir';
+      : j.horario ? fmtDia(j.data) + ' às ' + fmtHora(j.data) : j.ate && j.ate !== j.data ? janela(j) : fmtDia(j.data) + ', horário a definir';
     // perna do playoff já disputada: só o placar real
     if (j.feito) return '<li class="jogo fim" data-c="' + j.chave + '"><div class="j-meta"><span>' + quando + '</span><span class="tag">encerrado</span></div>' +
       '<div class="j-linha">' + time(h) + '<div class="placar"><input type="text" disabled aria-label="Gols ' + esc(de_(h)) + '" value="' + j.gh + '"><i aria-hidden="true">×</i><input type="text" disabled aria-label="Gols ' + esc(de_(a)) + '" value="' + j.ga + '"></div>' + time(a) + '</div></li>';
@@ -1179,7 +1190,7 @@
           times: st.L.times.map((t, k) => ({ nome: nome(t), img: imgs[k] })),
           zonas: estados.map((tb) => C.zonasTab(st.L, tb)),
           completo: jogos.length === restantes().length,
-          rotulo: ehSerieA() ? 'o Brasileirão 2026' : st.comp.id === 'champions' ? 'a Champions' : st.comp.rotulo,
+          rotulo: /^Brasileirão/.test(st.comp.rotulo) ? 'o ' + st.comp.rotulo : st.comp.id === 'champions' ? 'a Champions' : st.comp.rotulo,
           primeiro: !!prim(),
           endereco: T.enderecoSite(),
           texto: textoPartilha() + ' ' + linkCenario(),
@@ -1224,6 +1235,7 @@
     const c = Object.keys(placares()).length ? '?c=' + cod : '';
     // no Artifact o link só leva um nome simples: vai a aba (e o time), sem os placares
     if (T.ARTIFACT) return T.urlBase() + '#simulador' + (st.meu ? '-' + st.meu.slug : '');
+    if (T.RELEASE && st.comp.id === 'seriea27' && !st.meu) return T.urlBase().replace(/index\.html$/, '') + 'serie-a-2027/' + c;
     // na versão publicada, o link usa as páginas de entrada (título e imagem do time no WhatsApp)
     if (T.RELEASE && ehSerieA()) return T.urlBase().replace(/index\.html$/, '') + (st.meu ? 'simulador/' + st.meu.slug + '/' : '') + c;
     return T.urlBase() + rotaBase() + (st.meu ? '/' + st.meu.slug : '') + c;
@@ -1232,8 +1244,8 @@
   function textoPartilha() {
     if (modoPO()) return textoPO();
     const tab = tabelaAtual(), camp = st.L.times[tab[0].i];
-    if (acabou()) return 'A tabela final ' + (ehSerieA() ? 'do Brasileirão 2026' : 'da competição ' + st.comp.rotulo) + ': ' + o_(camp) + ' ' + campeaoFrase(camp) + '. Veja:';
-    return 'Na minha simulação ' + (ehSerieA() ? 'do Brasileirão 2026' : 'da competição ' + st.comp.rotulo) + ', ' + o_(camp) + ' ' + campeaoFrase(camp) + '. Faça a sua:';
+    if (acabou()) return 'A tabela final ' + daComp() + ': ' + o_(camp) + ' ' + campeaoFrase(camp) + '. Veja:';
+    return 'Na minha simulação ' + daComp() + ', ' + o_(camp) + ' ' + campeaoFrase(camp) + '. Faça a sua:';
   }
 
   function abrirCompartilhar() {
@@ -1522,15 +1534,19 @@
   function imagemJogos(previa) {
     return carregarComp().then(() => {
       const S = window.TNGCompartilhar;
-      const lista = restantes().filter((j) => placarDe(j));
+      let lista = restantes().filter((j) => placarDe(j)), recorte = '';
+      // campeonato inteiro não cabe numa imagem legível: os jogos do meu time ou as últimas 4 rodadas
+      const doMeu = lista.length > 50 && st.meu ? lista.filter((j) => j.h === st.meu.i || j.a === st.meu.i) : [];
+      if (doMeu.length) { lista = doMeu; recorte = 'jogos ' + de_(st.meu); }
+      else if (lista.length > 50) { lista = [].concat.apply([], grupos(lista).slice(-4).map((g) => g.jogos)); recorte = 'as últimas 4 rodadas'; }
       if (!lista.length) { aviso('Preencha alguns placares primeiro'); return null; }
       const ids = Array.from(new Set([].concat.apply([], lista.map((j) => [j.h, j.a]))));
       return Promise.all([S.fontes()].concat(ids.map((i) => S.imagem('midia/escudos/hd/' + st.L.times[i].escudo + '.webp')))).then((res) => {
         const img = {}; ids.forEach((i, k) => { img[i] = res[k + 1]; });
         const W = 1080, H = 1920, c = S.canvas(W, H), ctx = c.getContext('2d');
-        S.moldura(ctx, W, H, 'Os meus placares', st.comp.rotulo + ', ' + lista.length + (lista.length === 1 ? ' jogo' : ' jogos'));
+        S.moldura(ctx, W, H, 'Os meus placares', st.comp.rotulo + ', ' + (recorte || lista.length + (lista.length === 1 ? ' jogo' : ' jogos')));
         const itens = [];
-        grupos(lista).forEach((g) => { itens.push({ titulo: g.titulo }); g.jogos.forEach((j) => itens.push({ j })); });
+        grupos(lista).forEach((g) => { if (!doMeu.length) itens.push({ titulo: g.titulo }); g.jogos.forEach((j) => itens.push({ j })); });
         // as colunas quebram no começo de uma rodada (nunca no meio dela), o mais perto possível da metade
         let porCol = Math.ceil(itens.length / 2), melhor = Infinity;
         itens.forEach((it, k) => { if (it.titulo && k > 0 && Math.abs(k - itens.length / 2) < melhor) { melhor = Math.abs(k - itens.length / 2); porCol = k; } });
@@ -2023,7 +2039,7 @@
         if (ctx.aba && /^(jogos|tabela|chances)$/.test(ctx.aba)) st.aba = ctx.aba;
         st.versao++;
         st.chancesVersao = -1;
-        document.title = modoPO() ? (st.regras.playoff.nome || 'Playoff') + ' da ' + st.comp.rotulo + ' · Tapa na Gaveta' : (st.meu ? 'Simulador ' + de_(st.meu) + ' · ' + st.comp.rotulo : (TITULO[st.comp.id] || 'Simulador') + (ehSerieA() ? ' 2026' : ' ' + st.comp.rotulo.replace(/^.* /, ''))) + ' · Tapa na Gaveta';
+        document.title = modoPO() ? (st.regras.playoff.nome || 'Playoff') + ' da ' + st.comp.rotulo + ' · Tapa na Gaveta' : (st.meu ? 'Simulador ' + de_(st.meu) + ' · ' + st.comp.rotulo : (TITULO[st.comp.id] || 'Simulador') + (st.comp.id === 'seriea27' ? '' : ehSerieA() ? ' 2026' : ' ' + st.comp.rotulo.replace(/^.* /, ''))) + ' · Tapa na Gaveta';
         montar();
         const desligar = ligar();
         if (st.aba === 'chances' || window.matchMedia('(min-width: 900px)').matches) pedirChances();

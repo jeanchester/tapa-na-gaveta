@@ -245,10 +245,12 @@ main.wrap:is([aria-busy], [data-abrindo]) { min-height: 100vh; }   /* enquanto a
 .rs-time { display: flex; align-items: center; gap: 12px; }
 .rs-time b { display: block; font: 900 22px/1.05 var(--f-num); }
 .rs-time span.num { font-size: 13px; color: #aeb8da; }
-.rs-placa { display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r); background: #fff; flex: none; box-shadow: 0 1px 0 rgba(0,0,0,.25); }
-.rs-placa .crest { width: 28px; height: 28px; }
-.rs-placa.g { width: 58px; height: 58px; border-radius: var(--r-lg); }
-.rs-placa.g .crest { width: 44px; height: 44px; }
+/* escudo solto sobre o azul-noite, sem placa: um contorno claro fino segura os que têm preto */
+.rs-placa { display: grid; place-items: center; width: 38px; height: 38px; flex: none; }
+.rs-placa .crest { width: 36px; height: 36px; }
+.rs-placa.g { width: 64px; height: 64px; }
+.rs-placa.g .crest { width: 64px; height: 64px; }
+:root :is(.rs-placa, .bp-ouro, .cp-campeao, .lt-trilho) img.crest { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 2px 5px rgba(0,0,0,.3)); }
 .rs-grupos { display: flex; flex-wrap: wrap; gap: 12px 28px; }
 .rs-crs { display: flex; flex-wrap: wrap; gap: 6px; }
 .rs-oculto { display: flex; align-items: center; gap: 12px; color: #aeb8da; font-weight: 700; }
@@ -378,8 +380,8 @@ main.wrap:is([aria-busy], [data-abrindo]) { min-height: 100vh; }   /* enquanto a
 /* no celular o título já diz o time: o cartão fica só com a situação, para os jogos subirem */
 @media (max-width: 559px) {
   .meu-heroi { padding: 12px 14px; gap: 6px 12px; margin-top: 8px; }
-  .meu-heroi > .rs-placa.g { width: 48px; height: 48px; border-radius: var(--r); }
-  .meu-heroi > .rs-placa.g .crest { width: 36px; height: 36px; }
+  .meu-heroi > .rs-placa.g { width: 56px; height: 56px; }
+  .meu-heroi > .rs-placa.g .crest { width: 56px; height: 56px; }
   .mh-txt > b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .meu-heroi dl { margin-top: 0; gap: 4px 16px; padding-right: 30px; }
   .meu-heroi dl > div:nth-child(4), .mh-u { display: none; }
@@ -412,7 +414,7 @@ a.obj-chip:hover { border-color: var(--line-2); }
 .j-linha { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
 .time { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; font-weight: 700; font-size: 13.5px; line-height: 1.2; text-align: center; }
 .time span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.time .crest { width: 30px; height: 30px; }
+.time .crest { width: 38px; height: 38px; }
 .time.meu span { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .placar { display: flex; align-items: center; gap: 4px; }
 .placar input { width: 42px; height: 48px; border-radius: var(--r); border: 1.5px solid var(--line-2); background: var(--input-bg); color: var(--ink); text-align: center; font: 900 26px/1 var(--f-num); padding: 0; }
@@ -836,7 +838,7 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
 .lt-trilho { display: flex; flex: none; gap: 28px; margin: 0; padding: 10px 14px; list-style: none; animation: tng-letreiro 60s linear infinite; }
 .letreiro:hover .lt-trilho { animation-play-state: paused; }
 .lt-trilho li { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 13px; }
-.lt-trilho .crest { width: 20px; height: 20px; padding: 2px; background: #fff; border-radius: var(--r-sm); box-sizing: content-box; }
+.lt-trilho .crest { width: 26px; height: 26px; }
 .lt-trilho b { font: 900 13px/1 var(--f-num); }
 .lt-trilho i { font-style: normal; color: #8a94b5; }
 .lt-dia { color: var(--gold); font-weight: 700; margin-right: 2px; }
@@ -898,7 +900,7 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
 .ini-quadro { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .ini-quadro a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; padding: 18px 2px 7px; background: var(--surface); border-top: 4px solid var(--zc, var(--line-2)); border-radius: var(--r-sm); color: var(--ink); text-decoration: none; }
 .ini-quadro a.com-zona { background: color-mix(in srgb, var(--zc) 7%, var(--surface)); }
-.ini-quadro img { width: 40px; height: 40px; object-fit: contain; }
+.ini-quadro img { width: 46px; height: 46px; object-fit: contain; }
 .ini-quadro .iq-pos { position: absolute; left: 6px; top: 4px; font: 900 12px/1 var(--f-num); color: var(--ink-3); }
 .ini-quadro .com-zona .iq-pos { color: color-mix(in srgb, var(--zc) 70%, var(--ink)); }
 .ini-quadro b { max-width: 100%; font-size: 11.5px; font-weight: 700; font-stretch: 78%; line-height: 1.1; white-space: nowrap; }
@@ -1090,7 +1092,7 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
 .sim-cols.compacto .time span { display: none; }
 .sim-cols.compacto .time .sig { display: inline; font: 800 15px/1 var(--f-text); letter-spacing: .02em; text-decoration: none; }
 .sim-cols.compacto .time.meu .sig { color: var(--brand-ink); text-decoration: underline 2px var(--gold); text-underline-offset: 4px; }
-.sim-cols.compacto .time .crest { width: 24px; height: 24px; }
+.sim-cols.compacto .time .crest { width: 32px; height: 32px; }
 .sim-cols.compacto .placar input { width: 36px; height: 36px; font-size: 20px; }
 .sim-cols.compacto .pm { display: none; }
 .sim-cols.compacto .prob { position: relative; height: 3px; margin-top: 7px; border-radius: var(--r-sm); overflow: hidden;
@@ -1100,10 +1102,10 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
 /* tabela mais baixa para caber inteira ao lado dos jogos */
 .sim-cols.compacto .tbl td, .sim-cols.compacto .tbl tbody th { height: 32px; font-size: 13.5px; }
 .sim-cols.compacto .tbl td.pts { font-size: 15px; }
-.sim-cols.compacto .tbl .crest { width: 20px; height: 20px; }
+.sim-cols.compacto .tbl .crest { width: 24px; height: 24px; }
 .sim-cols.compacto .tbl th { padding: 6px 4px 4px; }
 .bp-ouro { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 10px; border-radius: var(--r-lg); background: #0b1640; color: #f4f6fb; }
-.bp-ouro .crest { width: 44px; height: 44px; background: #fff; border-radius: var(--r); padding: 5px; }
+.bp-ouro .crest { width: 50px; height: 50px; }
 .bp-ouro small { display: block; color: var(--gold); font-weight: 800; font-size: 12px; }
 .bp-ouro b { display: block; font: 900 26px/1.05 var(--f-num); }
 .bp-ouro span { font-size: 13px; color: #aeb8da; }
@@ -1155,7 +1157,7 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
   .sim-cols.compacto.lado #painel-tabela .tbl:not(.chances) .t div { gap: 4px; }
   .sim-cols.compacto.lado #painel-tabela .tbl:not(.chances) .t span, .sim-cols.compacto.lado #painel-tabela .tbl:not(.chances) .delta { display: none; }   /* na tabela de chances (sem sigla) o nome fica */
   .sim-cols.compacto.lado #painel-tabela .tbl:not(.chances) .sig { display: inline; font-weight: 800; font-size: 12px; text-decoration: none; }
-  .sim-cols.compacto.lado #painel-tabela .tbl:not(.chances) .crest { width: 16px; height: 16px; }
+  .sim-cols.compacto.lado #painel-tabela .tbl:not(.chances) .crest { width: 21px; height: 21px; }
 
   /* jogo só com escudos */
   .sim-cols.compacto.lado .jogos { grid-template-columns: minmax(0, 1fr); }
@@ -1167,7 +1169,7 @@ body.rolou .head { background-color: rgba(11,22,64,.94); -webkit-backdrop-filter
   .sim-cols.compacto.lado .j-meta { gap: 3px; }
   .sim-cols.compacto.lado .j-meta > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sim-cols.compacto.lado .time .sig { display: none; }
-  .sim-cols.compacto.lado .time .crest { width: 26px; height: 26px; }
+  .sim-cols.compacto.lado .time .crest { width: 34px; height: 34px; }
   .sim-cols.compacto.lado .j-linha { gap: 4px; }
   .sim-cols.compacto.lado .placar input { width: 32px; height: 34px; font-size: 18px; }
   .sim-cols.compacto.lado .placar { gap: 2px; }
@@ -1385,8 +1387,8 @@ select option, select optgroup { background-color: var(--surface); color: var(--
 .pp-banco-topo .link-btn { min-height: 36px; }
 .pp-banco { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 0 2px; }
 .pp-banco::-webkit-scrollbar { display: none; }
-.pp-ficha { flex: 0 0 58px; display: grid; place-items: center; height: 58px; padding: 6px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r); cursor: grab; touch-action: pan-x; }
-.pp-ficha .pp-esc { width: 74%; }
+.pp-ficha { flex: 0 0 58px; display: grid; place-items: center; height: 58px; padding: 4px; background: none; border: 1.5px solid transparent; border-radius: var(--r); cursor: grab; touch-action: pan-x; }
+.pp-ficha .pp-esc { width: 84%; }
 /* o escudo na mão: segue o dedo por transform, fora do fluxo da página */
 .pp-fantasma { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; will-change: transform; }
 .pp-fantasma img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(11,22,64,.28)); animation: pp-pega var(--t-toque) var(--ease-out) both; }
@@ -1556,7 +1558,9 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
   .sorteando .tbl .crest { width: 20px; height: 20px; }
 }
 .cp-campeao { display: flex; align-items: center; gap: 16px; margin: 12px 0 4px; padding: 16px; border-radius: var(--r-lg); background: var(--head-bg); color: var(--head-ink); }
-.cp-campeao img.crest { width: 72px; height: 72px; padding: 7px; background: #fff; border-radius: var(--r); }
+.cp-campeao img.crest { width: 80px; height: 80px; }
 .cp-campeao b { display: block; font: 900 26px/1.05 var(--f-num); letter-spacing: -.02em; }
 .cp-campeao span { display: block; margin-top: 4px; font-size: 14px; color: rgba(244,246,251,.8); }
 @media (max-width: 359px) { .cp-campeao { gap: 12px; } .cp-campeao img.crest { width: 60px; height: 60px; } .cp-campeao b { font-size: 21px; overflow-wrap: anywhere; } .mm { padding-left: 8px; padding-right: 8px; } input.gol { width: 32px; } .mm-col i { width: 32px; } .mm-l { gap: 6px; } .mm-c { width: 40px; } .mm-col { margin-right: 46px; } }
+/* link dentro da frase do topo (fundo azul-noite nos dois temas) */
+.sim-topo .page-head p a { color: inherit; text-underline-offset: 3px; }

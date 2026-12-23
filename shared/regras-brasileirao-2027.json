@@ -1,0 +1,89 @@
+{
+  "competicao": "Campeonato Brasileiro Série A 2027",
+  "formato": "liga",
+  "pontos": {
+    "vitoria": 3,
+    "empate": 1,
+    "derrota": 0
+  },
+  "rodadas": 38,
+  "desempate": [
+    "pontos",
+    "vitorias",
+    "saldo",
+    "gols_pro",
+    "confronto_direto",
+    "vermelhos",
+    "amarelos",
+    "sorteio"
+  ],
+  "desempate_obs": "Critérios de 2026; conferir quando sair o regulamento de 2027.",
+  "zonas": [
+    {
+      "id": "lib",
+      "nome": "Libertadores",
+      "de": 1,
+      "ate": 4
+    },
+    {
+      "id": "pre",
+      "nome": "Pré-Libertadores",
+      "de": 5,
+      "ate": 5,
+      "verbo": [
+        "garante ao menos a pré-Libertadores",
+        "fica fora do G5",
+        "Libertadores ou pré (1º a 5º)",
+        "Até a pré-Libertadores"
+      ]
+    },
+    {
+      "id": "sula",
+      "nome": "Sul-Americana",
+      "de": 6,
+      "ate": 11,
+      "verbo": [
+        "garante ao menos a Sul-Americana",
+        "fica fora das copas",
+        "Ao menos a Sul-Americana (1º a 11º)",
+        "Sul-Americana"
+      ]
+    },
+    {
+      "id": "rb",
+      "nome": "Rebaixamento",
+      "de": 17,
+      "ate": 20
+    }
+  ],
+  "zonas_provisorias": true,
+  "zonas_obs": "Faixas de partida de 2026, as mesmas do palpite de posições (app/abas/palpite.js). Trocar quando a CBF divulgar as de 2027.",
+  "elo_obs": "elo em dados/brasileirao-2027.json: força de partida tirada da campanha de 2026 (saldo e pontos), puxada para a média; quem subiu da Série B leva 120 pontos de desconto. Peso 0,16 (0,22 nas outras competições): antes da estreia ninguém sabe a força real de cada elenco, e o peso cheio deixava o favorito com quase metade dos títulos.",
+  "modelo": {
+    "wElo": 0.16
+  },
+  "colunas": [
+    {
+      "rotulo": "Liberta",
+      "zonas": [
+        "lib",
+        "pre"
+      ],
+      "titulo": "1º ao 5º (fase de grupos ou preliminar)"
+    },
+    {
+      "rotulo": "Sula",
+      "zonas": [
+        "sula"
+      ],
+      "titulo": "6º ao 11º"
+    },
+    {
+      "rotulo": "Queda",
+      "zonas": [
+        "rb"
+      ],
+      "titulo": "17º ao 20º"
+    }
+  ]
+}

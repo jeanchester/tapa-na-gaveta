@@ -54,7 +54,7 @@
       const k = n.mandante + '>' + n.visitante, v = porPar[k];
       if (!v) { porPar[k] = n; mudou++; return; }
       if (peso(n) > peso(v) || (peso(n) === peso(v) && (n.status !== v.status || n.data !== v.data || n.gols_mandante !== v.gols_mandante || n.gols_visitante !== v.gols_visitante || !!n.ao_vivo !== !!v.ao_vivo))) {
-        porPar[k] = n; mudou++;
+        porPar[k] = v.rodada ? Object.assign({}, n, { rodada: v.rodada }) : n; mudou++;   // a ESPN não informa a rodada
       }
     });
     const jogos = Object.keys(porPar).map((k) => porPar[k]).sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
