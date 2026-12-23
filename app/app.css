@@ -1569,7 +1569,7 @@ input.gol:disabled { background: var(--surface-2); border-color: transparent; co
    O azul-noite numa versão clara: o fundo da área de trabalho ganha o tom e o desenho do campo, e a
    classificação, o cartão do time e o seletor de rodadas são vidro translúcido por cima dele. */
 :root {
-  --bg: #dce5fb; --line: #cbd6f0; --surface-2: #cfdaf5; --input-bg: #e9effd;
+  --ink-3: #56617f; --bg: #dce5fb; --line: #cbd6f0; --surface-2: #cfdaf5; --input-bg: #e9effd;
   --vidro: rgba(255,255,255,.52); --vidro-fio: rgba(255,255,255,.85); --vidro-linha: rgba(11,22,64,.09);
   --vidro-sombra: 0 10px 30px rgba(24,48,130,.14); --campo-a: #b4c8fb; --campo-b: #c6d5fc; --campo-l: rgba(255,255,255,.75);
 }
@@ -1594,3 +1594,4 @@ html:has(.sim-cols) { background: var(--bg); }
 .meu-heroi .forma i.E { background: var(--ink-3); }
 .meu-heroi .rs-placa img.crest { filter: drop-shadow(0 2px 5px rgba(11,22,64,.22)); }
 @media (prefers-reduced-transparency: reduce) { .sim-cols .tbl-box, .rodadas, .meu-heroi { background: var(--surface) !important; } }
+.meu-heroi .meu-acoes .link-btn { border-color: var(--line-2); }
