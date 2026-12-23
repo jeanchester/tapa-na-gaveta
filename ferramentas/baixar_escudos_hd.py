@@ -69,12 +69,69 @@ def baixar(url):
         return Image.open(io.BytesIO(r.read()))
 
 
+# clubes sem dados/*.json ainda (Série B 2027, sem tabela da CBF): o escudo é procurado pelo nome na ESPN
+AVULSOS = {'maringa': ['maringa', 'maringa fc'], 'interlimeira': ['inter de limeira', 'internacional de limeira', 'inter limeira'],
+           'ferroviaria': ['ferroviaria'], 'santacruz': ['santa cruz', 'santa cruz fc', 'santa cruz-pe']}
+
+
+def avulsos():
+    """{slug: endereço do escudo de 500 px}; só procura quem ainda não tem o arquivo em alta."""
+    import re
+    import unicodedata
+    from urllib.parse import quote
+    faltam = {s: n for s, n in AVULSOS.items() if not os.path.exists(os.path.join(DESTINO, s + '.webp'))}
+    achados = {}
+    if not faltam:
+        return achados
+    limpo = lambda t: ''.join(c for c in unicodedata.normalize('NFD', t or '') if unicodedata.category(c) != 'Mn').lower().strip()
+
+    def pega(url):
+        req = urllib.request.Request(url, headers={'User-Agent': 'tapa-na-gaveta/1.0'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode('utf-8')
+
+    base = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
+    urls = [base + lg + '/teams?limit=400' for lg in ('bra.camp.paulista', 'bra.copa_do_brazil', 'bra.camp.paranaense', 'bra.3', 'bra.2', 'bra.copa_do_nordeste')]
+    urls += [base + lg + '/scoreboard?limit=400&dates=' + m for lg in ('bra.copa_do_brazil', 'bra.camp.paulista', 'bra.3') for m in ('202601', '202602', '202603', '202604', '202605')]
+    for u in urls:
+        try:
+            txt = pega(u)
+        except Exception as e:  # noqa: BLE001
+            print('lista não veio:', u.split('soccer/')[1], e)
+            continue
+
+        def varrer(x):
+            if isinstance(x, dict):
+                if x.get('displayName') and x.get('id') and ('logos' in x or 'logo' in x):
+                    nomes = {limpo(x.get(k)) for k in ('displayName', 'shortDisplayName', 'name', 'location')}
+                    logo = x.get('logo') or ((x.get('logos') or [{}])[0].get('href') or '')
+                    for s, ns in faltam.items():
+                        if s not in achados and logo and nomes & set(ns):
+                            achados[s] = logo
+                            print('achei', s, x['displayName'], x['id'], u.split('soccer/')[1])
+                for v in x.values():
+                    varrer(v)
+            elif isinstance(x, list):
+                for v in x:
+                    varrer(v)
+        varrer(json.loads(txt))
+    for s, ns in faltam.items():
+        if s in achados:
+            continue
+        try:
+            txt = pega('https://site.web.api.espn.com/apis/search/v2?limit=20&type=team&query=' + quote(ns[-1] if s == 'interlimeira' else ns[0]))
+            print('busca', s, re.findall(r'"displayName":"([^"]+)"', txt)[:12], re.findall(r'teamlogos/soccer/500/\d+\.png', txt)[:6])
+        except Exception as e:  # noqa: BLE001
+            print('busca não veio:', s, e)
+    return achados
+
+
 def main():
     os.makedirs(DESTINO, exist_ok=True)
     marca = os.path.join(DESTINO, 'VERSAO')
     forcar = '--forcar' in sys.argv or not os.path.exists(marca) or open(marca).read().strip() != VERSAO
     feitos = falhas = 0
-    for slug, url in sorted(times().items()):
+    for slug, url in sorted({**avulsos(), **times()}.items()):
         alvo = os.path.join(DESTINO, slug + '.webp')
         if os.path.exists(alvo) and not forcar:
             continue
@@ -85,6 +142,9 @@ def main():
             else:
                 img = baixar(url)
             enquadrar(img).save(alvo, 'WEBP', quality=90, method=6)
+            pequeno = os.path.join(RAIZ, 'midia', 'escudos', slug + '.png')
+            if slug in AVULSOS and not os.path.exists(pequeno):
+                enquadrar(img).resize((128, 128), Image.LANCZOS).save(pequeno)
             feitos += 1
         except Exception as e:  # noqa: BLE001
             falhas += 1
