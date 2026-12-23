@@ -83,6 +83,8 @@ def avulsos():
     achados = {}
     if not faltam:
         return achados
+    fixos = {'interlimeira': '18963'}
+    achados.update({k: f'https://a.espncdn.com/i/teamlogos/soccer/500/{i}.png' for k, i in fixos.items() if k in faltam})
     limpo = lambda t: ''.join(c for c in unicodedata.normalize('NFD', t or '') if unicodedata.category(c) != 'Mn').lower().strip()
 
     def pega(url):
@@ -120,7 +122,7 @@ def avulsos():
             continue
         try:
             txt = pega('https://site.web.api.espn.com/apis/search/v2?limit=20&type=team&query=' + quote(ns[-1] if s == 'interlimeira' else ns[0]))
-            print('busca', s, re.findall(r'"displayName":"([^"]+)"', txt)[:12], re.findall(r'teamlogos/soccer/500/\d+\.png', txt)[:6])
+            print('busca', s, [m for m in re.findall(r'.{0,160}"displayName":"[^"]*(?:aring|erroviari|erroviári)[^"]*".{0,420}', txt)][:4])
         except Exception as e:  # noqa: BLE001
             print('busca não veio:', s, e)
     return achados
