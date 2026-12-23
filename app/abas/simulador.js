@@ -379,6 +379,9 @@
     if (meu && st.soMeus) lista = lista.filter((j) => j.h === meu.i || j.a === meu.i);
     const feitos = restantes().filter((j) => placarDe(j)).length;
     const gs = grupos(lista);
+    // tela inicial: uma rodada por vez, para o resto da página ficar ao alcance
+    const uma = st.umaRodada && gs.length > 1;
+    if (uma && !gs.some((g) => g.k === st.rodadaK)) st.rodadaK = (gs.find((g) => g.jogos.some((j) => !placarDe(j))) || gs[0]).k;
     let html = !total ? '' : '<div class="progresso"><div class="prog-txt"><b class="num">' + feitos + '</b> de <span class="num">' + total + '</span> ' + (total === 1 ? 'jogo' : 'jogos') + ' com placar</div>' +
       '<div class="prog-barra" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + feitos + '" aria-label="Jogos preenchidos"><i style="width:' + (100 * feitos / total) + '%"></i></div>' + '<button class="reiniciar" data-a="limpar"' + (feitos ? '' : ' hidden') + '>' + ICON.lixo + 'Reiniciar placares</button>' + '</div>';
     let heroi = '';
@@ -403,14 +406,18 @@
       html += '<nav class="rodadas" aria-label="Ir para a rodada">' + gs.map((g) => {
         const f = g.jogos.filter((j) => placarDe(j)).length;
         const rot = g.k === 'atr' ? (g.jogos.length > 1 ? 'Atrasados' : 'Atrasado') : g.k[0] === 's' ? g.titulo.replace('Semana de ', '') : g.rodada + 'ª';
-        return '<a href="#" data-ir="' + g.k + '" aria-label="' + esc(g.titulo) + ', ' + f + ' de ' + g.jogos.length + ' preenchidos"><b>' + esc(rot) + '</b><small>' + f + '/' + g.jogos.length + '</small><span class="rd-prog"><i style="width:' + (100 * f / g.jogos.length) + '%"></i></span></a>';
+        return '<a href="#" data-ir="' + g.k + '"' + (uma && g.k === st.rodadaK ? ' aria-current="true"' : '') + ' aria-label="' + esc(g.titulo) + ', ' + f + ' de ' + g.jogos.length + ' preenchidos"><b>' + esc(rot) + '</b><small>' + f + '/' + g.jogos.length + '</small><span class="rd-prog"><i style="width:' + (100 * f / g.jogos.length) + '%"></i></span></a>';
       }).join('') + '</nav>';
     }
     st.view.querySelector('#meu-topo').innerHTML = heroi;
     if (!total) html += '<p class="nota">Todos os jogos já foram disputados.</p>';
-    gs.forEach((g) => {
+    (uma ? gs.filter((g) => g.k === st.rodadaK) : gs).forEach((g) => {
       html += '<div class="sec-title" id="g-' + g.k + '"><h2>' + esc(g.titulo) + '</h2><small>' + esc(g.periodo) + '</small></div><ul class="jogos">' + g.jogos.map(cardJogo).join('') + '</ul>';
     });
+    if (uma) {
+      const p = gs.findIndex((g) => g.k === st.rodadaK), bt = (g, txt) => (g ? '<button type="button" class="btn" data-ir="' + g.k + '">' + txt + '</button>' : '<span></span>');
+      html += '<div class="uma-nav">' + bt(gs[p - 1], 'Anterior') + bt(gs[p + 1], 'Próxima rodada') + '</div><p class="uma-todas"><a href="' + rotaBase() + '">Ver as ' + gs.length + ' rodadas juntas</a></p>';
+    }
     // fim da lista: quem preencheu na mão chega aqui e compartilha sem voltar ao topo
     if (total) html += '<div class="fim-lista"' + (feitos ? '' : ' hidden') + '><p>' + fimTxt(feitos, total) + '</p>' +
       '<button class="btn primario" data-a="partilhar">' + ICON.partilha + 'Compartilhar a tabela</button></div>';
@@ -421,7 +428,14 @@
       (st.regras.modelo && st.regras.modelo.wForma === 0 ? '' : '<fieldset class="opc"><legend>Forma recente</legend>' +
       [5, 3].map((n) => '<label><input type="radio" name="forma" value="' + n + '"' + (st.prefs.forma === n ? ' checked' : '') + '> últimos ' + n + ' jogos</label>').join('') +
       '</fieldset>') + '<p class="nota">Toque numa das porcentagens de um jogo para preencher o placar mais provável daquele resultado; toque de novo para desfazer.</p></details>';
+    const antesX = (col.querySelector('.rodadas') || {}).scrollLeft || 0;
     col.innerHTML = html;
+    if (uma) {
+      // o seletor fica onde estava e anda só o bastante para mostrar a rodada escolhida
+      const n = col.querySelector('.rodadas'), at = n.querySelector('[aria-current]');
+      n.scrollLeft = antesX;
+      if (at.offsetLeft < n.scrollLeft || at.offsetLeft + at.offsetWidth > n.scrollLeft + n.clientWidth) n.scrollLeft = at.offsetLeft - (n.clientWidth - at.offsetWidth) / 2;
+    }
     atualizarResumoMeu();
   }
 
@@ -1632,6 +1646,12 @@
       const chip = e.target.closest('[data-obj]');
       if (chip) { e.preventDefault(); const alvo = v.querySelector('#obj-' + chip.dataset.obj); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const ir = e.target.closest('[data-ir]');
+      if (ir && st.umaRodada) {
+        e.preventDefault(); st.rodadaK = ir.dataset.ir; desenharJogos();
+        const t = v.querySelector('#g-' + st.rodadaK);
+        if (t && t.getBoundingClientRect().top < 100) window.scrollBy({ top: t.getBoundingClientRect().top - 190 });
+        return;
+      }
       if (ir) { e.preventDefault(); const alvo = v.querySelector('#g-' + ir.dataset.ir); if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const aba = e.target.closest('button[data-aba]');   // (o contêiner .sim-cols também tem data-aba)
       if (aba) { st.abaTocada = true; trocarAba(aba.dataset.aba); return; }
@@ -2027,6 +2047,7 @@
         st.meu = timeSlug ? timePorSlug(timeSlug) : null;
         if (timeSlug && !st.meu) aviso('Não achei esse time; mostrando o campeonato inteiro');
         st.compartilhado = null;
+        st.umaRodada = !!ctx.umaRodada; st.rodadaK = null;
         st.abaTocada = false;
         if (ctx.po != null && modoPO()) {
           const dec = lerLinkPO(ctx.po);

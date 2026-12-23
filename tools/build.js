@@ -122,7 +122,7 @@ const contato = mEmail && mEmail[1] ? 'Escreva para <a href="mailto:' + mEmail[1
 // casca comum: topo com a marca e um botão para o site, o texto e a navegação entre as páginas
 // cta.redirecionarComParametros: um link de cenário (?c=...) vai direto para o simulador
 function casca(p, corpo, volta, cta) {
-  cta = cta || { href: volta + '#/simulador', rotulo: 'Simular' };
+  cta = cta || { href: volta + '#/simulador/seriea27', rotulo: 'Simular' };
   const ir = cta.redirecionarComParametros
     ? '  <script>if (location.search) location.replace("' + volta + cta.redirecionarComParametros + '?" + location.search.slice(1));</script>\n' : '';
   const nav = [['brasileirao-2026/', 'Brasileirão 2026'], ['analises/noticias/', 'Notícias'], ['analises/', 'Análises']].concat(TEXTOS.map((x) => [x.caminho, x.curto]), [['jogar/draft/', 'Football Draft'], ['jogar/milhao/', 'Jogo do Milhão'], ['jogar/fast/', 'Fast Football']]);
@@ -189,7 +189,8 @@ geradas.forEach((g) => {
     '<h1>Simulador do Brasileirão feito por torcedores</h1>' +
     '<p class="lead">O Tapa na Gaveta é um simulador de campeonato: você chuta os placares dos jogos que faltam, vê a tabela mudar na hora e descobre onde o seu time termina, com os critérios de desempate do regulamento e as chances de título, vaga e rebaixamento calculadas por um modelo aberto.</p>' +
     '<p>Dá para simular ' + juntar(competicoes.map(esc)) + '. Também tem estatísticas da temporada, montagem de escalação e três jogos de futebol.</p>' +
-    '<p class="cta"><a class="btn primario" href="#/simulador">Abrir o simulador</a></p>' +
+    '<p class="cta"><a class="btn primario" href="#/simulador/seriea27">Abrir o simulador</a></p>' +
+    '<h2>Brasileirão 2027</h2><p>A tabela básica da CBF já saiu e os 380 jogos estão no <a href="#/simulador/seriea27">simulador da Série A 2027</a>, rodada por rodada. Na <a href="#/palpite/serieb">Série B 2027</a>, que começa em março e ainda não tem jogos marcados, dá para montar a classificação final com os 20 clubes.</p>' +
     '<h2>Brasileirão 2026</h2>' + campeonato +
     [['noticia', 'Notícias'], ['analise', 'Análises mais recentes']].map(([tipo, h]) => [h, ultimas.filter((a) => a.tipo === tipo)]).map(([h, xs]) => (xs.length ? '<h2>' + h + '</h2><ul class="lista-analises">' + xs.map((a) => '<li><a href="' + esc(a.caminho) + '">' + esc(a.titulo) + '</a><span>' + esc(a.descricao) + '</span><small>' + esc(a.autor) + ', ' + esc(dataTxt(a.data)) + '</small></li>').join('') + '</ul>' : '')).join('') + (ultimas.length ? '<p><a href="analises/">Todas as notícias e análises</a></p>' : '') +
     '<h2>Os jogos</h2><ul>' +
