@@ -78,9 +78,9 @@
   // ------------------------------------------------------------------ mata-mata
   // Formato de cada estadual em 2027. Em todo confronto, `a` é quem decide em casa (melhor campanha).
   // O torcedor toca em quem passa: não há placar aqui, então a "campanha geral" usada para recruzar
-  // as semifinais é a da primeira fase. A final do Paulistão ainda não tinha formato definido.
+  // as semifinais é a da primeira fase. A final do Paulistão em ida e volta é uma aposta nossa até a FPF confirmar.
   const MATA = {
-    paulista: { quartas: 1, semi: 1, final: 1, cruzaQuartas: 'geral', cruzaSemi: 'geral', aviso: 'A FPF ainda não definiu se a final é em um ou dois jogos; aqui é um só.' },
+    paulista: { quartas: 1, semi: 1, final: 2, cruzaQuartas: 'geral', cruzaSemi: 'geral', aviso: 'Final em ida e volta, com a volta na casa de quem fez a melhor campanha. A FPF ainda não tinha confirmado esse formato.' },
     carioca: { quartas: 1, semi: 2, final: 1, cruzaQuartas: 'grupo', cruzaSemi: 'grupo', neutro: true, aviso: 'Final em jogo único no Maracanã.' },
     mineiro: { quartas: 2, semi: 2, final: 2, cruzaQuartas: 'grupo', cruzaSemi: 'grupo', aviso: 'Todo o mata-mata é em ida e volta.' },
     gaucho: { quartas: 1, semi: 2, final: 2, cruzaQuartas: 'grupo', cruzaSemi: 'geral', aviso: 'Quartas em jogo único; semifinais e final em ida e volta.' }

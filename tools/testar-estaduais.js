@@ -36,6 +36,7 @@ for (const t of D.torneios) {
   for (let volta = 0; volta < 3; volta++) { m.fases.forEach((f) => f.jogos.forEach((c) => { esc[c.id] = c.a; })); m = E.mata(t, L, p, esc); }
   assert.deepStrictEqual(m.fases.map((f) => f.jogos.length), [4, 2, 1], t.id);
   assert(m.campeao, t.id);
+  if (t.id === 'paulista') assert.deepStrictEqual(m.fases.map((f) => f.idaVolta), [false, false, true]);
   const de = (s) => t.grupos.findIndex((g) => g.times.indexOf(s) >= 0);
   if (t.id !== 'paulista') { m.fases[0].jogos.forEach((c) => assert.strictEqual(de(c.a), de(c.b), t.id)); assert.notStrictEqual(de(m.fases[2].jogos[0].a), de(m.fases[2].jogos[0].b), t.id); }
   if (t.id === 'mineiro' || t.id === 'carioca') m.fases[1].jogos.forEach((c) => assert.strictEqual(de(c.a), de(c.b), t.id));
