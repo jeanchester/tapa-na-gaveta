@@ -22,6 +22,7 @@ Arquivos (todos em `ferramentas/video/`):
 | `sincronia.py` | diagnostica, mede e corrige áudio descasado |
 | `repeticoes.py` | acha palavras e frases repetidas na transcrição, para cortar de modo que sobre uma vez só |
 | `fala.py` | transcrição do sherpa-onnx → rascunho do campo `fala` (texto da legenda na tela) |
+| `vidro/` | edição "vidro líquido": motor, roteiro de exemplo, som e `LEIA.md` |
 | `fontes/` | fonte da legenda queimada (Archivo extra negrito, OFL) |
 | `escudos/` | escudos grandes (512 px) só para vídeo; o modelo usa estes primeiro e cai nos de `midia/escudos/` (128 px, ficam borrados quando ampliados) |
 
@@ -90,11 +91,18 @@ planilha de testes (ver "Versões e experimentos"): hoje, selo e chip colorido l
 marca-texto no destaque) entram como nível de teste, uma de cada vez, e só viram padrão se ganharem na planilha.
 Não troque o visual todo de um vídeo para o outro: se o perfil parecer outro, a marca enfraquece.
 
-## Edição "vidro líquido" (26/12/2026, pedido do Jean)
+## Edição "vidro líquido" (padrão desde 26/12/2026)
 
-Quando pedirem o visual novo do site no vídeo, use `ferramentas/video/vidro/` (passo a passo no `LEIA.md` de lá):
-quadro inteiro, pessoa recortada na frente do campo, painéis de vidro, escudos gigantes atrás dela e texto atrás da
-cabeça na abertura. Azul-noite, dourado, Archivo, logo e escudos continuam os mesmos.
+É o acabamento que o Jean aprovou no vídeo da Libertadores 2027 e o ponto de partida dos vídeos novos: quadro inteiro
+1080×1920, pessoa recortada na frente do campo, painéis de vidro como no site, escudos gigantes atrás dela, texto atrás
+da cabeça na abertura e som de batucada. **Leia `ferramentas/video/vidro/LEIA.md` inteiro antes de editar**: tem o
+passo a passo, o que fez o vídeo funcionar e as armadilhas. Azul-noite, dourado, Archivo, logo e escudos não mudam.
+
+Use o `modelo.html` (animação em cima, câmera embaixo; seções 2 a 6 abaixo) só quando pedirem o formato antigo ou
+quando o assunto for uma tabela ou escalação que já tem cena pronta nele. As regras de voz, números, área segura,
+cortes, legenda, sincronia e experimentos valem para os dois.
+
+Player interativo: quando pedirem HTML interativo, `vidro.py render --player` e publique a pasta `build/` como artifact.
 
 ## O que copiar do estilo do Isake
 

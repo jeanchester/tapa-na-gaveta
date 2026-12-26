@@ -1,7 +1,19 @@
-"""Efeitos e trilha sintetizados (sem banco de áudio). Lê ev.json; grava efeitos.wav, trilha.wav, voz.wav, mix.wav e os mp3."""
-import numpy as np,json,subprocess,wave
+"""Efeitos e trilha sintetizados (sem banco de áudio).
+
+  python som.py --pasta ~/w            lê ev.json (vidro.py som) e vcut.wav; grava voz, efeitos, trilha, mix e os mp3 do player
+  python som.py --banco PASTA          só exporta cada efeito como .wav, para usar em outro motor (vídeos dos jogos)
+
+Efeitos (nome no ev() do roteiro): tapa, boom, grave, pop, vidro, whoosh, riser, torcida, tecla, tique, sinos, cansa,
+plim, nota0 a nota2, caixa, carimbo, soco, alerta, coracao, falha, racha, apito, fim, foge.
+"""
+import argparse,os,numpy as np,json,subprocess,wave
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;VEL=1.1;DUR=85.4/VEL;N=int(DUR*SR)+SR
+ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument('--pasta',default='.');ap.add_argument('--banco');A=ap.parse_args()
+A.banco=A.banco and os.path.abspath(A.banco);os.chdir(os.path.expanduser(A.pasta))
+SR=48000;VEL=1.1
+EV={'eventos':[],'som':{},'dur':1} if A.banco else json.load(open('ev.json'))
+DUR=EV['dur'];SOM=EV['som'];N=int(DUR*SR)+SR
 R=np.random.default_rng(7)
 T=lambda d:np.arange(int(d*SR))/SR
 def bp(x,a,b,o=2): return sosfilt(butter(o,[a,min(b,SR/2-100)],'band',fs=SR,output='sos'),x)
@@ -86,8 +98,13 @@ def F(n):
     raise KeyError(n)
 G=dict(tapa=.5,boom=.75,grave=.5,pop=.28,vidro=.13,whoosh=.34,riser=.3,torcida=.42,tecla=.26,tique=.3,sinos=.26,cansa=.34,plim=.26,caixa=.34,carimbo=.6,soco=.62,alerta=.34,coracao=.8,falha=.36,racha=.6,apito=.26,fim=.26,foge=.4,nota0=.26,nota1=.26,nota2=.26)
 def pico(x):return x/np.max(np.abs(x))
+if A.banco:
+    os.makedirs(A.banco,exist_ok=True)
+    for n in G:
+        x=pico(F(n))*.89;o=wave.open(f'{A.banco}/{n}.wav','wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((x.T*32767).astype(np.int16).tobytes());o.close()
+    print(len(G),'efeitos em',A.banco);raise SystemExit
 sfx=np.zeros((2,N+3*SR));cache={}
-for t,n,g in json.load(open('ev.json')):
+for t,n,g in EV['eventos']:
     v=0 if n not in('tapa','tecla','pop') else R.integers(0,3)
     if(n,v)not in cache:cache[n,v]=pico(F(n))
     x=cache[n,v];i=int(t*SR);k=min(x.shape[1],sfx.shape[1]-i)
@@ -105,14 +122,14 @@ cx=[norm(bp(ruido(.1),1500,8500)*np.exp(-T(.1)*50)+.3*np.sin(2*np.pi*210*T(.1))*
 tam=[norm(np.sin(2*np.pi*f*T(.07))*np.exp(-T(.07)*70)+.4*hp(ruido(.07),3500)*np.exp(-T(.07)*160)) for f in(860,1010)]
 gan=[norm(bp(ruido(.05),6000,13000)*np.exp(-T(.05)*k)) for k in(60,110)]
 palma=norm(sum(np.r_[np.zeros(int(o*SR)),bp(ruido(.12),900,3500)*np.exp(-T(.12)*45)][:int(.12*SR)] for o in(0,.007,.013)))
-MORTE=(35.95/VEL,37.75/VEL);BREAK=[(5.25/VEL,5.75/VEL),(24.2/VEL,25.2/VEL),MORTE,(43.4/VEL,43.9/VEL),(67.0/VEL,67.75/VEL),(84.85/VEL,99)]
+DESDE=SOM.get('desde',0);BREAK=[(a/VEL,b/VEL) for a,b in SOM.get('pausas',[])]
 para=lambda t:any(a<=t<e for a,e in BREAK)
 teleco=[1,0,1,0,0,1,0,1,0,1,0,1,1,0,1,0];nb=int(DUR/s16)+1
 for k in range(nb):
     t=k*s16+R.normal(0,.0025);c=t*VEL
     if para(t):continue
     p=k%16;q=k%4;bar=k//16
-    cheio=c>5.6;forte=66.2<c<73 or 21.8<c<25.3 or 28.4<c<34.4 or 58.7<c<66.3
+    cheio=c>DESDE;forte=any(a<c<e for a,e in SOM.get('fortes',[]))
     if cheio:
         if p in(4,12):bota(surdo,t,.75)
         if p in(0,8):bota(surdo2,t,.5)
@@ -128,12 +145,12 @@ barra=4*b*1
 for j in range(int(DUR/barra)+1):
     t0=j*barra;bx,ns=AC[j%4];d=barra+.25;t=T(d);e=np.minimum(t/.12,1)*np.minimum((d-t)/.25,1)
     L=[sum(np.sin(2*np.pi*f*q*t+h)+.35*np.sign(np.sin(2*np.pi*f*q*t))for f in ns)for q,h in((.9975,0),(1.0025,1.2))];pad=np.stack([lp(x,1300) for x in L])*e
-    bota(pad,t0,.032 if t0*VEL>5.6 else .05)
+    bota(pad,t0,.032 if t0*VEL>DESDE else .05)
     for k in range(8):
         tt=t0+k*b/2
         if not para(tt):bota(sat(lp(np.sign(np.sin(2*np.pi*bx*T(b*.46)))*np.exp(-T(b*.46)*5),420),1.5),tt,.2 if k in(0,3,6) else .1)
 # torcida de fundo na reta final
-q=multid(7.5,.5,.8);bota(pico(q),66.4/VEL,.16)
+if SOM.get('torcida') is not None:q=multid(7.5,.5,.8);bota(pico(q),SOM['torcida']/VEL,.16)
 trl=tr[:,:N];trl/=np.max(np.abs(trl))/.85
 i=int(DUR*SR)
 fade=np.ones(N);fade[i-int(.25*SR):i]=np.linspace(1,0,int(.25*SR));fade[i:]=0;trl*=fade;sfx*=fade
@@ -149,7 +166,7 @@ def grava(n,x):
     x=np.clip(x,-1,1);o=wave.open(n,'wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((x.T[:i]*32767).astype(np.int16).tobytes());o.close()
 def lim(x):
     p=np.abs(x).max(0);p=np.maximum.reduceat(p,np.arange(0,len(p),240)).repeat(240)[:x.shape[1]];g=np.minimum(1,.93/np.maximum(p,1e-6));g=-np.max(-np.stack([np.roll(g,k*240) for k in(-1,0,1)]),0);g=np.convolve(g,np.ones(480)/480,'same');return x*np.minimum(g,1)
-mix=lim(mix);grava('mix.wav',mix);grava('voz2.wav',np.stack([v,v])*.95);grava('efeitos.wav',efeitos);grava('trilha.wav',trilha);grava('toque.wav',np.pad(cache['tapa',0]*.5,((0,0),(0,N)))[:,:N])
+mix=lim(mix);grava('mix.wav',mix);grava('voz2.wav',np.stack([v,v])*.95);grava('efeitos.wav',efeitos);grava('trilha.wav',trilha);grava('toque.wav',np.pad(pico(F('tapa'))*.5,((0,0),(0,N)))[:,:N])
 db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print('rms voz',db(v[:i]),'sfx',db(efeitos),'trilha',db(trilha))
 for n,o in(('voz2','voz'),('efeitos','efeitos'),('trilha','trilha')):run(f'ffmpeg -v error -y -i {n}.wav -b:a 128k build/{o}.mp3')
 run('ffmpeg -v error -y -t 0.6 -i toque.wav -b:a 128k build/toque.mp3;ffmpeg -nostats -hide_banner -i mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -12')
