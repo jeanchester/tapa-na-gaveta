@@ -54,11 +54,6 @@ def wiki(**p):
     return json.loads(baixar('https://pt.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'format': 'json', 'formatversion': 2, **p})))
 
 
-def texto(titulo):
-    p = wiki(action='query', titles=titulo, redirects=1, prop='revisions', rvprop='content', rvslots='main')['query']['pages'][0]
-    return p['title'], (p.get('revisions') or [{}])[0].get('slots', {}).get('main', {}).get('content', '')
-
-
 def arquivo_do_escudo(wt):
     for campo in ('escudo', 'imagem', 'logo', 'emblema'):
         m = re.search(r'^\s*\|\s*' + campo + r'\s*=\s*(?:\[\[)?\s*(?:(?:Ficheiro|Arquivo|Imagem|File|Image)\s*:)?\s*([^|\]\n{}<]+\.(?:svg|png|jpe?g|gif|webp))', wt, re.I | re.M)
@@ -73,30 +68,52 @@ def url_da_imagem(nome):
     return i and (i.get('thumburl') or i.get('url'))
 
 
+def candidatos(busca):
+    """Até 8 verbetes da busca, com categorias, imagem principal e texto."""
+    base = {'action': 'query', 'generator': 'search', 'gsrsearch': busca, 'gsrlimit': 8, 'redirects': 1,
+            'prop': 'categories|pageimages|revisions', 'cllimit': 'max', 'piprop': 'name', 'pilicense': 'any', 'pilimit': 'max',
+            'rvprop': 'content', 'rvslots': 'main'}
+    paginas, mais = {}, {}
+    for _ in range(6):
+        r = wiki(**base, **mais)
+        for p in r.get('query', {}).get('pages', []):
+            a = paginas.setdefault(p['title'], {'indice': p.get('index', 99), 'cats': [], 'img': None, 'wt': ''})
+            a['cats'] += [simples(c['title']) for c in p.get('categories', [])]
+            a['img'] = a['img'] or p.get('pageimage')
+            a['wt'] = a['wt'] or (p.get('revisions') or [{}])[0].get('slots', {}).get('main', {}).get('content', '')
+        if 'continue' not in r:
+            break
+        mais = r['continue']
+    return sorted(paginas.items(), key=lambda x: x[1]['indice'])
+
+
 def da_wikipedia(nome, uf):
     base = re.sub(r'-[A-Z]{2}$', '', nome)
     chaves = [t for t in simples(base).split() if t not in GENERICAS] or simples(base).split()
-    if VERBETE.get(nome):
-        titulos = [VERBETE[nome]]
-    else:
-        titulos = [r['title'] for q in (f'{base} futebol clube {ESTADOS[uf]}', f'{base} esporte clube {uf}')
-                   for r in wiki(action='query', list='search', srsearch=q, srlimit=8)['query']['search']]
-    for t in dict.fromkeys(titulos):
-        titulo, wt = texto(t)
-        if not VERBETE.get(nome):
-            alvo = ' ' + simples(titulo) + ' ' + simples(wt[:600]) + ' '
-            if not all(f' {c} ' in alvo for c in chaves) or chaves[0] not in simples(titulo):
+    recusas = {}
+    for busca in (f'{base} clube de futebol {ESTADOS[uf]}', f'{base} futebol {uf}', f'"{base}" futebol'):
+        for titulo, a in candidatos(busca):
+            wt = a['wt']
+            alvo = ' ' + simples(titulo) + ' ' + simples(wt[:1500]) + ' '
+            if not all(f' {c} ' in alvo for c in chaves) or chaves[0] not in simples(titulo).replace(' ', ''):
+                recusas[titulo] = 'nome'
                 continue
-            if not re.search(r'info\s*/\s*clube|info\s+clube', wt[:3000], re.I):
+            if not any('clubes de futebol' in c or 'equipes de futebol' in c for c in a['cats']):
+                recusas[titulo] = 'não é clube de futebol'
                 continue
-            if f' {ESTADOS[uf]} ' not in ' ' + simples(wt[:5000]) + ' ' and f'-{uf}' not in wt[:5000]:
+            if not any(c.endswith(' ' + ESTADOS[uf]) or f' {ESTADOS[uf]} ' in c + ' ' for c in a['cats']) and f' {ESTADOS[uf]} ' not in ' ' + simples(wt[:2500]) + ' ':
+                recusas[titulo] = 'outro estado'
                 continue
-            if re.search(r'futsal|feminino|temporada|campeonato|est[aá]dio', titulo, re.I):
-                continue
-        arq = arquivo_do_escudo(wt)
-        url = arq and url_da_imagem(arq)
-        if url:
-            return url, f'wikipedia: {titulo} ({arq})'
+            arq = arquivo_do_escudo(wt)
+            if not arq and a['img'] and re.search(r'\.(png|svg|gif)$|escudo|logo|bras[aã]o', a['img'], re.I):
+                arq = a['img']
+            if arq and re.search(r'camisa|uniforme|kit|est[aá]dio|mapa|bandeira|flag', arq, re.I):
+                arq = None
+            url = arq and url_da_imagem(arq)
+            if url:
+                return url, f'wikipedia: {titulo} ({arq})'
+            recusas[titulo] = f'sem escudo (principal: {a["img"]})'
+    print('  sem', nome, uf, list(recusas.items())[:6])
     return None
 
 
