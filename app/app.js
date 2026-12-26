@@ -434,14 +434,16 @@
     return b ? '<svg class="bdr" viewBox="0 0 20 14" aria-hidden="true" focusable="false">' + b + '</svg>' : '';
   }
 
-  // seletor de competições das telas do simulador: a aberta num botão (que mostra todas, em grupos) e,
-  // ao lado, só as do mesmo grupo. [id, rota, nome, bandeira]
+  // seletor de competições das telas do simulador: um campo com a aberta, que mostra todas em grupos.
+  // [id, rota, nome, bandeira]
   const COMPETICOES = [
-    ['Brasileirão', [['seriea27', 'simulador/seriea27', 'Série A 2027', 'seriea'], ['serieb27', 'palpite/serieb', 'Série B 2027', 'serieb'], ['seriea', 'simulador', 'Série A 2026', 'seriea'], ['serieb', 'simulador/serieb', 'Série B 2026', 'serieb']]],
+    ['Brasileirão', [['seriea27', 'simulador/seriea27', 'Série A 2027', 'seriea'], ['serieb27', 'palpite/serieb', 'Série B 2027', 'serieb']]],
     ['Estaduais e Copinha', [['copinha', 'estaduais/copinha', 'Copinha', 'copinha'], ['paulista', 'estaduais/paulista', 'Paulistão', 'estaduais'], ['carioca', 'estaduais/carioca', 'Carioca', 'estaduais'], ['mineiro', 'estaduais/mineiro', 'Mineiro', 'estaduais'], ['gaucho', 'estaduais/gaucho', 'Gauchão', 'estaduais']]],
     ['Conmebol', [['libertadores', 'libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'sulamericana', 'Sul-Americana', 'sulamericana']]],
     ['Europa', [['champions', 'simulador/champions', 'Champions', 'champions'], ['premier', 'simulador/premier', 'Premier League', 'premier'], ['laliga', 'simulador/laliga', 'La Liga', 'laliga'], ['italiano', 'simulador/italiano', 'Italiano', 'italiano'], ['bundesliga', 'simulador/bundesliga', 'Bundesliga', 'bundesliga'], ['frances', 'simulador/frances', 'Francês', 'frances']]]
   ];
+  // temporada encerrada: fora da lista, mas o link antigo continua abrindo e mostra o nome certo
+  const ENCERRADAS = [['seriea', 'simulador', 'Série A 2026', 'seriea'], ['serieb', 'simulador/serieb', 'Série B 2026', 'serieb']];
   // as telas chamam a mesma competição por nomes diferentes
   const APELIDO = { palpite: 'seriea27', 'palpite/serieb': 'serieb27' };
   let compAberta = 'seriea27';
@@ -449,10 +451,10 @@
   const linkComp = ([id, rota, nome, bd]) => '<a href="#/' + rota + '"' + (id === compAberta ? ' aria-current="page"' : '') + '>' + bandeira(bd) + esc(nome) + '</a>';
   function fileiraComps(ativo) {
     compAberta = APELIDO[ativo] || ativo;
-    const grupo = grupoDe(compAberta)[1], c = grupo.find((x) => x[0] === compAberta) || grupo[0];
-    return '<div class="comp-barra"><button type="button" class="comp-atual" data-act="competicoes" aria-haspopup="dialog" aria-label="' + esc(c[2]) + ', trocar de competição">' +
-      bandeira(c[3]) + esc(c[2]) + '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
-      '<nav class="comp-sel" aria-label="Competições parecidas">' + grupo.filter((x) => x !== c).map(linkComp).join('') + '</nav></div>';
+    const lista = COMPETICOES.flatMap((g) => g[1]), c = lista.concat(ENCERRADAS).find((x) => x[0] === compAberta) || lista[0];
+    return '<div class="comp-campo"><button type="button" data-act="competicoes" aria-haspopup="dialog">' + bandeira(c[3]) +
+      '<span class="cc-txt"><span>Competição</span><b>' + esc(c[2]) + '</b></span><span class="cc-mais">' + lista.length + ' opções</span>' +
+      '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>';
   }
   function abrirCompeticoes() {
     const corpo = janela('Competições', COMPETICOES.map(([titulo, cs]) => '<h3>' + titulo + '</h3><nav class="comp-grade" aria-label="' + titulo + '">' + cs.map(linkComp).join('') + '</nav>').join(''), { classe: 'jan-comps' });
