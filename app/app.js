@@ -328,6 +328,7 @@
     const act = b.dataset.act;
     if (act === 'tema') { const t = escuroAgora() ? 'light' : 'dark'; aplicarTema(t); aviso(t === 'dark' ? 'Tema escuro' : 'Tema claro'); }
     else if (act === 'recarregar') location.reload();
+    else if (act === 'competicoes') abrirCompeticoes();
   });
   // fileiras que rolam de lado (competições, rodadas): no dedo já rolam; com mouse, dá para arrastar.
   // Arrastou mais de 6 px: o clique que vem no fim não abre o link em que o mouse soltou.
@@ -433,22 +434,29 @@
     return b ? '<svg class="bdr" viewBox="0 0 20 14" aria-hidden="true" focusable="false">' + b + '</svg>' : '';
   }
 
-  // fileira de competições das telas do simulador: primeiro o que é de 2027, depois as que têm tabela.
-  // ativo: 'palpite', 'libertadores', 'sulamericana' ou o id da competição. Sem a lista na mão, ela entra depois
-  const DE_2027 = [['simulador/seriea27', 'Série A 2027', 'seriea'], ['estaduais/copinha', 'Copinha', 'copinha'], ['estaduais/paulista', 'Estaduais', 'estaduais'], ['palpite/serieb', 'Série B 2027', 'serieb'], ['libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'Sul-Americana', 'sulamericana']];
-  let listaComps = null;
-  function fileiraComps(ativo, comps) {
-    const chip = (href, id, bd, n) => '<a href="' + href + '"' + (id === ativo || (id === 'estaduais/paulista' && ativo === 'estaduais') || (id === 'simulador/seriea27' && /^(palpite|seriea27)$/.test(ativo)) ? ' aria-current="page"' : '') + '>' + bandeira(bd) + esc(n) + '</a>';
-    const ligas = (cs) => cs.filter((c) => c.id !== 'seriea27').map((c) => chip('#/simulador' + (c.id === 'seriea' ? '' : '/' + c.id), c.id, c.id, c.curto)).join('');
-    if (comps) listaComps = comps;
-    else if (!listaComps) {
-      fetch('shared/competicoes.json').then((r) => r.json()).then((c) => {
-        listaComps = c.lista;
-        const nav = $('.sim-topo .comp-sel[data-falta]');
-        if (nav) { nav.removeAttribute('data-falta'); nav.removeAttribute('data-rolada'); nav.insertAdjacentHTML('beforeend', ligas(c.lista)); }
-      }).catch(() => { /* sem a lista: ficam as de 2027 */ });
-    }
-    return '<nav class="comp-sel" aria-label="Competição"' + (listaComps ? '' : ' data-falta') + '>' + DE_2027.map(([id, n, bd]) => chip('#/' + id, id, bd, n)).join('') + (listaComps ? ligas(listaComps) : '') + '</nav>';
+  // seletor de competições das telas do simulador: a aberta num botão (que mostra todas, em grupos) e,
+  // ao lado, só as do mesmo grupo. [id, rota, nome, bandeira]
+  const COMPETICOES = [
+    ['Brasileirão', [['seriea27', 'simulador/seriea27', 'Série A 2027', 'seriea'], ['serieb27', 'palpite/serieb', 'Série B 2027', 'serieb'], ['seriea', 'simulador', 'Série A 2026', 'seriea'], ['serieb', 'simulador/serieb', 'Série B 2026', 'serieb']]],
+    ['Estaduais e Copinha', [['copinha', 'estaduais/copinha', 'Copinha', 'copinha'], ['paulista', 'estaduais/paulista', 'Paulistão', 'estaduais'], ['carioca', 'estaduais/carioca', 'Carioca', 'estaduais'], ['mineiro', 'estaduais/mineiro', 'Mineiro', 'estaduais'], ['gaucho', 'estaduais/gaucho', 'Gauchão', 'estaduais']]],
+    ['Conmebol', [['libertadores', 'libertadores', 'Libertadores', 'libertadores'], ['sulamericana', 'sulamericana', 'Sul-Americana', 'sulamericana']]],
+    ['Europa', [['champions', 'simulador/champions', 'Champions', 'champions'], ['premier', 'simulador/premier', 'Premier League', 'premier'], ['laliga', 'simulador/laliga', 'La Liga', 'laliga'], ['italiano', 'simulador/italiano', 'Italiano', 'italiano'], ['bundesliga', 'simulador/bundesliga', 'Bundesliga', 'bundesliga'], ['frances', 'simulador/frances', 'Francês', 'frances']]]
+  ];
+  // as telas chamam a mesma competição por nomes diferentes
+  const APELIDO = { palpite: 'seriea27', 'palpite/serieb': 'serieb27' };
+  let compAberta = 'seriea27';
+  const grupoDe = (id) => COMPETICOES.find((g) => g[1].some((c) => c[0] === id)) || COMPETICOES[0];
+  const linkComp = ([id, rota, nome, bd]) => '<a href="#/' + rota + '"' + (id === compAberta ? ' aria-current="page"' : '') + '>' + bandeira(bd) + esc(nome) + '</a>';
+  function fileiraComps(ativo) {
+    compAberta = APELIDO[ativo] || ativo;
+    const grupo = grupoDe(compAberta)[1], c = grupo.find((x) => x[0] === compAberta) || grupo[0];
+    return '<div class="comp-barra"><button type="button" class="comp-atual" data-act="competicoes" aria-haspopup="dialog" aria-label="' + esc(c[2]) + ', trocar de competição">' +
+      bandeira(c[3]) + esc(c[2]) + '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      '<nav class="comp-sel" aria-label="Competições parecidas">' + grupo.filter((x) => x !== c).map(linkComp).join('') + '</nav></div>';
+  }
+  function abrirCompeticoes() {
+    const corpo = janela('Competições', COMPETICOES.map(([titulo, cs]) => '<h3>' + titulo + '</h3><nav class="comp-grade" aria-label="' + titulo + '">' + cs.map(linkComp).join('') + '</nav>').join(''), { classe: 'jan-comps' });
+    corpo.addEventListener('click', (e) => { if (e.target.closest('a')) fecharJanela(); });
   }
 
   window.TNG = { carregarAba, bandeira, fileiraComps, duas, criador, cartoes, comV, VERSAO, CONTATO, contatoHtml, INSTITUCIONAL, MENU, TIMES_RODAPE, ARTIFACT, RELEASE, KEY, loadJson, saveJson, loadStr, saveStr, esc, aviso, aba, render, reportError, APPS, app, playUrl, ICON, parse, script, janela, fecharJanela, enderecoSite, urlBase, LOGO };

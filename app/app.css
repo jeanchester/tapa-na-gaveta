@@ -1662,3 +1662,22 @@ body.rolou .head { background-color: rgba(11,22,64,.8); -webkit-backdrop-filter:
 .es-gr button b { min-width: 22px; text-align: right; }
 .es-gr button:active { transform: scale(.985); }
 .es-gr button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+
+/* seletor de competições: a aberta em branco (abre todas) e as do mesmo grupo ao lado */
+.comp-barra { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.sim-topo > .comp-barra { grid-column: 1 / -1; margin-top: 20px; }
+.sim-topo > .comp-barra + .page-head { padding-top: 0; }
+.comp-atual { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin-top: 2px; padding: 0 10px 0 12px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #0b1640; font: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: transform var(--t-toque) var(--ease-out); }
+.comp-atual:active { transform: scale(.97); }
+.comp-atual .bdr { width: 15px; height: 10.5px; border-radius: 1.5px; box-shadow: 0 0 0 .5px rgba(11,22,64,.5); }
+.comp-atual .seta { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.comp-barra > .comp-sel { flex: 1; min-width: 0; margin: 0 calc(-1 * var(--pad, 16px)) 14px 0; padding: 2px var(--pad, 16px) 2px 0; }
+.jan-comps h3 { margin: 14px 0 2px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.comp-grade { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.comp-grade a { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 8px; border-bottom: 1px solid var(--line-2); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.comp-grade a:active { transform: scale(.985); }
+.comp-grade a[aria-current="page"] { background: var(--ink); border-color: var(--ink); border-radius: var(--r); color: var(--bg); font-weight: 800; }
+.comp-grade .bdr { flex: none; width: 18px; height: 12.6px; border-radius: 1.5px; box-shadow: 0 0 0 .5px rgba(0,0,0,.35); }
+@media (max-width: 599px) {
+  dialog.janela.jan-comps { width: 100%; max-width: 100%; max-height: 88%; margin: auto 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+}
