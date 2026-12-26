@@ -58,7 +58,7 @@ visual, é tirar o enfeite ou trocar por algo mais enxuto dentro da identidade d
 |---|---|---|
 | 1 | gradiente roxo e azul | cor chapada do padrão do site (azul-noite, dourado); nada de degradê |
 | 2 | neon em cima de preto | o fundo é azul-noite; brilho só no dourado do que importa (ver "O que fica") |
-| 3 | efeito de vidro nos cards | cartão opaco `#0f1733`, sem blur nem transparência |
+| 3 | efeito de vidro nos cards | no `modelo.html`, cartão opaco `#0f1733`; vidro só na edição "vidro líquido" (`ferramentas/video/vidro/`), que segue o visual do site desde 22/12/2026 |
 | 4 | sombra desproporcional | sem sombra grande; separar com borda fina ou diferença de tom |
 | 5 | eyebrow em todo título | `selo` só quando diz algo que o título não diz (data, competição); nunca em toda cena |
 | 6 | tag de "ao vivo" | nada de bolinha pulsando, "ao vivo", "novo", "destaque" sem ser verdade |
@@ -89,6 +89,12 @@ planilha de testes (ver "Versões e experimentos"): hoje, selo e chip colorido l
 (`semPilulas: true` no roteiro tira os dois). Outras inspirações de design (tabela em filetes, número gigante,
 marca-texto no destaque) entram como nível de teste, uma de cada vez, e só viram padrão se ganharem na planilha.
 Não troque o visual todo de um vídeo para o outro: se o perfil parecer outro, a marca enfraquece.
+
+## Edição "vidro líquido" (26/12/2026, pedido do Jean)
+
+Quando pedirem o visual novo do site no vídeo, use `ferramentas/video/vidro/` (passo a passo no `LEIA.md` de lá):
+quadro inteiro, pessoa recortada na frente do campo, painéis de vidro, escudos gigantes atrás dela e texto atrás da
+cabeça na abertura. Azul-noite, dourado, Archivo, logo e escudos continuam os mesmos.
 
 ## O que copiar do estilo do Isake
 
