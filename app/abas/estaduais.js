@@ -76,12 +76,10 @@
   }
 
   // ================================================================== tela
-  const abas = () => [['copinha', 'Copinha']].concat(st.D.torneios.map((t) => [t.id, t.nome]));
   function topoHtml() {
     const cop = !st.t;
     return '<div class="page-head"><div class="kicker">' + (cop ? 'Copa São Paulo de Futebol Júnior 2027' : 'Estadual 2027') + '</div><h1>' + (cop ? 'Quem passa na Copinha?' : 'Simulador do ' + esc(st.t.nome)) + '</h1><p>' +
-      (cop ? 'Toque nos dois que passam em cada grupo: o primeiro toque é o 1º lugar.' : 'Chute os placares e veja quem vai às quartas.') + '</p></div>' +
-      '<nav class="comp-sel es-sel" aria-label="Torneio">' + abas().map(([id, n]) => '<a href="#/estaduais/' + id + '"' + ((st.t ? st.t.id : 'copinha') === id ? ' aria-current="page"' : '') + '>' + esc(n) + '</a>').join('') + '</nav>';
+      (cop ? 'Toque nos dois que passam em cada grupo: o primeiro toque é o 1º lugar.' : 'Chute os placares e veja quem vai às quartas.') + '</p></div>';
   }
   function desenhar() {
     const foco = document.activeElement && document.activeElement.dataset && document.activeElement.matches('input.gol') ? [document.activeElement.dataset.c, document.activeElement.dataset.l] : null;
@@ -204,7 +202,7 @@
         const aberto = st.L.jogos.filter((j) => !j.feito).map((j) => st.t.jogos[+j.id][0]);
         st.rodada = aberto.length ? Math.min(...aberto) : st.t.jogos[st.t.jogos.length - 1][0];
       }
-      view.innerHTML = '<div class="sim-topo">' + T.fileiraComps(st.t ? 'estaduais' : 'estaduais/copinha') + topoHtml() + '</div><div id="es-painel"></div>';
+      view.innerHTML = '<div class="sim-topo">' + T.fileiraComps(st.t ? st.t.id : 'copinha') + topoHtml() + '</div><div id="es-painel"></div>';
       document.title = (st.t ? 'Simulador do ' + st.t.nome + ' 2027' : 'Copinha 2027') + ' · Tapa na Gaveta';
       desenhar();
       view.addEventListener('click', clique); view.addEventListener('input', digitado); view.addEventListener('change', mudou);
