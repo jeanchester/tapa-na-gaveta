@@ -1663,18 +1663,22 @@ body.rolou .head { background-color: rgba(11,22,64,.8); -webkit-backdrop-filter:
 .es-gr button:active { transform: scale(.985); }
 .es-gr button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
 
-/* seletor de competições: um campo claro, como o de escolher o time */
-.comp-campo { margin: 4px 0 14px; }
-.sim-topo > .comp-campo { grid-column: 1 / -1; margin-top: 20px; }
-.sim-topo > .comp-campo + .page-head { padding-top: 0; }
-.comp-campo button { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 420px; min-height: 56px; padding: 7px 12px 7px 14px; border: 0; border-radius: var(--r); background: #fff; color: #0b1640; font: inherit; text-align: left; cursor: pointer; transition: transform var(--t-toque) var(--ease-out); }
-.comp-campo button:active { transform: scale(.985); }
-.comp-campo .bdr { flex: none; width: 26px; height: 18.2px; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(11,22,64,.5); }
+/* seletor de competições: placa de vidro sobre a faixa azul, o único título da tela */
+.comp-campo { margin: 4px 0 14px; min-width: 0; }
+.sim-topo > .comp-campo { grid-column: 1 / -1; margin: 16px 0 0; }
+.sim-topo > .comp-campo + .page-head { padding: 0; }
+.sim-topo > .comp-campo + .page-head .carimbo:empty { display: none; }
+.comp-campo button { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 460px; min-height: 72px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: var(--r-lg);
+  background: rgba(255,255,255,.13); color: #fff; font: inherit; text-align: left; cursor: pointer;
+  -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 22px rgba(150,180,255,.22), 0 10px 26px rgba(0,0,0,.34);
+  transition: transform var(--t-toque) var(--ease-out); }
+.comp-campo button:active { transform: scale(.975); }
+.comp-campo .bdr { flex: none; width: 34px; height: 23.8px; border-radius: 3px; box-shadow: 0 0 0 .5px rgba(255,255,255,.5); }
 .cc-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.cc-txt span { font-size: 12px; font-weight: 600; color: #4a557c; }
-.cc-txt b { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cc-mais { flex: none; font-size: 12px; font-weight: 700; color: #4a557c; }
-.comp-campo .seta { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cc-txt span { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.72); }
+.cc-txt b { font: 900 25px/1.15 var(--f-num); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.comp-campo .seta { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .jan-comps h3 { margin: 14px 0 2px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .comp-grade { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 .comp-grade a { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 8px; border-bottom: 1px solid var(--line-2); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
@@ -1684,3 +1688,27 @@ body.rolou .head { background-color: rgba(11,22,64,.8); -webkit-backdrop-filter:
 @media (max-width: 599px) {
   dialog.janela.jan-comps { width: 100%; max-width: 100%; max-height: 88%; margin: auto 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
 }
+
+/* mata-mata dos estaduais e da Copinha: confrontos em linhas, toque em quem passa */
+.es-partes { display: flex; margin-bottom: 12px; }
+.es-partes button { flex: 1; min-height: 40px; }
+.es-fase h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 2px 2px; font: 900 20px/1.2 var(--f-num); }
+.es-fase h2 small { font-family: var(--f-text); font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.es-fase ul, .es-chave { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 18px; }
+.es-conf { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.es-conf p { margin: 0 8px 4px; font-size: 12px; color: var(--ink-3); }
+.es-lado { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 8px; border-radius: var(--r); font-weight: 700; font-size: 15px; text-align: left; transition: transform var(--t-toque) var(--ease-out); }
+.es-lado:active:not(:disabled) { transform: scale(.985); }
+.es-lado img { width: 28px; height: 28px; object-fit: contain; }
+.es-lado .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.es-lado .num { font-size: 13px; }
+.es-lado[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.es-lado.vazio { color: var(--ink-3); font-weight: 600; }
+.es-fases { margin-bottom: 6px; overflow-x: auto; }
+.es-fases button { min-width: max-content; padding: 0 8px; }
+.es-vazio { margin: 8px 2px 14px; color: var(--ink-2); font-size: 14px; }
+.es-campeao { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; padding: 12px 14px; border-radius: var(--r-lg); border: 2px solid var(--gold); }
+.es-campeao img, .es-campeao .crest { width: 52px; height: 52px; object-fit: contain; }
+.es-campeao span:not(.crest) { display: flex; flex-direction: column; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.es-campeao b { font: 900 26px/1.1 var(--f-num); color: var(--ink); }
+.es-partes button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--brand); }

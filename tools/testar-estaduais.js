@@ -26,6 +26,35 @@ for (const t of D.torneios) {
 assert.strictEqual(D.copinha.grupos.length, 32);
 assert.strictEqual(E.clubeDaEspn(D.torneios.find((t) => t.id === 'carioca'), 'Sampaio Correa RJ'), 'sam');
 assert.strictEqual(E.clubeDaEspn(D.torneios.find((t) => t.id === 'paulista'), 'EC Noroeste'), 'nor');
+// mata-mata: com a primeira fase completa, escolher sempre quem decide em casa leva a um campeão
+for (const t of D.torneios) {
+  const L = E.preparar(t), p = {}, esc = {};
+  L.jogos.forEach((j, k) => { p[j.chave] = [(k * 7) % 3, (k * 5) % 2]; });
+  let m = E.mata(t, L, p, esc);
+  assert.strictEqual(m.fases[0].jogos.length, 4, t.id);
+  assert.strictEqual(m.campeao, null);
+  for (let volta = 0; volta < 3; volta++) { m.fases.forEach((f) => f.jogos.forEach((c) => { esc[c.id] = c.a; })); m = E.mata(t, L, p, esc); }
+  assert.deepStrictEqual(m.fases.map((f) => f.jogos.length), [4, 2, 1], t.id);
+  assert(m.campeao, t.id);
+  const de = (s) => t.grupos.findIndex((g) => g.times.indexOf(s) >= 0);
+  if (t.id !== 'paulista') { m.fases[0].jogos.forEach((c) => assert.strictEqual(de(c.a), de(c.b), t.id)); assert.notStrictEqual(de(m.fases[2].jogos[0].a), de(m.fases[2].jogos[0].b), t.id); }
+  if (t.id === 'mineiro' || t.id === 'carioca') m.fases[1].jogos.forEach((c) => assert.strictEqual(de(c.a), de(c.b), t.id));
+  for (const f of m.fases) for (const c of f.jogos) { const q = E.chancePassa(L, c.a, c.b, c.jogos, m.neutro); assert(q > 0 && q < 1, t.id + ' ' + q); }
+}
+// Copinha: 32 grupos prontos dão 63 jogos; um grupo mexido derruba só o que dependia dele
+{
+  const G = D.copinha.grupos, cl = {}, esc = {};
+  G.forEach((g) => { cl[g.n] = [0, 1]; });
+  let c = E.copinha(G, cl, esc);
+  assert.deepStrictEqual([c.fases[0].jogos[0].a, c.fases[0].jogos[0].b, c.fases[0].jogos[1].a, c.fases[0].jogos[1].b], ['1:0', '2:1', '2:0', '1:1']);
+  for (let v = 0; v < 6; v++) { c.fases.forEach((f) => f.jogos.forEach((j) => { if (j.id) esc[j.id] = j.a; })); c = E.copinha(G, cl, esc); }
+  assert.strictEqual(c.fases.reduce((s, f) => s + f.jogos.filter((j) => j.venc).length, 0), 63);
+  assert(c.campeao);
+  cl[1] = [2, 3];
+  c = E.copinha(G, cl, esc);
+  assert.strictEqual(c.campeao, null);
+  assert.strictEqual(c.fases[0].jogos.filter((j) => j.venc).length, 30);
+}
 console.log('estaduais: ok');
 
 // nomes como a ESPN escreve (conferidos em 26/12/2026)

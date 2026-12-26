@@ -453,7 +453,7 @@
     compAberta = APELIDO[ativo] || ativo;
     const lista = COMPETICOES.flatMap((g) => g[1]), c = lista.concat(ENCERRADAS).find((x) => x[0] === compAberta) || lista[0];
     return '<div class="comp-campo"><button type="button" data-act="competicoes" aria-haspopup="dialog">' + bandeira(c[3]) +
-      '<span class="cc-txt"><span>Competição</span><b>' + esc(c[2]) + '</b></span><span class="cc-mais">' + lista.length + ' opções</span>' +
+      '<span class="cc-txt"><span>Competição</span><b>' + esc(c[2]) + '</b></span>' +
       '<svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>';
   }
   function abrirCompeticoes() {

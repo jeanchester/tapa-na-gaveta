@@ -265,8 +265,8 @@
       '<option value="' + esc(t.slug) + '"' + (meu && meu.i === t.i ? ' selected' : '') + '>' + esc(nome(t)) + '</option>').join('');
     v.innerHTML =
       '<div class="sim-topo">' + seletorComp() + '<div class="page-head">' +
-      '<h1>' + (meu ? 'Simulador ' + esc(de_(meu)) : esc(TITULO[st.comp.id] || 'Simulador')) + '</h1>' +
-      '<p id="sim-frase">' + (faltam ? 'Faltam <b class="num">' + faltam + '</b> jogos. Chute os placares e veja como termina a tabela.' : 'O campeonato terminou. Esta é a tabela final.') + '</p>' +
+      '<h1 class="sr">' + (meu ? 'Simulador ' + esc(de_(meu)) : esc(TITULO[st.comp.id] || 'Simulador')) + '</h1>' +
+      '<p id="sim-frase" class="sr">' + (faltam ? 'Faltam <b class="num">' + faltam + '</b> jogos. Chute os placares e veja como termina a tabela.' : 'O campeonato terminou. Esta é a tabela final.') + '</p>' +
       '<div class="carimbo" id="carimbo"></div></div><div class="resumo" id="resumo" aria-live="polite"></div></div>' +
       (st.compartilhado ? '<div class="faixa"><div><b>Você está vendo o cenário de outra pessoa.</b><span>Os seus placares continuam guardados.</span></div>' +
         '<div class="faixa-acoes"><button class="btn primario" data-a="revelar">' + ICON.revela + 'Revelar a tabela</button><button class="btn" data-a="usar-comp">Usar e editar</button><button class="link-btn" data-a="sair-comp">Voltar ao meu</button></div></div>' : '') +
@@ -279,6 +279,7 @@
       '<button class="link-btn mais-pc" data-a="partilhar">' + ICON.partilha + 'Compartilhar</button>' +
       (fim ? '' : '<button class="link-btn" data-a="salvar-cen">' + ICON.salvar + 'Salvar cenário</button>' +
         '<button class="link-btn" data-a="cenarios">' + ICON.pasta + 'Cenários</button>') +
+      (st.comp.id === 'seriea27' ? '<a class="link-btn" href="#/palpite">' + ICON.pasta + 'Montar só a classificação</a>' : '') +
       '<a class="link-btn so-cel" href="#/estatisticas">' + ICON.revela + 'Estatísticas</a>' +
       (fim ? '' : '<div class="vis-sel" role="group" aria-label="Como ver os jogos"><span>Ver</span>' +
         [['lado', 'Jogos + tabela'], ['lista', 'Lista'], ['cartoes', 'Cartões']].map(([k, n]) =>
@@ -334,7 +335,7 @@
       return;
     }
     el.hidden = naoComecou() && !feitos;      // zero a zero para todo mundo: líder e queda seriam só ordem alfabética
-    if (el.hidden) { el.innerHTML = ''; resumoAntes = ''; if (frase) frase.innerHTML = 'São <b class="num">' + tot + '</b> jogos em 38 rodadas. Chute os placares e veja como termina a tabela.' + (st.comp.id === 'seriea27' ? ' Com pressa? <a href="#/palpite">Monte só a classificação</a>.' : ''); return; }
+    if (el.hidden) { el.innerHTML = ''; resumoAntes = ''; if (frase) frase.innerHTML = 'São <b class="num">' + tot + '</b> jogos em 38 rodadas. Chute os placares e veja como termina a tabela.'; return; }
     const tab = tabelaAtual(), lider = st.L.times[tab[0].i], fim = !tot || feitos === tot;
     const lib = st.regras.zonas.find((z) => z.id === 'lib'), rb = st.regras.zonas.find((z) => z.id === 'rb');
     // as faixas da própria tabela (vagas que descem com os campeões das copas), não só a faixa fixa
@@ -1824,7 +1825,7 @@
       '<option value="' + esc(t.slug) + '"' + (meu && meu.i === t.i ? ' selected' : '') + '>' + esc(nome(t)) + '</option>').join('');
     v.innerHTML =
       '<div class="sim-topo">' + seletorComp() + '<div class="page-head">' +
-      '<h1>' + esc(po.nome || 'Playoff') + '</h1>' +
+      '<h1 class="sr">' + esc(po.nome || 'Playoff') + '</h1>' +
       '<p id="sim-frase">' + (fim ? esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' subiram direto. <b>' + esc(nome(quemSobe(cs[0]))) + ' e ' + esc(nome(quemSobe(cs[1]))) + '</b> ficaram com as outras duas vagas no playoff.'
         : esc(nome(subiram[0])) + ' e ' + esc(nome(subiram[1])) + ' já subiram. As outras duas vagas saem em ida e volta, sem pênalti: <b>empatou no agregado, sobe a melhor campanha</b>.') + '</p>' +
       '<div class="carimbo" id="carimbo" hidden></div></div><div class="resumo" id="resumo" aria-live="polite"></div></div>' +

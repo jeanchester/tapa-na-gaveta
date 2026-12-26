@@ -14,7 +14,6 @@
   const SERIES = {
     seriea: {
       nome: 'Série A 2027', rota: '#/palpite', aba: 'palpite', chave: 'tng.palpite2027', arquivo: 'serie-a-2027.png',
-      frase: 'Onde cada time termina? Monte direto a classificação ou <a href="#/simulador/seriea27">simule jogo a jogo</a>.',
       nota: 'As vagas de 2027 ainda não foram divulgadas pela CBF; as faixas seguem as de partida de 2026 e podem crescer com os campeões das copas. Novorizontino, Juventude, Vila Nova e Fortaleza subiram da Série B.',
       // os 16 que ficaram, na ordem final de 2026, e os 4 que subiram (Novorizontino e Juventude direto; Vila Nova e Fortaleza pelo playoff)
       times: [
@@ -33,7 +32,6 @@
     // sem tabela de jogos da CBF até 23/12/2026: só o palpite de posições. Quando sair, vira simulador jogo a jogo como o da Série A
     serieb: {
       nome: 'Série B 2027', rota: '#/palpite/serieb', aba: 'palpite/serieb', chave: 'tng.palpite2027b', arquivo: 'serie-b-2027.png',
-      frase: 'Quem sobe e quem cai? A CBF ainda não soltou os jogos, então o palpite é direto na classificação.',
       nota: 'A Série B começa em 20 de março. O regulamento de 2027 ainda não saiu; as faixas são as de 2026: 1º e 2º sobem direto, do 3º ao 6º vão ao playoff por mais duas vagas e os quatro últimos caem. Botafogo, Internacional, Remo e Chapecoense vieram da Série A; Maringá, Ferroviária, Santa Cruz e Inter de Limeira subiram da Série C.',
       // os 4 rebaixados e os 12 que ficaram, na ordem final de 2026, e os 4 que subiram da Série C
       times: [
@@ -111,14 +109,14 @@
   // ---------------------------------------------------------------- tela
   function html() {
     return '<section class="sim-topo pp-topo">' + T.fileiraComps(SERIE.aba) + '<div class="page-head">' +
-      '<h1>' + SERIE.nome + '</h1>' +
-      '<p>' + SERIE.frase + '</p></div></section>' +
+      '<h1 class="sr">' + SERIE.nome + '</h1></div></section>' +
       (st.recebido ? '<p class="pp-recebido">Essa é a tabela de quem te mandou o link. Mexa à vontade para montar a sua.</p>' : '') +
       '<p class="pp-dica" id="pp-dica">Arraste cada escudo para a posição em que o time termina, ou toque no escudo e depois na casa.</p>' +
       '<div class="pp-area"><div class="pp-esq"><ol class="pp-quadro" id="pp-quadro" aria-describedby="pp-dica"></ol>' +
       '<ul class="pp-legenda">' + ZONAS.map((z) => '<li style="--zc:var(--z-' + z.id + ')"><i></i><b>' + esc(z.nome) + '</b><span>' + faixaTxt(z) + '</span></li>').join('') + '</ul>' +
       '<div class="pp-barra"><button type="button" class="btn primario" data-p="partilhar">' + PARTILHA + 'Compartilhar</button>' +
-      '<button type="button" class="link-btn" data-p="recomecar">Recomeçar</button></div>' +
+      '<button type="button" class="link-btn" data-p="recomecar">Recomeçar</button>' +
+      (SERIE.aba === 'palpite' ? '<a class="link-btn" href="#/simulador/seriea27">Simular jogo a jogo</a>' : '') + '</div>' +
       '<p class="nota">' + SERIE.nota + '</p></div>' +
       // o banco: no celular, preso no rodapé enquanto faltar time (os escudos rolam de lado e sobem
       // arrastados); no computador, uma coluna ao lado do quadro

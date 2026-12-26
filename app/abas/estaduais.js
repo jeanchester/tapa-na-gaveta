@@ -6,7 +6,7 @@
   const T = window.TNG;
   const { esc, loadJson, saveJson, aviso } = T;
   const CHAVE = 'tng.estaduais2027', N = 4000;
-  const st = { D: null, E: null, view: null, t: null, L: null, rodada: 1, reais: {} };
+  const st = { D: null, E: null, view: null, t: null, L: null, rodada: 1, reais: {}, parte: 'grupos', fase: 0 };
   const EST = () => window.TNGEstaduais;
   const pct = (x) => (x <= 0 ? '0%' : x >= 0.9995 ? '100%' : x < 0.01 ? '<1%' : x > 0.99 ? '>99%' : Math.round(100 * x) + '%');
   const dia = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
@@ -71,19 +71,93 @@
     const G = st.D.copinha.grupos, feitos = G.filter((g) => (st.E.c[g.n] || []).length === 2).length;
     return '<div class="es-acoes">' + (feitos < 32 ? '<button type="button" class="btn primario" data-a="sortear-copinha">Sortear o que falta</button>' : '') +
       '<button type="button" class="btn" data-a="imagem-copinha">Compartilhar os meus classificados</button>' + (feitos ? '<button type="button" class="btn" data-a="limpar-copinha">Apagar escolhas</button>' : '') + '</div>' +
-      '<p class="es-conta" aria-live="polite"><b class="num">' + feitos + '</b> de 32 grupos prontos</p><div class="es-grupos">' + G.map(grupoCopinha).join('') + '</div>' +
+      '<p class="es-conta" aria-live="polite"><b class="num">' + feitos + '</b> de 32 grupos prontos. Toque nos dois que passam: o primeiro toque é o 1º lugar.</p><div class="es-grupos">' + G.map(grupoCopinha).join('') + '</div>' +
       '<p class="nota">Grupos e sedes da Federação Paulista. De 2 a 25 de janeiro; passam os 2 primeiros de cada grupo.</p>';
   }
 
-  // ================================================================== tela
-  function topoHtml() {
-    const cop = !st.t;
-    return '<div class="page-head"><div class="kicker">' + (cop ? 'Copa São Paulo de Futebol Júnior 2027' : 'Estadual 2027') + '</div><h1>' + (cop ? 'Quem passa na Copinha?' : 'Simulador do ' + esc(st.t.nome)) + '</h1><p>' +
-      (cop ? 'Toque nos dois que passam em cada grupo: o primeiro toque é o 1º lugar.' : 'Chute os placares e veja quem vai às quartas.') + '</p></div>';
+  // ================================================================== mata-mata
+  const id = () => (st.t ? st.t.id : 'copinha');
+  const picks = () => (st.E.m[id()] = st.E.m[id()] || {});
+  const semPlacar = () => st.L.jogos.filter((j) => !j.feito && !placar(j));
+  const chave = () => (st.t ? EST().mata(st.t, st.L, meus(), picks()) : EST().copinha(st.D.copinha.grupos, st.E.c, picks()));
+  // o clube de um lado do confronto ('cor' no estadual, 'grupo:posição na lista' na Copinha)
+  function ficha(x) {
+    if (st.t) return st.t.clubes[x];
+    const [g, i] = x.split(':'), t = st.D.copinha.grupos[g - 1].times[+i];
+    return Object.assign({ sigla: siglaDe(t.nome) }, t);
   }
+  const forcaDe = (x) => ficha(x).forca;
+
+  function ladoHtml(c, x, chancePct) {
+    if (!x) return '<div class="es-lado vazio"><span class="crest disco" aria-hidden="true"></span><span class="n">a definir</span></div>';
+    const f = ficha(x);
+    return '<button type="button" class="es-lado" data-a="avanca" data-id="' + esc(c.id || '') + '" data-t="' + esc(x) + '" aria-pressed="' + (c.venc === x) + '"' + (c.id ? '' : ' disabled') + '>' +
+      crest(f, f.sigla) + '<span class="n">' + esc(f.nome) + '</span>' + (chancePct ? '<span class="num">' + chancePct + '</span>' : '') + '</button>';
+  }
+  function confrontoHtml(c, m) {
+    const q = st.t ? EST().chancePassa(st.L, c.a, c.b, c.jogos, c.id.indexOf('final') === 0 && m.neutro) : null;
+    const onde = !st.t ? '' : c.id.indexOf('final') === 0 && m.neutro ? 'no Maracanã' : (c.jogos === 2 ? 'volta' : 'jogo') + ' na casa do ' + esc(st.t.clubes[c.a].nome);
+    return '<li class="es-conf">' + (onde ? '<p>' + onde + '</p>' : '') + ladoHtml(c, c.a, q == null ? '' : pct(q)) + ladoHtml(c, c.b, q == null ? '' : pct(1 - q)) + '</li>';
+  }
+  function campeaoHtml(x) {
+    if (!x) return '';
+    const f = ficha(x);
+    return '<div class="es-campeao">' + crest(f, f.sigla) + '<span>Campeão na sua simulação<b>' + esc(f.nome) + '</b></span></div>';
+  }
+  function mataEstadual() {
+    const falta = semPlacar().length;
+    if (falta) return '<p class="es-vazio">O mata-mata aparece quando a primeira fase tiver todos os placares. ' + (falta === 1 ? 'Falta 1 jogo.' : 'Faltam ' + falta + ' jogos.') + '</p>' +
+      '<div class="es-acoes"><button type="button" class="btn primario" data-a="ate-campeao">Simular até o campeão</button></div>';
+    const m = chave();
+    return campeaoHtml(m.campeao) + '<div class="es-acoes">' + (m.campeao ? '<button type="button" class="btn primario" data-a="imagem">Compartilhar</button>' : '<button type="button" class="btn primario" data-a="ate-campeao">Simular até o campeão</button>') +
+      (Object.keys(picks()).length ? '<button type="button" class="btn" data-a="limpar-mata">Apagar escolhas</button>' : '') + '</div>' +
+      '<p class="es-conta">Toque em quem passa. A porcentagem é a chance de cada um.</p>' +
+      m.fases.map((f) => '<section class="es-fase"><h2>' + f.nome + ' <small>' + (f.idaVolta ? 'ida e volta' : 'jogo único') + '</small></h2>' +
+        (f.jogos.length ? '<ul>' + f.jogos.map((c) => confrontoHtml(c, m)).join('') + '</ul>' : '<p class="es-vazio">Escolha quem passa na fase anterior.</p>') + '</section>').join('') +
+      '<p class="nota">' + esc(m.aviso) + ' Empate vai para os pênaltis.</p>';
+  }
+  function mataCopinha() {
+    const m = chave(), f = m.fases[st.fase], prontos = f.jogos.filter((c) => c.a || c.b);
+    return campeaoHtml(m.campeao) + '<div class="es-acoes">' + (m.campeao ? '<button type="button" class="btn primario" data-a="imagem-copinha">Compartilhar</button>' : '<button type="button" class="btn primario" data-a="ate-campeao">Simular até o campeão</button>') +
+      (Object.keys(picks()).length ? '<button type="button" class="btn" data-a="limpar-mata">Apagar escolhas</button>' : '') + '</div>' +
+      '<div class="es-rodadas es-fases" role="group" aria-label="Fase">' + m.fases.map((x, k) => '<button type="button" data-a="fase" data-f="' + k + '" aria-pressed="' + (k === st.fase) + '">' + ['2ª', '3ª', 'Oitavas', 'Quartas', 'Semi', 'Final'][k] + '</button>').join('') + '</div>' +
+      (prontos.length ? '<ul class="es-chave">' + prontos.map((c) => confrontoHtml(c, m)).join('') + '</ul>' : '<p class="es-vazio">' + (st.fase ? 'Escolha quem passa na fase anterior.' : 'Escolha os dois classificados de grupos vizinhos (1 e 2, 3 e 4…) para o confronto aparecer.') + '</p>') +
+      '<p class="nota">Jogo único, com pênaltis no empate. Na 2ª fase os grupos se cruzam de dois em dois; dali em diante a chave segue essa ordem, como foi em 2026. A final é em 25 de janeiro, no Pacaembu.</p>';
+  }
+  // completa o que falta: placares (ou grupos) e depois quem passa, sorteando pelas chances
+  function ateCampeao() {
+    const r = sorte();
+    if (st.t) { const p = meus(); semPlacar().forEach((j) => { p[chaveDe(j)] = window.TNGCore.amostrar(st.L.M.prob(j.h, j.a), r); }); }
+    else sortearGrupos(r);
+    for (let volta = 0; volta < 6; volta++) {
+      const m = chave();
+      m.fases.forEach((f) => f.jogos.forEach((c) => {
+        if (!c.id || c.venc) return;
+        const q = st.t ? EST().chancePassa(st.L, c.a, c.b, c.jogos, c.id.indexOf('final') === 0 && m.neutro) : forcaDe(c.a) / (forcaDe(c.a) + forcaDe(c.b));
+        picks()[c.id] = r() < q ? c.a : c.b;
+      }));
+    }
+  }
+  function sortearGrupos(r) {
+    st.D.copinha.grupos.forEach((g) => {
+      const e = escolhas(g.n);
+      while (e.length < 2) {
+        const resto = g.times.map((t, i) => i).filter((i) => e.indexOf(i) < 0), total = resto.reduce((s, i) => s + g.times[i].forca, 0);
+        let x = r() * total, q = 0;
+        while (q < resto.length - 1 && (x -= g.times[resto[q]].forca) > 0) q++;
+        e.push(resto[q]);
+      }
+    });
+  }
+
+  // ================================================================== tela
+  // o seletor já diz onde se está: o título fica só para o leitor de tela
+  const topoHtml = () => '<h1 class="sr">' + (st.t ? 'Simulador do ' + esc(st.t.nome) + ' 2027' : 'Copinha 2027') + '</h1>';
+  const partesHtml = () => '<div class="seg es-partes" role="group" aria-label="Fase do campeonato">' +
+    [['grupos', st.t ? 'Primeira fase' : 'Grupos'], ['mata', 'Mata-mata']].map(([k, n]) => '<button type="button" data-a="parte" data-p="' + k + '" aria-pressed="' + (st.parte === k) + '">' + n + '</button>').join('') + '</div>';
   function desenhar() {
     const foco = document.activeElement && document.activeElement.dataset && document.activeElement.matches('input.gol') ? [document.activeElement.dataset.c, document.activeElement.dataset.l] : null;
-    st.view.querySelector('#es-painel').innerHTML = st.t ? painelEstadual() : painelCopinha();
+    st.view.querySelector('#es-painel').innerHTML = partesHtml() + (st.parte === 'mata' ? (st.t ? mataEstadual() : mataCopinha()) : st.t ? painelEstadual() : painelCopinha());
     if (foco) { const el = st.view.querySelector('input[data-c="' + foco[0] + '"][data-l="' + foco[1] + '"]'); if (el) el.focus({ preventScroll: true }); }
   }
   function comDesfazer(fn, msg) {
@@ -97,6 +171,36 @@
     const S = window.TNGCompartilhar;
     return S.fontes().then(() => {
       const W = 1080, H = 1350, c = S.canvas(W, H), ctx = c.getContext('2d');
+      const m = st.parte === 'mata' && (!st.t || !semPlacar().length) ? chave() : null;
+      if (m && m.campeao) {
+        S.moldura(ctx, W, H, (st.t ? st.t.nome : 'Copinha') + ' 2027', 'O meu mata-mata');
+        const fases = m.fases.slice(-3), camp = ficha(m.campeao);
+        const lados = [camp].concat(...fases.map((f) => f.jogos.map((c) => [ficha(c.a), ficha(c.b)]))).flat();
+        return Promise.all(lados.map((t) => (t.escudo ? S.imagem('midia/escudos/' + t.escudo + '.png') : null))).then((ims) => {
+          let k = 0, y = 320;
+          const escudo = (t, im, x, yy, lado) => { if (im) S.escudoPlaca(ctx, im, x, yy, lado); else { ctx.fillStyle = t.cor || '#8a94b5'; ctx.beginPath(); ctx.arc(x + lado / 2, yy + lado / 2, lado / 2, 0, 7); ctx.fill(); } };
+          escudo(camp, ims[k++], 64, y, 120);
+          ctx.fillStyle = '#ffc23d'; ctx.font = '700 28px Archivo'; ctx.fillText('Campeão', 212, y + 42);
+          ctx.fillStyle = '#f4f6fb'; S.textoCabe(ctx, camp.nome, 212, y + 102, 800, 800, 60, 34);
+          y += 176;
+          fases.forEach((f) => {
+            ctx.fillStyle = 'rgba(244,246,251,.65)'; ctx.font = '700 26px Archivo'; ctx.fillText(f.nome, 64, y); y += 18;
+            f.jogos.forEach((c) => {
+              [c.a, c.b].forEach((x, n) => {
+                const t = ficha(x), xx = 64 + n * 490;
+                ctx.globalAlpha = c.venc === x ? 1 : 0.5;
+                escudo(t, ims[k++], xx, y, 52);
+                ctx.fillStyle = c.venc === x ? '#ffc23d' : '#f4f6fb';
+                S.textoCabe(ctx, t.nome, xx + 68, y + 37, 390, 800, 32, 20);
+                ctx.globalAlpha = 1;
+              });
+              y += 82;
+            });
+            y += 34;
+          });
+          return S.enviar(c, id() + '-2027-campeao.png', 'Meu campeão: ' + camp.nome + '. Faça o seu mata-mata:', T.urlBase().replace(/index\.html$/, '') + '#/estaduais/' + id());
+        });
+      }
       if (st.t) {
         const gs = EST().grupos(st.t, st.L, meus()), n = gs.reduce((s, g) => s + g.linhas.length + 1, 0);
         const lh = Math.min(54, Math.floor(900 / n));
@@ -137,6 +241,16 @@
     if (!b) return;
     const a = b.dataset.a;
     if (a === 'rodada') { st.rodada = +b.dataset.r; desenhar(); }
+    else if (a === 'parte') { st.parte = b.dataset.p; desenhar(); st.view.querySelector('[data-p="' + st.parte + '"]').focus({ preventScroll: true }); }
+    else if (a === 'fase') { st.fase = +b.dataset.f; desenhar(); st.view.querySelector('[data-f="' + st.fase + '"]').focus({ preventScroll: true }); }
+    else if (a === 'avanca') {
+      const k = b.dataset.id, x = b.dataset.t;
+      if (picks()[k] === x) delete picks()[k]; else picks()[k] = x;
+      salvar(); desenhar();
+      const el = st.view.querySelector('[data-id="' + k + '"][data-t="' + x + '"]'); if (el) el.focus({ preventScroll: true });
+      if (navigator.vibrate) navigator.vibrate(8);
+    } else if (a === 'ate-campeao') comDesfazer(ateCampeao, 'Simulado até o campeão');
+    else if (a === 'limpar-mata') comDesfazer(() => { st.E.m[id()] = {}; }, 'Escolhas do mata-mata apagadas');
     else if (a === 'palpite') {
       const k = b.dataset.c, o = +b.dataset.o, p = meus()[k], atual = p && p[0] != null && p[1] != null ? (p[0] > p[1] ? 0 : p[0] === p[1] ? 1 : 2) : -1;
       if (atual === o) delete meus()[k]; else meus()[k] = [[1, 0], [1, 1], [0, 1]][o];
@@ -153,18 +267,7 @@
       st.view.querySelector('.es-conta b').textContent = st.D.copinha.grupos.filter((x) => (st.E.c[x.n] || []).length === 2).length;
       st.view.querySelector('.es-gr[data-g="' + g.n + '"] [data-i="' + i + '"]').focus({ preventScroll: true });
       if (navigator.vibrate) navigator.vibrate(8);
-    } else if (a === 'sortear-copinha') comDesfazer(() => {
-      const r = sorte();
-      st.D.copinha.grupos.forEach((g) => {
-        const e = escolhas(g.n);
-        while (e.length < 2) {
-          const resto = g.times.map((t, i) => i).filter((i) => e.indexOf(i) < 0), total = resto.reduce((s, i) => s + g.times[i].forca, 0);
-          let x = r() * total, q = 0;
-          while (q < resto.length - 1 && (x -= g.times[resto[q]].forca) > 0) q++;
-          e.push(resto[q]);
-        }
-      });
-    }, 'Grupos sorteados, com os grandes na frente');
+    } else if (a === 'sortear-copinha') comDesfazer(() => sortearGrupos(sorte()), 'Grupos sorteados, com os grandes na frente');
     else if (a === 'limpar-copinha') comDesfazer(() => { st.E.c = {}; }, 'Escolhas apagadas');
     else if (a === 'imagem' || a === 'imagem-copinha') imagem().catch((e) => T.reportError(e, 'imagem-estaduais'));
   }
@@ -195,7 +298,8 @@
     return Promise.all([st.D || fetch('dados/estaduais-2027.json').then((r) => r.json()), window.TNGEstaduais ? null : T.script('shared/simulador-core.js').then(() => T.script('shared/estaduais-core.js')), window.TNGCompartilhar ? null : T.script('app/compartilhar.js')]).then(([D]) => {
       st.D = D; st.view = view;
       const salvo = loadJson(CHAVE, null);
-      st.E = { p: (salvo && salvo.p) || {}, c: (salvo && salvo.c) || {} };
+      st.E = { p: (salvo && salvo.p) || {}, c: (salvo && salvo.c) || {}, m: (salvo && salvo.m) || {} };
+      st.parte = 'grupos'; st.fase = 0;
       st.t = D.torneios.find((t) => t.id === parts[0]) || null;
       if (st.t) {
         st.L = EST().preparar(st.t, st.reais[st.t.id]);

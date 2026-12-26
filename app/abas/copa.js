@@ -218,7 +218,7 @@
       res = '<div class="rs-grupos"><div><small>Brasileiros nos grupos</small><div class="rs-crs">' + br.filter((t) => c[t] >= 1 || [].concat.apply([], copaDoc('L').potes).indexOf(t) >= 0).map((t) => '<span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span>').join('') + '</div></div>' +
         (naPrevia.length ? '<div><small>Na prévia, a chance de chegar</small><div class="rs-crs">' + naPrevia.map((t) => '<span class="rs-fav"><span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span><b class="num">' + pct(c[t]) + '</b></span>').join('') + '</div></div>' : '') + '</div>';
     } else res = '<div class="rs-grupos"><div><small>Brasileiros nos grupos</small><div class="rs-crs">' + copaDoc('S').diretos.filter((t) => time(t).pais === 'BRA').map((t) => '<span class="rs-placa" title="' + esc(nome(t)) + '">' + crest(t) + '</span>').join('') + '</div></div></div>';
-    return '<div class="page-head"><h1>' + esc(copaDoc(k).nome) + '</h1><p>' + frase + '</p></div><div class="resumo">' + res + '</div>';
+    return '<div class="page-head"><h1 class="sr">' + esc(copaDoc(k).nome) + '</h1><p class="sr">' + frase + '</p></div><div class="resumo">' + res + '</div>';
   }
   function timesDaCopa(k) {
     const c = copaDoc(k), out = {};

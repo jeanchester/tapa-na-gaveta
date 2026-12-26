@@ -75,5 +75,79 @@
     return out;
   }
 
-  return { preparar, grupos, zona, chances, daEspn, clubeDaEspn, normal };
+  // ------------------------------------------------------------------ mata-mata
+  // Formato de cada estadual em 2027. Em todo confronto, `a` é quem decide em casa (melhor campanha).
+  // O torcedor toca em quem passa: não há placar aqui, então a "campanha geral" usada para recruzar
+  // as semifinais é a da primeira fase. A final do Paulistão ainda não tinha formato definido.
+  const MATA = {
+    paulista: { quartas: 1, semi: 1, final: 1, cruzaQuartas: 'geral', cruzaSemi: 'geral', aviso: 'A FPF ainda não definiu se a final é em um ou dois jogos; aqui é um só.' },
+    carioca: { quartas: 1, semi: 2, final: 1, cruzaQuartas: 'grupo', cruzaSemi: 'grupo', neutro: true, aviso: 'Final em jogo único no Maracanã.' },
+    mineiro: { quartas: 2, semi: 2, final: 2, cruzaQuartas: 'grupo', cruzaSemi: 'grupo', aviso: 'Todo o mata-mata é em ida e volta.' },
+    gaucho: { quartas: 1, semi: 2, final: 2, cruzaQuartas: 'grupo', cruzaSemi: 'geral', aviso: 'Quartas em jogo único; semifinais e final em ida e volta.' }
+  };
+  const FASES = { quartas: 'Quartas de final', semi: 'Semifinais', final: 'Final' };
+
+  // um confronto; a escolha só vale se o clube escolhido ainda está nele
+  function confronto(fase, a, b, escolhas, jogos) {
+    const id = fase + ':' + [a, b].sort().join('-'), v = escolhas[id];
+    return { id, a, b, jogos, venc: v === a || v === b ? v : null };
+  }
+
+  // classificacao: saída de grupos() com a primeira fase completa. escolhas: { idDoConfronto: slug }
+  function mata(t, L, placares, escolhas) {
+    const F = MATA[t.id], gs = grupos(t, L, placares), geral = C.tabela(L, placares).map((x) => L.times[x.i].id);
+    const melhor = (x, y) => geral.indexOf(x) - geral.indexOf(y);
+    const jogo = (fase, x, y) => { const [a, b] = [x, y].sort(melhor); return confronto(fase, a, b, escolhas, F[fase]); };
+    const vivos = (lista) => (lista.every((c) => c.venc) ? lista.map((c) => c.venc) : null);
+    let quartas, semi = null, final = null;
+    if (F.cruzaQuartas === 'geral') quartas = [0, 3, 1, 2].map((k) => jogo('quartas', geral[k], geral[7 - k]));
+    else quartas = [].concat(...gs.map((g) => [[0, 3], [1, 2]].map(([x, y]) => jogo('quartas', g.linhas[x].slug, g.linhas[y].slug))));
+    if (F.cruzaSemi === 'geral') {
+      const w = vivos(quartas);
+      if (w) { w.sort(melhor); semi = [jogo('semi', w[0], w[3]), jogo('semi', w[1], w[2])]; }
+    } else {
+      // cada grupo resolve o seu finalista; o outro grupo pode ainda estar aberto
+      semi = [0, 2].map((k) => { const w = vivos(quartas.slice(k, k + 2)); return w ? jogo('semi', w[0], w[1]) : null; }).filter(Boolean);
+    }
+    if (semi && semi.length === 2) { const w = vivos(semi); if (w) final = [jogo('final', w[0], w[1])]; }
+    const fases = [['quartas', quartas, 4], ['semi', semi, 2], ['final', final, 1]]
+      .map(([id, js, n]) => ({ id, nome: FASES[id], jogos: js || [], total: n, idaVolta: F[id] === 2 }));
+    return { fases, campeao: final && final[0].venc, aviso: F.aviso, neutro: !!F.neutro };
+  }
+
+  // chance de `a` passar; casa: os índices de a e b no torneio
+  function chancePassa(L, a, b, jogos, neutro) {
+    const i = L.times.findIndex((x) => x.id === a), k = L.times.findIndex((x) => x.id === b);
+    if (jogos === 1) {
+      const p = L.M.prob(i, k), q = L.M.prob(k, i);
+      return neutro ? (p.ph + p.pd / 2 + q.pa + q.pd / 2) / 2 : p.ph + p.pd / 2;
+    }
+    const r = C.rng(27), ida = L.M.prob(k, i), volta = L.M.prob(i, k);
+    let v = 0;
+    for (let n = 0; n < 4000; n++) {
+      const x = C.amostrar(ida, r), y = C.amostrar(volta, r), d = x[1] + y[0] - x[0] - y[1];
+      v += d > 0 ? 1 : d === 0 ? 0.5 : 0;
+    }
+    return v / 4000;
+  }
+
+  // Copinha: os grupos cruzam dois a dois (1-2, 3-4…) e a chave segue a ordem. classificados: { n: [i, j] }
+  const COPINHA_FASES = [['f2', '2ª fase', 32], ['f3', '3ª fase', 16], ['oit', 'Oitavas', 8], ['qua', 'Quartas', 4], ['semi', 'Semifinais', 2], ['final', 'Final', 1]];
+  function copinha(grupos32, classificados, escolhas) {
+    const time = (g, k) => { const e = classificados[g.n]; return e && e.length === 2 ? g.n + ':' + e[k] : null; };
+    let atual = [];
+    for (let p = 0; p < 32; p += 2) {
+      const x = grupos32[p], y = grupos32[p + 1];
+      atual.push([time(x, 0), time(y, 1)], [time(y, 0), time(x, 1)]);
+    }
+    const fases = COPINHA_FASES.map(([id, nome, total]) => {
+      const jogos = atual.map(([a, b], k) => (a && b ? Object.assign(confronto(id, a, b, escolhas, 1), { k }) : { k, a, b, venc: null, jogos: 1 }));
+      atual = [];
+      for (let k = 0; k + 1 < jogos.length; k += 2) atual.push([jogos[k].venc, jogos[k + 1].venc]);
+      return { id, nome, total, jogos };
+    });
+    return { fases, campeao: fases[5].jogos[0].venc };
+  }
+
+  return { preparar, grupos, zona, chances, daEspn, clubeDaEspn, normal, mata, chancePassa, copinha };
 });
