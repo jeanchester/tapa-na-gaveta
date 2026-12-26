@@ -20,6 +20,7 @@ python serve.py                          # http://localhost:8780/   (?offline us
 node tools/testar-core.js                # regras do simulador: tabela, desempates, modelo, Monte Carlo, link, "o que precisa", ESPN
 node tools/testar-copas.js               # Libertadores e Sul-Americana 2027: mata-mata, sorteio dos grupos, chances, link
 node tools/testar-milhao.js              # regras do Jogo do Milhão e as 1.007 perguntas
+node tools/testar-estaduais.js                            # estaduais 2027: tabelas por grupo, chances e placares da ESPN
 node tools/calibrar.js                   # calibração do modelo de probabilidade (Brier nos jogos disputados)
 python tools/capturas.py site --pagina   # todas as telas em 320, 390 e 1280 px, claro e escuro (+ conferências)
 python tools/capturas.py simulador       # usa o simulador de ponta a ponta (preencher, revelar, chances, link...)
@@ -48,6 +49,7 @@ shared/regras-brasileirao-2026.json   desempates e zonas (edite aqui quando as v
 shared/fonts  shared/vendor            Archivo (site), Manrope e Big Shoulders (jogos), OFL; Matter.js 0.19 (MIT)
 jogos/draft  jogos/milhao  jogos/fast  cada jogo isolado, aberto num <iframe>
 dados/copas-2027.json      clubes, confrontos, potes e datas das copas; `resultados` recebe os placares de verdade à mão
+dados/estaduais-2027.json  estaduais (clubes, força estimada, jogos) e grupos da Copinha; telas em app/abas/estaduais.js (#/estaduais)
 dados/                     reservas: brasileirao-2026.json, elencos-escalacao.json (+ as fontes delas)
 midia/escudos  icones  og  escudos, ícones dos apps e imagens de compartilhamento
 tools/                     build, testes, capturas, calibração, imagens og, porte do Draft
