@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Libertadores 2027 simulada</title>
+<meta name="claude:search" content="Player interativo de um vídeo vertical do Tapa na Gaveta sobre a simulação da Libertadores 2027. A pessoa toca, pula por capítulos, liga e desliga legenda, efeitos e trilha, toca nos escudos e escolhe quem leva a final entre Santos e Boca. Visual azul-noite com painéis de vidro líquido e dourado.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  Edição "vidro líquido" do Tapa na Gaveta (quadro inteiro 1080×1920, pessoa recortada na frente do campo).
+  Motor em motor.js, dados e cenas em roteiro.js, passo a passo em LEIA.md
+  O relógio é "c" = segundos da gravação já cortada; o vídeo toca a 1,1× (T = c / VEL).
+-->
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(fontes/archivo-latin-variable.woff2) format('woff2')}
+:root{--noite:#0a1230;--noite2:#060b1f;--ouro:#ffc23d;--tinta:#f4f6fb;--tinta2:#b9c3e2;--lib:#2b4bff;--ok:#3fcf95;--mal:#ff5b60;--L:125%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--noite2);color:var(--tinta);font:500 16px/1.5 Archivo,system-ui,sans-serif}
+#moldura{position:relative;margin:0 auto;overflow:hidden;background:var(--noite)}
+#q{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--noite);transform-origin:0 0;user-select:none;-webkit-user-select:none}
+#q>*{position:absolute}
+.cheio{inset:0;width:1080px;height:1920px}
+#tremor{position:absolute;inset:0}
+#tremor>*{position:absolute}
+.bola{position:absolute;border-radius:50%;left:0;top:0}
+#campo svg{position:absolute;inset:0;width:100%;height:100%}
+#campo svg *{fill:none;stroke:#8ca5ff;stroke-opacity:.17;stroke-width:4}
+canvas{display:block;transform-origin:0 0;left:0;top:0;width:1080px;height:1920px}
+.t{font-weight:900;font-style:italic;font-stretch:var(--L);letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.n{font-weight:900;font-stretch:var(--L);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.abs{position:absolute}
+/* vidro líquido: translúcido, com desfoque do que passa atrás, fio de luz girando e brilho de borda */
+.vidro{position:absolute;border-radius:46px;background:linear-gradient(180deg,rgba(165,188,255,.24),rgba(105,135,235,.12));
+ -webkit-backdrop-filter:blur(20px) saturate(1.7) brightness(1.1);backdrop-filter:blur(20px) saturate(1.7) brightness(1.1);
+ box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 3px rgba(255,255,255,.16),inset 3px 0 3px rgba(255,255,255,.18),inset 0 0 60px rgba(160,185,255,.2),0 26px 54px rgba(2,6,25,.42)}
+.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--a,40deg),rgba(255,255,255,.95),rgba(255,255,255,.05) 18%,rgba(255,255,255,.05) 44%,rgba(255,255,255,.75) 54%,rgba(255,255,255,.05) 68%,rgba(255,255,255,.05) 88%,rgba(255,255,255,.95));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.vidro::after{content:"";position:absolute;left:5%;right:5%;top:7px;height:34%;border-radius:40px 40px 60% 60%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));pointer-events:none}
+.ouro{background:var(--ouro);color:#0b1640;box-shadow:inset 0 3px 2px rgba(255,255,255,.7),inset 0 -4px 4px rgba(150,90,0,.25),0 14px 34px rgba(2,6,25,.4)}
+.esc{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);cursor:pointer}
+.esc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(2,6,25,.5));pointer-events:none}
+.esc[data-s=athletico] img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 8px 12px rgba(2,6,25,.5))}
+.esc .m1{clip-path:polygon(0 0,100% 0,100% 30%,58% 46%,44% 56%,0 72%)}.esc .m2{clip-path:polygon(0 72%,44% 56%,58% 46%,100% 30%,100% 100%,0 100%)}
+.onda{position:absolute;border-radius:50%;border:10px solid #fff;width:300px;height:300px;margin:-150px 0 0 -150px;opacity:0}
+.cena{position:absolute;inset:0}
+.mid{position:absolute;left:0;width:1080px;text-align:center}
+.passa{color:var(--ok)}
+#marca{left:90px;top:176px;width:900px;height:56px;display:flex;justify-content:space-between;align-items:center}
+#marca svg{height:50px;width:auto}#marca span{font-weight:800;font-size:27px;color:var(--ouro)}
+#leg{left:0;width:1080px;text-align:center;font-weight:900;font-stretch:112%;font-size:66px;line-height:1;letter-spacing:-.015em;white-space:nowrap}
+#leg span{display:inline-block;margin:0 .15em;paint-order:stroke fill;-webkit-text-stroke:15px #081030}
+#leg span.on{color:var(--ouro)}
+#guia{border:4px dashed #ff3e9a;left:115px;top:150px;width:850px;height:1400px;display:none}
+.fone{position:absolute;width:372px;height:640px;border-radius:52px;padding:12px;overflow:hidden}
+.fone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:40px;display:block}
+#flash{inset:0;opacity:0;pointer-events:none}
+.luz{position:absolute;width:26px;height:36px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%}
+.neve{position:absolute;border-radius:50%;background:#fff}
+.conf{position:absolute;width:20px;height:34px;border-radius:4px}
+/* painel (não vai para o vídeo) */
+#painel{max-width:520px;margin:0 auto;padding:14px 16px 40px}
+#painel button{font:700 16px Archivo,system-ui;color:var(--tinta);background:#18213f;border:1px solid #33437a;border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer}
+#painel button:active{transform:scale(.97)}#painel button:focus-visible,input:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+#painel button[aria-pressed=true]{background:#e9effd;color:#0b1640;border-color:#e9effd}
+.lin{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}
+#painel #tocar{background:var(--ouro);color:#0b1640;border:0;min-width:116px}
+#barra{flex:1;min-width:120px;accent-color:var(--ouro);height:32px}
+#tempo{font-variant-numeric:tabular-nums;font-size:14px;color:var(--tinta2)}
+#caps{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}#caps button{flex:none;font-size:15px;padding:0 14px}
+#painel h2{font-size:20px;margin:18px 0 4px;font-weight:800}#painel p{margin:4px 0;color:var(--tinta2);font-size:15px}
+#voto button{flex:1;display:flex;gap:10px;align-items:center;justify-content:center;min-height:62px;font-size:18px}#voto img{width:38px;height:38px;object-fit:contain}
+#play{position:absolute;left:50%;bottom:7%;margin-left:-46px;width:92px;height:92px;border-radius:50%;border:0;z-index:5;cursor:pointer}
+#play svg{position:absolute;inset:0;margin:auto;width:38px;fill:#fff}
+body.render #painel,body.render #play{display:none}
+</style>
+</head>
+<body>
+<div id="moldura"><div id="q"><div id="tremor">
+  <div id="campo" class="cheio"></div>
+  <canvas id="parede" width="1080" height="1920"></canvas>
+  <div id="atras" class="cheio"></div>
+  <div id="palco" class="cheio"></div>
+  <canvas id="pessoa" width="1080" height="1920"></canvas>
+  <div id="frente" class="cheio"></div>
+</div>
+  <div id="marca"></div><div id="leg"></div><div id="flash"></div><div id="guia"></div>
+</div><button id="play" class="vidro" aria-label="Tocar"><svg viewBox="0 0 24 24"><path d="M7 3.5v17l14-8.500z"/></svg></button></div>
+<div id="painel">
+  <div class="lin"><button id="tocar">Tocar</button><input id="barra" type="range" min="0" max="77" step="0.01" value="0" aria-label="Posição no vídeo"><span id="tempo">0:00</span></div>
+  <div id="caps"></div>
+  <div class="lin"><button id="bleg" aria-pressed="true">Legenda</button><button id="bsfx" aria-pressed="true">Efeitos</button><button id="btri" aria-pressed="true">Trilha</button><button id="bgui" aria-pressed="false">Área segura</button></div>
+  <h2>Santos ou Boca: quem leva?</h2>
+  <div class="lin" id="voto"></div>
+  <p id="msg">Seu palpite aparece no comentário do fim do vídeo. Toque também nos escudos enquanto ele roda.</p>
+</div>
+<script src="motor.js"></script>
+<script src="roteiro.js"></script>
+<script>montar()</script>
+</body>
+</html>
