@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T15:57:43",
+ "atualizado": "2026-12-28T00:45:45",
  "artilheiros": [
   {
    "nome": "Erling Haaland",
@@ -654,6 +654,12 @@
    "n": 7
   },
   {
+   "nome": "Kai Havertz",
+   "time": "359",
+   "escudo": "arsenal",
+   "n": 7
+  },
+  {
    "nome": "Bruno Fernandes",
    "time": "360",
    "escudo": "man_united",
@@ -681,12 +687,6 @@
    "nome": "Morgan Rogers",
    "time": "363",
    "escudo": "chelsea",
-   "n": 6
-  },
-  {
-   "nome": "Kai Havertz",
-   "time": "359",
-   "escudo": "arsenal",
    "n": 6
   },
   {
@@ -1158,6 +1158,12 @@
    "n": 2
   },
   {
+   "nome": "Youri Tielemans",
+   "time": "360",
+   "escudo": "man_united",
+   "n": 2
+  },
+  {
    "nome": "Jack Clarke",
    "time": "373",
    "escudo": "ipswich_town",
@@ -1233,6 +1239,12 @@
    "nome": "Archie Gray",
    "time": "367",
    "escudo": "tottenham",
+   "n": 1
+  },
+  {
+   "nome": "Axel Disasi",
+   "time": "384",
+   "escudo": "crystal",
    "n": 1
   },
   {
@@ -1566,6 +1578,12 @@
    "n": 1
   },
   {
+   "nome": "Marcus Rashford",
+   "time": "360",
+   "escudo": "man_united",
+   "n": 1
+  },
+  {
    "nome": "Mathys Tel",
    "time": "367",
    "escudo": "tottenham",
@@ -1770,12 +1788,6 @@
    "n": 1
   },
   {
-   "nome": "Youri Tielemans",
-   "time": "360",
-   "escudo": "man_united",
-   "n": 1
-  },
-  {
    "nome": "Eddie Nketiah",
    "time": "384",
    "escudo": "crystal",
@@ -1841,6 +1853,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Harry Maguire",
+    "time": "360",
+    "escudo": "man_united",
+    "amarelos": 6,
+    "vermelhos": 0
+   },
+   {
     "nome": "Igor Thiago",
     "time": "337",
     "escudo": "brentford",
@@ -1853,6 +1872,13 @@
     "escudo": "newcastle",
     "amarelos": 4,
     "vermelhos": 1
+   },
+   {
+    "nome": "Liam Delap",
+    "time": "393",
+    "escudo": "forest",
+    "amarelos": 6,
+    "vermelhos": 0
    },
    {
     "nome": "Vitaly Janelt",
@@ -1911,13 +1937,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Harry Maguire",
-    "time": "360",
-    "escudo": "man_united",
-    "amarelos": 5,
-    "vermelhos": 0
-   },
-   {
     "nome": "James Garner",
     "time": "368",
     "escudo": "everton",
@@ -1942,13 +1961,6 @@
     "nome": "Levi Colwill",
     "time": "363",
     "escudo": "chelsea",
-    "amarelos": 5,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Liam Delap",
-    "time": "393",
-    "escudo": "forest",
     "amarelos": 5,
     "vermelhos": 0
    },
@@ -2061,6 +2073,13 @@
     "nome": "António Silva",
     "time": "349",
     "escudo": "bournemouth",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Bruno Fernandes",
+    "time": "360",
+    "escudo": "man_united",
     "amarelos": 4,
     "vermelhos": 0
    },
@@ -2184,6 +2203,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Ousmane Diomande",
+    "time": "393",
+    "escudo": "forest",
+    "amarelos": 4,
+    "vermelhos": 0
+   },
+   {
     "nome": "Pascal Gross",
     "time": "331",
     "escudo": "brighton",
@@ -2289,16 +2315,16 @@
     "vermelhos": 0
    },
    {
-    "nome": "Bruno Fernandes",
+    "nome": "Bryan Mbeumo",
     "time": "360",
     "escudo": "man_united",
     "amarelos": 3,
     "vermelhos": 0
    },
    {
-    "nome": "Bryan Mbeumo",
-    "time": "360",
-    "escudo": "man_united",
+    "nome": "Chris Richards",
+    "time": "384",
+    "escudo": "crystal",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2320,6 +2346,13 @@
     "nome": "Conor Gallagher",
     "time": "367",
     "escudo": "tottenham",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Darío Osorio",
+    "time": "384",
+    "escudo": "crystal",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2548,13 +2581,6 @@
     "vermelhos": 1
    },
    {
-    "nome": "Ousmane Diomande",
-    "time": "393",
-    "escudo": "forest",
-    "amarelos": 3,
-    "vermelhos": 0
-   },
-   {
     "nome": "Pedro Porro",
     "time": "367",
     "escudo": "tottenham",
@@ -2737,13 +2763,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Chris Richards",
-    "time": "384",
-    "escudo": "crystal",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Dan Ndoye",
     "time": "393",
     "escudo": "forest",
@@ -2761,13 +2780,6 @@
     "nome": "Danny Ballard",
     "time": "366",
     "escudo": "sunderland",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Darío Osorio",
-    "time": "384",
-    "escudo": "crystal",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -3094,6 +3106,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Riccardo Calafiori",
+    "time": "359",
+    "escudo": "arsenal",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Ryan Giles",
     "time": "306",
     "escudo": "hull_city",
@@ -3230,6 +3249,13 @@
     "nome": "Ayyoub Bouaddi",
     "time": "382",
     "escudo": "city",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Ben White",
+    "time": "359",
+    "escudo": "arsenal",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3668,6 +3694,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Max Dowman",
+    "time": "359",
+    "escudo": "arsenal",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
     "nome": "Melvin Bard",
     "time": "357",
     "escudo": "leeds",
@@ -3748,13 +3781,6 @@
     "nome": "Reece James",
     "time": "363",
     "escudo": "chelsea",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Riccardo Calafiori",
-    "time": "359",
-    "escudo": "arsenal",
     "amarelos": 1,
     "vermelhos": 0
    },
