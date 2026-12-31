@@ -2,7 +2,7 @@
  "fonte": "ESPN (site.api.espn.com, não oficial)",
  "liga": "fra.1",
  "temporada": 2026,
- "baixado_em": "2026-12-31T01:33:29+00:00",
+ "baixado_em": "2026-12-31T17:02:35+00:00",
  "times": [
   {
    "id": "172",
@@ -2404,8 +2404,8 @@
   },
   {
    "id": "401876322",
-   "data": "2027-02-13T20:00Z",
-   "horario_definido": false,
+   "data": "2027-02-13T19:45Z",
+   "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "172",
    "visitante": "180",
@@ -2413,6 +2413,30 @@
    "gols_visitante": null,
    "forma_mandante": "WDDLD",
    "forma_visitante": "WLLWL"
+  },
+  {
+   "id": "401876318",
+   "data": "2027-02-13T19:45Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "273",
+   "visitante": "3236",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "WWWLD",
+   "forma_visitante": "DWWLL"
+  },
+  {
+   "id": "401876315",
+   "data": "2027-02-13T19:45Z",
+   "horario_definido": true,
+   "status": "STATUS_SCHEDULED",
+   "mandante": "6851",
+   "visitante": "170",
+   "gols_mandante": null,
+   "gols_visitante": null,
+   "forma_mandante": "LLDLW",
+   "forma_visitante": "WWLLW"
   },
   {
    "id": "401876321",
@@ -2451,18 +2475,6 @@
    "forma_visitante": "WLLWL"
   },
   {
-   "id": "401876318",
-   "data": "2027-02-13T20:00Z",
-   "horario_definido": false,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "273",
-   "visitante": "3236",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "WWWLD",
-   "forma_visitante": "DWWLL"
-  },
-  {
    "id": "401876317",
    "data": "2027-02-13T20:00Z",
    "horario_definido": false,
@@ -2487,21 +2499,9 @@
    "forma_visitante": "LWLLL"
   },
   {
-   "id": "401876315",
-   "data": "2027-02-13T20:00Z",
-   "horario_definido": false,
-   "status": "STATUS_SCHEDULED",
-   "mandante": "6851",
-   "visitante": "170",
-   "gols_mandante": null,
-   "gols_visitante": null,
-   "forma_mandante": "LLDLW",
-   "forma_visitante": "WWLLW"
-  },
-  {
    "id": "401876314",
-   "data": "2027-02-13T20:00Z",
-   "horario_definido": false,
+   "data": "2027-02-14T14:00Z",
+   "horario_definido": true,
    "status": "STATUS_SCHEDULED",
    "mandante": "179",
    "visitante": "174",
