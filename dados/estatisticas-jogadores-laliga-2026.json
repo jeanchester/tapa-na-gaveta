@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-02T01:53:05",
+ "atualizado": "2027-01-02T16:02:18",
  "artilheiros": [
   {
    "nome": "Raphinha",
@@ -690,6 +690,12 @@
    "n": 7
   },
   {
+   "nome": "Giuliano Simeone",
+   "time": "1068",
+   "escudo": "atletico",
+   "n": 6
+  },
+  {
    "nome": "Jude Bellingham",
    "time": "86",
    "escudo": "real_madrid",
@@ -738,12 +744,6 @@
    "n": 5
   },
   {
-   "nome": "Giuliano Simeone",
-   "time": "1068",
-   "escudo": "atletico",
-   "n": 5
-  },
-  {
    "nome": "Isaac Romero",
    "time": "243",
    "escudo": "sevilla",
@@ -765,6 +765,12 @@
    "nome": "Roger Brugué",
    "time": "1538",
    "escudo": "levante",
+   "n": 5
+  },
+  {
+   "nome": "Álvaro García",
+   "time": "101",
+   "escudo": "rayo",
    "n": 5
   },
   {
@@ -807,12 +813,6 @@
    "nome": "Rubén Vargas",
    "time": "243",
    "escudo": "sevilla",
-   "n": 4
-  },
-  {
-   "nome": "Álvaro García",
-   "time": "101",
-   "escudo": "rayo",
    "n": 4
   },
   {
@@ -885,6 +885,12 @@
    "nome": "Iñaki Williams",
    "time": "93",
    "escudo": "athletic",
+   "n": 3
+  },
+  {
+   "nome": "Julián Álvarez",
+   "time": "1068",
+   "escudo": "atletico",
    "n": 3
   },
   {
@@ -1089,12 +1095,6 @@
    "nome": "João Cancelo",
    "time": "83",
    "escudo": "barcelona",
-   "n": 2
-  },
-  {
-   "nome": "Julián Álvarez",
-   "time": "1068",
-   "escudo": "atletico",
    "n": 2
   },
   {
@@ -1830,18 +1830,18 @@
     "vermelhos": 2
    },
    {
+    "nome": "Pathé Ciss",
+    "time": "101",
+    "escudo": "rayo",
+    "amarelos": 8,
+    "vermelhos": 0
+   },
+   {
     "nome": "Federico Redondo",
     "time": "3751",
     "escudo": "elche",
     "amarelos": 5,
     "vermelhos": 1
-   },
-   {
-    "nome": "Pathé Ciss",
-    "time": "101",
-    "escudo": "rayo",
-    "amarelos": 7,
-    "vermelhos": 0
    },
    {
     "nome": "Beñat Gerenabarrena",
@@ -2383,6 +2383,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Adrià Pedrosa",
+    "time": "101",
+    "escudo": "rayo",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Aleix Febas",
     "time": "85",
     "escudo": "celta",
@@ -2507,6 +2514,13 @@
     "escudo": "rayo",
     "amarelos": 1,
     "vermelhos": 1
+   },
+   {
+    "nome": "Giuliano Simeone",
+    "time": "1068",
+    "escudo": "atletico",
+    "amarelos": 3,
+    "vermelhos": 0
    },
    {
     "nome": "Gnangoro Bouare Samake",
@@ -2768,13 +2782,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Adrià Pedrosa",
-    "time": "101",
-    "escudo": "rayo",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Aimar Oroz",
     "time": "97",
     "escudo": "osasuna",
@@ -2995,13 +3002,6 @@
     "nome": "Giorgi Tsitaishvili",
     "time": "101",
     "escudo": "rayo",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Giuliano Simeone",
-    "time": "1068",
-    "escudo": "atletico",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -3277,6 +3277,13 @@
     "escudo": "sociedad",
     "amarelos": 0,
     "vermelhos": 1
+   },
+   {
+    "nome": "Pablo Barrios",
+    "time": "1068",
+    "escudo": "atletico",
+    "amarelos": 2,
+    "vermelhos": 0
    },
    {
     "nome": "Pablo Marín",
@@ -3968,13 +3975,6 @@
     "nome": "Orio Rey",
     "time": "1538",
     "escudo": "levante",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Pablo Barrios",
-    "time": "1068",
-    "escudo": "atletico",
     "amarelos": 1,
     "vermelhos": 0
    },

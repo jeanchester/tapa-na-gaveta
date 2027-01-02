@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-02T01:53:07",
+ "atualizado": "2027-01-02T16:02:19",
  "artilheiros": [
   {
    "nome": "Donyell Malen",
@@ -630,6 +630,12 @@
    "n": 10
   },
   {
+   "nome": "Mateo Pellegrino",
+   "time": "109",
+   "escudo": "fiorentina",
+   "n": 10
+  },
+  {
    "nome": "Pio Esposito",
    "time": "110",
    "escudo": "inter",
@@ -648,15 +654,21 @@
    "n": 7
   },
   {
-   "nome": "Lautaro Martínez",
-   "time": "110",
-   "escudo": "inter",
+   "nome": "Ché Adams",
+   "time": "239",
+   "escudo": "torino",
    "n": 7
   },
   {
-   "nome": "Mateo Pellegrino",
-   "time": "109",
-   "escudo": "fiorentina",
+   "nome": "Davide Frattesi",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 7
+  },
+  {
+   "nome": "Lautaro Martínez",
+   "time": "110",
+   "escudo": "inter",
    "n": 7
   },
   {
@@ -681,18 +693,6 @@
    "nome": "Alphadjo Cissè",
    "time": "103",
    "escudo": "milan",
-   "n": 6
-  },
-  {
-   "nome": "Ché Adams",
-   "time": "239",
-   "escudo": "torino",
-   "n": 6
-  },
-  {
-   "nome": "Davide Frattesi",
-   "time": "112",
-   "escudo": "lazio",
    "n": 6
   },
   {
@@ -942,6 +942,12 @@
    "n": 3
   },
   {
+   "nome": "Kenneth Taylor",
+   "time": "112",
+   "escudo": "lazio",
+   "n": 3
+  },
+  {
    "nome": "Randal Kolo Muani",
    "time": "111",
    "escudo": "juventus",
@@ -970,6 +976,12 @@
    "time": "110",
    "escudo": "inter",
    "n": 3
+  },
+  {
+   "nome": "Alessandro Sugamele",
+   "time": "2925",
+   "escudo": "cagliari",
+   "n": 2
   },
   {
    "nome": "Andrea Adorante",
@@ -1020,6 +1032,12 @@
    "n": 2
   },
   {
+   "nome": "Cesare Casadei",
+   "time": "239",
+   "escudo": "torino",
+   "n": 2
+  },
+  {
    "nome": "Daniel Birligea",
    "time": "4057",
    "escudo": "frosinone",
@@ -1041,6 +1059,12 @@
    "nome": "Emanuele Lulli",
    "time": "104",
    "escudo": "roma",
+   "n": 2
+  },
+  {
+   "nome": "Enrique Perez",
+   "time": "17530",
+   "escudo": "venezia",
    "n": 2
   },
   {
@@ -1089,12 +1113,6 @@
    "nome": "Jérémie Boga",
    "time": "111",
    "escudo": "juventus",
-   "n": 2
-  },
-  {
-   "nome": "Kenneth Taylor",
-   "time": "112",
-   "escudo": "lazio",
    "n": 2
   },
   {
@@ -1338,9 +1356,9 @@
    "n": 1
   },
   {
-   "nome": "Cesare Casadei",
-   "time": "239",
-   "escudo": "torino",
+   "nome": "Cher Ndour",
+   "time": "109",
+   "escudo": "fiorentina",
    "n": 1
   },
   {
@@ -1368,6 +1386,12 @@
    "n": 1
   },
   {
+   "nome": "Djibril Sow",
+   "time": "3263",
+   "escudo": "genoa",
+   "n": 1
+  },
+  {
    "nome": "Douglas Luiz",
    "time": "111",
    "escudo": "juventus",
@@ -1389,12 +1413,6 @@
    "nome": "Emanuele Valeri",
    "time": "115",
    "escudo": "parma",
-   "n": 1
-  },
-  {
-   "nome": "Enrique Perez",
-   "time": "17530",
-   "escudo": "venezia",
    "n": 1
   },
   {
@@ -1776,6 +1794,12 @@
    "n": 1
   },
   {
+   "nome": "Wilfried Gnonto",
+   "time": "109",
+   "escudo": "fiorentina",
+   "n": 1
+  },
+  {
    "nome": "Yann Bisseck",
    "time": "110",
    "escudo": "inter",
@@ -2035,9 +2059,23 @@
     "vermelhos": 0
    },
    {
+    "nome": "Adam Obert",
+    "time": "2925",
+    "escudo": "cagliari",
+    "amarelos": 1,
+    "vermelhos": 1
+   },
+   {
     "nome": "Alessandro Marcandalli",
     "time": "3263",
     "escudo": "genoa",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Alfonso Pedraza",
+    "time": "112",
+    "escudo": "lazio",
     "amarelos": 3,
     "vermelhos": 0
    },
@@ -2196,6 +2234,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Nathan Patterson",
+    "time": "239",
+    "escudo": "torino",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Niccolò Pisilli",
     "time": "104",
     "escudo": "roma",
@@ -2252,6 +2297,13 @@
     "vermelhos": 1
    },
    {
+    "nome": "Redouane Halhal",
+    "time": "17530",
+    "escudo": "venezia",
+    "amarelos": 3,
+    "vermelhos": 0
+   },
+   {
     "nome": "Strahinja Pavlovic",
     "time": "103",
     "escudo": "milan",
@@ -2280,13 +2332,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Adam Obert",
-    "time": "2925",
-    "escudo": "cagliari",
-    "amarelos": 0,
-    "vermelhos": 1
-   },
-   {
     "nome": "Adrian Ismajli",
     "time": "239",
     "escudo": "torino",
@@ -2311,13 +2356,6 @@
     "nome": "Alessandro Bastoni",
     "time": "110",
     "escudo": "inter",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
-    "nome": "Alfonso Pedraza",
-    "time": "112",
-    "escudo": "lazio",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2430,6 +2468,13 @@
     "nome": "Diogo Leite",
     "time": "112",
     "escudo": "lazio",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Dodô",
+    "time": "109",
+    "escudo": "fiorentina",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2693,6 +2738,13 @@
     "vermelhos": 0
    },
    {
+    "nome": "Matteo Dagasso",
+    "time": "17530",
+    "escudo": "venezia",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
     "nome": "Matteo Palma",
     "time": "118",
     "escudo": "udinese",
@@ -2721,13 +2773,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Nathan Patterson",
-    "time": "239",
-    "escudo": "torino",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Nemanja Matic",
     "time": "3997",
     "escudo": "sassuolo",
@@ -2752,6 +2797,13 @@
     "nome": "Nicolò Bertola",
     "time": "118",
     "escudo": "udinese",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Nicolò Fagioli",
+    "time": "109",
+    "escudo": "fiorentina",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -2798,13 +2850,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Redouane Halhal",
-    "time": "17530",
-    "escudo": "venezia",
-    "amarelos": 2,
-    "vermelhos": 0
-   },
-   {
     "nome": "Relja Obric",
     "time": "105",
     "escudo": "atalanta",
@@ -2822,6 +2867,13 @@
     "nome": "Romano Schmid",
     "time": "4057",
     "escudo": "frosinone",
+    "amarelos": 2,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Samuel Wiafe",
+    "time": "3263",
+    "escudo": "genoa",
     "amarelos": 2,
     "vermelhos": 0
    },
@@ -3134,13 +3186,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Dodô",
-    "time": "109",
-    "escudo": "fiorentina",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Dominik Drobnic",
     "time": "115",
     "escudo": "parma",
@@ -3158,6 +3203,13 @@
     "nome": "Edon Zhegrova",
     "time": "111",
     "escudo": "juventus",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Elia Caprile",
+    "time": "2925",
+    "escudo": "cagliari",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3456,13 +3508,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Matteo Dagasso",
-    "time": "17530",
-    "escudo": "venezia",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Matteo Darmian",
     "time": "107",
     "escudo": "bologna",
@@ -3512,13 +3557,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Nicolò Fagioli",
-    "time": "109",
-    "escudo": "fiorentina",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Nicolò Rovella",
     "time": "112",
     "escudo": "lazio",
@@ -3536,6 +3574,13 @@
     "nome": "Noa Lang",
     "time": "114",
     "escudo": "napoli",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Nuno Tavares",
+    "time": "112",
+    "escudo": "lazio",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3585,6 +3630,13 @@
     "nome": "Petar Sucic",
     "time": "110",
     "escudo": "inter",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Pietro Pellegri",
+    "time": "239",
+    "escudo": "torino",
     "amarelos": 1,
     "vermelhos": 0
    },
@@ -3659,13 +3711,6 @@
     "vermelhos": 0
    },
    {
-    "nome": "Samuel Wiafe",
-    "time": "3263",
-    "escudo": "genoa",
-    "amarelos": 1,
-    "vermelhos": 0
-   },
-   {
     "nome": "Sankhoun Diawara",
     "time": "103",
     "escudo": "milan",
@@ -3718,6 +3763,13 @@
     "nome": "Tiago Gabriel",
     "time": "113",
     "escudo": "lecce",
+    "amarelos": 1,
+    "vermelhos": 0
+   },
+   {
+    "nome": "Tijjani Noslin",
+    "time": "112",
+    "escudo": "lazio",
     "amarelos": 1,
     "vermelhos": 0
    },
